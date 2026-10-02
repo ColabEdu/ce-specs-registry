@@ -1,0 +1,15 @@
+apiVersion: colabedu.ai/v1beta1
+kind: Directive
+metadata:
+  id: directive.es.c3.lomloe.penalties.spelling.v1
+  title: "LOMLOE Spelling and Orthography Hard Constraints"
+  country: ES
+  layer: C3
+spec:
+  target_subjects:
+    - "Lengua Castellana y Literatura"
+  rules:
+    - id: accentuation_deduction
+      type: penalization
+      description: "Deduct 0.25 points for every missing accent or spelling error, up to a maximum penalty of 2.0 points."
+      max_deduction: 2.0

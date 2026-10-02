@@ -1,0 +1,19 @@
+apiVersion: colabedu.ai/v1beta1
+kind: CourseSpec
+metadata:
+  reference_code: "course.ib.spanish_b.sl"
+  name: "IB Spanish B — Standard Level"
+  description: "IB Spanish B course for Standard Level (SL). Target CEFR level: B2."
+  author: "ColabEdu Core"
+  version: "0.9.4"
+  authority: "GLOBAL"
+spec:
+  standardRef: "standard.ib.spanish_b"
+  pathway_template_ref: "tmpl.ib.spanish_b.sl.v1"
+  modality: "FULL_YEAR"
+  academic_year: "2026-2027"
+  target_weeks: 36
+  misconceptionRefs:
+    - library.misconceptions.spanish_l2.base
+    - library.misconceptions.spanish_l2.intermediate
+  misconceptionRefsOverride: true

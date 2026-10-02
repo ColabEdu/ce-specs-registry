@@ -1,0 +1,25 @@
+apiVersion: colabedu.ai/v1beta1
+kind: Taxonomy
+metadata:
+  id: loc.es
+  type: location_country
+  active: true
+  name: "España"
+  flag: "🇪🇸"
+  languages: ["es-ES"]
+spec:
+  regions:
+    - id: loc.es.mad
+      name: "Comunidad de Madrid"
+      active: true
+      flagAsset: "assets/flags/en/mad.svg"
+    - id: loc.es.cat
+      name: "Catalunya"
+      active: true
+      languages: ["ca-ES"]
+      flagAsset: "assets/flags/en/cat.svg"
+  orgLevels:
+    - id: org.lvl.es.infantil
+      name: "Infantil"
+    - id: org.lvl.es.primaria
+      name: "Primaria"

@@ -1,0 +1,86 @@
+$id: "https://colabedu.org/schemas/lms/interactive_lesson.v0.9.5.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "InteractiveLesson"
+description: "Open Pedagogy Specification (OPS) contract for Interactive Lessons generated from LMS packages (Canvas, Moodle) or Curators."
+type: "object"
+required:
+  - "apiVersion"
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "InteractiveLesson"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["name"]
+      - required: ["id"]
+      - required: ["reference_code"]
+    properties:
+      name:
+        type: "string"
+        description: "Standard reference code or name identifying the lesson unit."
+      id:
+        type: "string"
+        description: "Unique resource identifier (e.g. lesson.ap.unit1.thematic_intro.v1)."
+      displayName:
+        type: "string"
+        description: "Student-facing lesson title displayed in the LMS course viewer."
+      description:
+        type: "string"
+        description: "Overview of instructional content and pedagogical goals."
+      tags:
+        type: "array"
+        items:
+          type: "string"
+        description: "Curriculum alignment tags, CEFR levels, and subject keywords."
+      lmsSource:
+        type: "object"
+        description: "Provenance metadata tracking the source LMS package (Canvas IMSCC, Moodle MBZ)."
+        properties:
+          platform:
+            type: "string"
+            description: "Origin platform name (e.g. CANVAS, MOODLE)."
+          packageId:
+            type: "string"
+            description: "Internal package or export archive identifier."
+          url:
+            type: "string"
+            description: "Origin source URL or ingestion file path."
+  spec:
+    type: "object"
+    required:
+      - "slides"
+    properties:
+      learningObjectives:
+        type: "array"
+        description: "Pedagogical competencies and learning targets covered in this lesson."
+        items:
+          type: "string"
+      slides:
+        type: "array"
+        description: "Ordered sequence of interactive slides, media elements, and assessment widgets."
+        items:
+          type: "object"
+          required:
+            - "id"
+            - "type"
+          properties:
+            id:
+              type: "string"
+            title:
+              type: "string"
+            type:
+              type: "string"
+              enum: ["text_image", "quiz", "video", "interactive", "summary"]
+            content:
+              type: "string"
+            assets:
+              type: "array"
+              items:
+                type: "object"

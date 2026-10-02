@@ -1,0 +1,88 @@
+$id: "https://colabedu.org/schemas/meta/course_spec.v0.9.5.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "CourseSpec"
+description: "Open Pedagogy Specification (OPS) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course)."
+type: "object"
+required:
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "CourseSpec"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["reference_code"]
+      - required: ["id"]
+      - required: ["referenceCode"]
+    properties:
+      id:
+        type: "string"
+        description: "Canonical unique identifier for the course specification (e.g. course.ib.spanish_b.sl.v1)."
+      reference_code:
+        type: "string"
+        description: "Standardized reference code identifying the course instance across jurisdictions."
+      referenceCode:
+        type: "string"
+        description: "CamelCase alias for reference_code supported for backward compatibility."
+      name:
+        type: "string"
+        description: "Human-readable title or course label displayed in user interfaces."
+      title:
+        type: "string"
+        description: "Descriptive course title or subject name."
+      description:
+        type: "string"
+        description: "Detailed pedagogical description of the course, target cohort, and competency scope."
+      author:
+        type: "string"
+        description: "Authoring institution, curriculum designer, or publisher."
+      version:
+        type: "string"
+        default: "0.9.5"
+        description: "Semantic version tag of the course specification."
+      authority:
+        type: "string"
+        description: "Educational authority scope (GLOBAL, NATIONAL, DISTRICT, SCHOOL, TEACHER)."
+      tags:
+        type: "array"
+        items:
+          type: "string"
+        description: "Taxonomy tags and curricular keywords for catalog indexing."
+  spec:
+    type: "object"
+    properties:
+      standardRef:
+        type: "string"
+        description: "Canonical reference to the inherited StandardSpec (e.g. standard.ib.spanish_b)."
+      pathway_template_ref:
+        type: "string"
+        description: "Reference code to the underlying official PathwayTemplate curriculum framework."
+      modality:
+        type: "string"
+        enum: ["FULL_YEAR", "INTENSIVE", "EXAM_MASTERY", "REMEDIATION"]
+        description: "Academic delivery track and pacing modality."
+      academic_year:
+        type: "string"
+        description: "Applicable academic cycle or cohort school year (e.g. 2026-2027)."
+      target_weeks:
+        type: "integer"
+        description: "Estimated instructional duration in calendar weeks."
+      misconceptionRefs:
+        type: "array"
+        items:
+          type: "string"
+        description: "References to targeted misconception and diagnostic error libraries."
+      misconceptionRefsOverride:
+        type: "boolean"
+        description: "Whether course misconception libraries override (true) or merge with (false) standard defaults."
+      units:
+        type: "array"
+        items:
+          type: "object"
+        description: "Ordered sequence of pedagogical teaching units and thematic modules."

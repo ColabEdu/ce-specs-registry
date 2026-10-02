@@ -1,0 +1,113 @@
+$id: "https://colabedu.org/schemas/assessment/rubric.v0.9.5.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "BLOCK_RUBRIC"
+description: "Open Pedagogy Specification (OPS) contract for C0 Statutory Rubrics, Assessment Criteria and Crosswalks."
+type: "object"
+required:
+  - "apiVersion"
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    enum: ["BLOCK_RUBRIC", "Rubric"]
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["id"]
+      - required: ["reference_code"]
+      - required: ["referenceCode"]
+    properties:
+      id:
+        type: "string"
+        description: "Canonical unique identifier for the rubric (e.g. global.c0.ap.spanish.rubric.v1)."
+      reference_code:
+        type: "string"
+        description: "Official reference code identifying this rubric in grading workflows."
+      referenceCode:
+        type: "string"
+        description: "CamelCase alias for reference_code supported for backward compatibility."
+      name:
+        type: "string"
+        description: "Internal programmatic name of the rubric."
+      displayName:
+        type: "string"
+        description: "Human-readable label displayed in teacher grading dashboards."
+      description:
+        type: "string"
+        description: "Detailed description of the rubric, exam purpose, and statutory basis."
+      tags:
+        type: "array"
+        items:
+          type: "string"
+        description: "Keywords to facilitate catalog search and taxonomy filtering."
+      country:
+        type: "string"
+        description: "ISO country code or standard jurisdiction (e.g. ES, US, MX, GLOBAL)."
+      version:
+        type: "string"
+        default: "0.9.5"
+        description: "Semantic version tag of the rubric contract."
+      status:
+        type: "string"
+        enum: ["DRAFT", "PROPOSED", "ACTIVE", "PUBLISHED", "DEPRECATED"]
+        default: "ACTIVE"
+        description: "Lifecycle state (ACTIVE = normative and verified for grading)."
+  spec:
+    type: "object"
+    properties:
+      scale:
+        type: "string"
+        description: "Scoring scale reference (e.g. ebau_10, lomloe_10, actfl_ap_5, ib_7)."
+      taxonomy_crosswalks:
+        type: "array"
+        description: "Mappable transversal competencies and key skill alignments."
+        items:
+          type: "object"
+          required:
+            - "taxonomy_ref"
+          properties:
+            taxonomy_ref:
+              type: "string"
+              description: "Reference code to the target taxonomy competency."
+      criteria:
+        type: "array"
+        description: "List of analytical grading criteria with weights, descriptors, and levels."
+        items:
+          type: "object"
+          required:
+            - "id"
+            - "name"
+          properties:
+            id:
+              type: "string"
+            name:
+              type: "string"
+            weight:
+              type: "number"
+            maps_to_taxonomy:
+              type: "array"
+              items:
+                type: "object"
+                properties:
+                  ref:
+                    type: "string"
+                  node:
+                    type: "string"
+            levels:
+              type: "array"
+              items:
+                type: "object"
+                properties:
+                  level:
+                    type: "string"
+                  points:
+                    type: "number"
+                  score:
+                    type: "number"
+                  description:
+                    type: "string"

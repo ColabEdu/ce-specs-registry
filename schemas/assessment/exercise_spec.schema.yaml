@@ -1,0 +1,80 @@
+$id: "https://colabedu.org/schemas/assessment/exercise_spec.v0.9.5.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "ExerciseSpec"
+description: "Open Pedagogy Specification (OPS) contract for ExerciseSpec (assigned student tasks, essay prompts, quizzes, oral tasks)."
+type: "object"
+required:
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "ExerciseSpec"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["id"]
+      - required: ["reference_code"]
+      - required: ["referenceCode"]
+    properties:
+      id:
+        type: "string"
+        description: "Canonical unique identifier for the exercise specification (e.g. us.ap.c2.spanish.frq1.v1)."
+      referenceCode:
+        type: "string"
+        description: "CamelCase alias for reference_code supported for backward compatibility."
+      reference_code:
+        type: "string"
+        description: "Standardized reference code identifying the concrete exercise in question banks."
+      name:
+        type: "string"
+        description: "Human-readable exercise name or assignment title."
+      standard:
+        type: "string"
+        description: "Parent educational standard identifier (e.g. AP_SPANISH, LOMLOE, IB)."
+      level:
+        type: "string"
+        description: "Educational grade or academic level range."
+      subject:
+        type: "string"
+        description: "Academic subject or topic area."
+      version:
+        type: "string"
+        default: "0.9.5"
+        description: "Semantic version tag of the exercise specification."
+      description:
+        type: "string"
+        description: "Pedagogical purpose and problem context of this assessment instrument."
+  spec:
+    type: "object"
+    properties:
+      exerciseType:
+        type: "string"
+        description: "Interaction format code linking to an ExerciseType (e.g. free_text, split_pane)."
+      evaluationMode:
+        type: "string"
+        description: "Grading execution mode (e.g. DETERMINISTIC, RUBRIC_AI, HYBRID)."
+      immediateFeedback:
+        type: "boolean"
+        description: "Whether formative feedback is presented immediately upon student completion."
+      timeLimitMinutes:
+        type: "integer"
+        description: "Suggested time limit allocated for completing the assessment in minutes."
+      rubricRef:
+        type: "string"
+        description: "Canonical reference code to the evaluation rubric (BLOCK_RUBRIC C0/C2)."
+      theme:
+        type: "string"
+        description: "Syllabus curricular theme or core topic area (e.g. Familias y Comunidades)."
+      prompt:
+        type: "object"
+        description: "Stimulus text, instructions, and source materials presented to the student."
+      items:
+        type: "array"
+        description: "Sub-questions or item components for multi-part examination prompts."
+        items:
+          type: "object"

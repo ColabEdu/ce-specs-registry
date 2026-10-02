@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ColabEdu Open Pedagogy Specification Registry",
+  "version": "0.9.5",
+  "lifecycleStatus": "ACTIVE",
+  "authority": "COLABEDU_CURRICULUM_OFFICE",
+  "updatedAt": "2026-10-02T00:00:00Z",
+  "clientCompatibility": {
+    "specManager": ">=0.9.5",
+    "ceWeb": ">=2.4.0",
+    "flutterApp": ">=1.8.0",
+    "ceCli": ">=0.9.5"
+  },
+  "types": {
+    "Taxonomy": {
+      "kind": "Taxonomy",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "schemaPath": "schemas/taxonomy/taxonomy.base.schema.yaml",
+      "subtypes": [
+        { "category": "LOCATION", "schemaPath": "schemas/taxonomy/taxonomy.location.schema.yaml" },
+        { "category": "MASTERY_SCALES", "schemaPath": "schemas/taxonomy/taxonomy.mastery_scales.schema.yaml" },
+        { "category": "STANDARD", "schemaPath": "schemas/taxonomy/taxonomy.standard.schema.yaml" }
+      ]
+    },
+    "ExerciseType": {
+      "kind": "ExerciseType",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C1",
+      "schemaPath": "schemas/assessment/exercise_type.schema.yaml"
+    },
+    "BLOCK_RUBRIC": {
+      "kind": "BLOCK_RUBRIC",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C0",
+      "schemaPath": "schemas/assessment/rubric.schema.yaml"
+    },
+    "Recipe": {
+      "kind": "Recipe",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C1",
+      "schemaPath": "schemas/assessment/recipe.schema.yaml"
+    },
+    "ExerciseSpec": {
+      "kind": "ExerciseSpec",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C1",
+      "schemaPath": "schemas/assessment/exercise_spec.schema.yaml"
+    },
+    "InteractiveLesson": {
+      "kind": "InteractiveLesson",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C1",
+      "schemaPath": "schemas/lms/interactive_lesson.schema.yaml"
+    },
+    "ResourceLearning": {
+      "kind": "ResourceLearning",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "C2",
+      "schemaPath": "schemas/lms/resource_learning.schema.yaml"
+    },
+    "CourseBundle": {
+      "kind": "CourseBundle",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/course_bundle.schema.yaml"
+    },
+    "CourseSpec": {
+      "kind": "CourseSpec",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/course_spec.schema.yaml"
+    },
+    "PathwayTemplate": {
+      "kind": "PathwayTemplate",
+      "version": "0.9.5",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/pathway_template.schema.yaml"
+    }
+  }
+}

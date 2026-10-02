@@ -1,0 +1,115 @@
+{
+  "$id": "https://colabedu.org/schemas/meta/pathway_template.v0.9.5.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PathwayTemplate",
+  "description": "Open Pedagogy Specification (OPS) contract for Official Curriculum Frameworks (prescribed units, hour allocations, exam weights).",
+  "type": "object",
+  "required": [
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "PathwayTemplate"
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "reference_code"
+          ]
+        },
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier for the curriculum template (e.g. tmpl.ib.spanish_b.sl.v1)."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Standardized reference code identifying the official framework."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for reference_code supported for backward compatibility."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable label of the framework (e.g. IB Spanish B SL Official Framework)."
+        },
+        "version": {
+          "type": "string",
+          "default": "0.9.5",
+          "description": "Semantic version tag of the template contract."
+        },
+        "authority": {
+          "type": "string",
+          "description": "Standard authority scope (GLOBAL, NATIONAL, DISTRICT, SCHOOL)."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keywords and standard classification tags."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "standard_ref": {
+          "type": "string",
+          "description": "Canonical reference to the parent StandardSpec (e.g. standard.ib.spanish_b)."
+        },
+        "subject_ref": {
+          "type": "string",
+          "description": "Reference to the normalized academic discipline (e.g. subject.spanish)."
+        },
+        "education_level": {
+          "type": "string",
+          "description": "Target educational level (e.g. Bachillerato 2, High School Grade 11-12)."
+        },
+        "total_recommended_hours": {
+          "type": "integer",
+          "description": "Recommended instructional hours allocated to the subject syllabus."
+        },
+        "assessment_components": {
+          "type": "array",
+          "description": "Official examination components and percentage weightings (Paper 1, Paper 2, IO).",
+          "items": {
+            "type": "object"
+          }
+        },
+        "units": {
+          "type": "array",
+          "description": "Thematic teaching blocks, prescribed topics, and standard learning outcomes.",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

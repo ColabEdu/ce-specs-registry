@@ -1,0 +1,25 @@
+apiVersion: colabedu.ai/v1beta1
+kind: BLOCK_RUBRIC
+metadata:
+  id: global.c0.ap.spanish_literature.essay.text_comparison.v1.v1.6a4ae1
+  displayName: "Essay - Text Comparison"
+  description: "Scoring guidelines for AP Spanish Literature based on a 0-5 scale."
+  tags:
+    - "AP"
+    - "Spanish Literature"
+  version: "1.0.0"
+spec:
+  scale: "actfl_ap_5"
+  criteria:
+    - id: "content"
+      name: "Content"
+      levels:
+        - score: 5
+          label: "Sobresaliente"
+          descriptor: "The essay compares the theme in both texts using relevant evidence."
+        - score: 3
+          label: "Notable"
+          descriptor: "The essay compares the theme in both texts; evidence is appropriate but uneven."
+        - score: 1
+          label: "Insuficiente"
+          descriptor: "The essay may attempt to address one or both texts but does not discuss the theme."

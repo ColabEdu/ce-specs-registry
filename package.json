@@ -1,0 +1,23 @@
+{
+  "name": "@colabedu/ce-specs-registry",
+  "version": "0.9.5",
+  "description": "ColabEdu Open Pedagogy Specification (OPS v0.9.5) Canonical Schemas and Contract Registry",
+  "type": "module",
+  "scripts": {
+    "compile:schemas": "node scripts/compile-json-schemas.mjs",
+    "validate:examples": "node scripts/validate-examples.mjs",
+    "test": "node scripts/compile-json-schemas.mjs && node scripts/validate-examples.mjs"
+  },
+  "keywords": [
+    "colabedu",
+    "ops",
+    "pedagogy-as-code",
+    "json-schema",
+    "assessment"
+  ],
+  "author": "ColabEdu Architecture & Curriculum Office",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

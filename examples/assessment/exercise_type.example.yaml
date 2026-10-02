@@ -1,0 +1,17 @@
+apiVersion: colabedu.ai/v1beta1
+kind: ExerciseType
+metadata:
+  id: global.exercise_type.free_text.v1
+  name: "free_text"
+  title: "Free Text / Essay"
+  version: "1.0.0"
+spec:
+  type: "free_text"
+  ui_components:
+    - type: "markdown_editor_widget"
+      config:
+        spellcheck: true
+  report_components:
+    - type: "free_text_rubric_evaluation"
+      config:
+        show_criteria_breakdown: true

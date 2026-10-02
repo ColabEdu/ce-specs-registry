@@ -1,0 +1,11 @@
+apiVersion: colabedu.ai/v1beta1
+kind: StandardSpec
+metadata:
+  reference_code: "standard.ap.slc"
+  name: "AP Spanish Language and Culture"
+  description: "College Board Advanced Placement — Spanish Language and Culture. Target CEFR level: C1."
+  author: "ColabEdu Core"
+spec:
+  defaultMisconceptionRefs:
+    - library.misconceptions.spanish_l2.base
+    - library.misconceptions.spanish_l2.advanced

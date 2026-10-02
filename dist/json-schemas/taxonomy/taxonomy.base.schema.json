@@ -1,0 +1,86 @@
+{
+  "$id": "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.5.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taxonomy",
+  "description": "Open Pedagogy Specification (OPS) polymorphic contract for Educational Taxonomies.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "Taxonomy"
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "reference_code"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier for the taxonomy node (e.g. loc.es or std.lomloe.v1)."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Standardized reference code used across curriculum specifications."
+        },
+        "name": {
+          "type": "string",
+          "description": "Readable name of the taxonomy concept, country, or standard."
+        },
+        "title": {
+          "type": "string",
+          "description": "Official title of the standard or educational level."
+        },
+        "type": {
+          "type": "string",
+          "description": "Taxonomy type classifier (e.g. location_country, standard, subject_area)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Faceted category discriminator (LOCATION, STANDARD, MASTERY_SCALES, COMPETENCY)."
+        },
+        "active": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether this taxonomy element is actively usable in curriculum pipelines."
+        },
+        "countryRef": {
+          "type": "string",
+          "description": "ISO country code or global reference."
+        },
+        "version": {
+          "type": "string",
+          "default": "0.9.5",
+          "description": "Semantic version tag of the taxonomy definition."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "description": "Hierarchical or payload body of the taxonomy (regions, standards, org levels)."
+    }
+  }
+}

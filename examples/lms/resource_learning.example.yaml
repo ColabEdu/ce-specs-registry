@@ -1,0 +1,36 @@
+apiVersion: core.oas.colabedu.io/v1beta1
+kind: ResourceLearning
+metadata:
+  name: "global.res.ck12.bio.mitosis.v1"
+  displayName: "Mitosis — CK-12 Biology FlexBook"
+  description: "Curated open educational resource covering cellular division, stages of mitosis, and spindle apparatus formation."
+  tags:
+    - biology
+    - open-education
+    - ck12
+
+spec:
+  source:
+    url: "https://www.ck12.org/biology/mitosis/"
+    provider: "ck12"
+    title: "Mitosis — CK-12 Biology FlexBook"
+    license: "CC BY-NC 3.0"
+    language: "en"
+    contentType: "article"
+    importedAt: "2026-06-09T00:00:00Z"
+
+  qualityScore:
+    alignment: 0.85
+    pedagogicalRichness: 0.70
+    accessibility: 0.60
+    overall: 0.76
+
+  applicableStandards:
+    - "es.lomloe.bach.1.bio"
+    - "us.ap.biology"
+
+  curricularContext:
+    standard: LOMLOE
+    level: "1 BACH"
+    subject: "biology"
+    referenceCode: "es.lomloe.bach.1.bio"

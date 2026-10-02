@@ -1,0 +1,38 @@
+api_version: "colabedu/v1"
+kind: "PathwayTemplate"
+
+metadata:
+  reference_code: "tmpl.ib.spanish_b.sl.v1"
+  title: "IB Spanish B SL — Official Pathway Template"
+  version: "1.0.0"
+  authority: "GLOBAL"
+  tags: ["ib", "dp", "spanish_b", "sl", "curriculum"]
+
+spec:
+  standard_ref: "global.standard.ib.dp"
+  subject_ref: "subj.world_languages.spanish"
+  education_level: "High School (11-12)"
+  total_recommended_hours: 150
+
+  assessment_components:
+    - code: "paper_1"
+      title: "Paper 1: Receptive Skills (Reading & Listening)"
+      weight_percentage: 25
+    - code: "paper_2"
+      title: "Paper 2: Productive Skills (Written Task)"
+      weight_percentage: 50
+    - code: "internal_oral"
+      title: "Internal Assessment: Individual Oral"
+      weight_percentage: 25
+
+  units:
+    - id: "unit_1_identities"
+      title: "Identities (Identidades)"
+      recommended_hours: 30
+      topics:
+        - id: "lifestyles"
+          title: "Lifestyles and personal wellbeing"
+          competency_refs: ["ib.lang_b.receptive.text", "ib.lang_b.productive.writing"]
+        - id: "subcultures"
+          title: "Subcultures in the Hispanic World"
+          competency_refs: ["ib.lang_b.intercultural.awareness"]

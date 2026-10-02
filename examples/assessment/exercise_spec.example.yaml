@@ -1,0 +1,23 @@
+apiVersion: colabedu.ai/v1beta1
+kind: ExerciseSpec
+metadata:
+  type: external_assessment
+  organization: ACTFL/Avant
+  year: 2024
+  id: us.tx.c2.aappl.lote.presentational.spanish3.v1
+  title: "AAPPL Mock - LOTE Presentational Speaking (Spanish III)"
+  targetCourseRef: us.tx.c0.teks.lote.spanish_3.v1
+spec:
+  context: |
+    # Presentation on Customs
+
+    Your teacher wants you to talk about an important tradition celebrated in
+    Texas or in a Spanish-speaking country (such as Cinco de Mayo or the Rodeo).
+  exercises:
+    - id: q1
+      type: audio_response
+      prompt: "Record a 1-minute presentation describing the celebration, why it is important, and what activities are performed."
+      expectedOutputFormat: audio
+      maxScore: 4.0
+      targetCompetencies:
+        - lote-presentational

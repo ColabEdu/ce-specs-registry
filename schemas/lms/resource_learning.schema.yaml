@@ -1,0 +1,82 @@
+$id: "https://colabedu.org/schemas/lms/resource_learning.v0.9.5.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "ResourceLearning"
+description: "Open Pedagogy Specification (OPS) contract for Open Educational Resources (OER) from CK-12, Khan Academy, Procomún with qualityScore."
+type: "object"
+required:
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "ResourceLearning"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["name"]
+      - required: ["id"]
+      - required: ["reference_code"]
+    properties:
+      name:
+        type: "string"
+        description: "Standard resource identifier code (e.g. oer.ck12.biology.cell_structure.v1)."
+      id:
+        type: "string"
+        description: "Unique resource identifier."
+      displayName:
+        type: "string"
+        description: "Resource title displayed in student curriculum lists and search."
+      description:
+        type: "string"
+        description: "Summary of educational resource content and topics covered."
+      tags:
+        type: "array"
+        items:
+          type: "string"
+        description: "Curriculum keywords, CEFR levels, and taxonomy tags."
+  spec:
+    type: "object"
+    required:
+      - "source"
+    properties:
+      source:
+        type: "object"
+        description: "Provenance and licensing metadata for the Open Educational Resource."
+        required:
+          - "url"
+          - "provider"
+        properties:
+          url:
+            type: "string"
+            description: "Direct canonical URL or DOI to the verified source material."
+          provider:
+            type: "string"
+            description: "OER Provider (CK-12, Khan Academy, Procomún, Europeana)."
+          title:
+            type: "string"
+            description: "Original resource publication title."
+          license:
+            type: "string"
+            description: "Open license type (Creative Commons CC-BY, CC-BY-SA, Public Domain)."
+          language:
+            type: "string"
+            description: "ISO language code of the resource (e.g. es, en)."
+          contentType:
+            type: "string"
+            description: "MIME or pedagogical content classification (article, video, simulation)."
+          importedAt:
+            type: "string"
+            description: "ISO timestamp of ingestion by the Autonomous Curator Agent."
+      qualityScore:
+        type: "object"
+        properties:
+          alignment:
+            type: "number"
+          pedagogicalRichness:
+            type: "number"
+          accessibility:
+            type: "number"

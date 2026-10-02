@@ -1,0 +1,13 @@
+apiVersion: colabedu.ai/v1beta1
+kind: TaxonomyIndex
+metadata:
+  id: global_taxonomy_index
+  name: "ColabEdu Global Taxonomy Index"
+  description: "Master index of all taxonomy YAML files."
+  version: "1.2.0"
+global:
+  standards:
+    - id: std.ap.v1
+      path: catalog/global/taxonomy.std.ap.yaml
+      scope: GLOBAL
+      status: PRODUCTION

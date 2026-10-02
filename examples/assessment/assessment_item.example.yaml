@@ -1,0 +1,17 @@
+apiVersion: colabedu.ai/v1beta1
+kind: AssessmentItem
+metadata:
+  id: global.c2.ib.spanish_b.hl.identities.debate.v1
+  title: "Debate: The Impact of Social Media on Identity"
+  version: "1.0.0"
+spec:
+  recipe_ref: global.c1.ib.spanish_b.hl.socratic_debate.v1
+  exercise_type: core.etype.socratic_debate.v1
+  context:
+    subject: "IB Spanish B HL"
+    topic: "Identities"
+    subtopic: "Beliefs and values, language and identity"
+  prompt: |
+    ### Debate Instructions
+    In the **Identities** unit, we have explored how various external factors shape who we are.
+    For this exercise, you will participate in a Socratic debate with your virtual tutor.

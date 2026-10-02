@@ -1,0 +1,128 @@
+{
+  "$id": "https://colabedu.org/schemas/meta/course_bundle.v0.9.5.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CourseBundle",
+  "description": "Open Pedagogy Specification (OPS) contract for Course Bundles (aggregated package of lessons, units and assessments).",
+  "type": "object",
+  "required": [
+    "kind",
+    "metadata"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "CourseBundle",
+        "BUNDLE_COURSE"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "reference_code"
+          ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier for the course bundle package (e.g. bundle.lomloe.bach2.lcl.v1)."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for reference_code supported for backward compatibility."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Standardized reference code identifying the package artifact."
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary course bundle title."
+        },
+        "title_es": {
+          "type": "string",
+          "description": "Spanish localization title of the bundle."
+        },
+        "description": {
+          "type": "string",
+          "description": "Comprehensive overview of the course bundle contents, units, and learning goals."
+        },
+        "standard": {
+          "type": "string",
+          "description": "Curricular standard reference (e.g. LOMLOE, AP, IB)."
+        },
+        "level": {
+          "type": "string",
+          "description": "Educational grade or academic level range."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject area or course discipline."
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary medium of instruction language code."
+        },
+        "country": {
+          "type": "string",
+          "description": "Target country or regional jurisdiction."
+        },
+        "assessment": {
+          "type": "string",
+          "description": "Evaluation model and examination framework."
+        },
+        "version": {
+          "type": "string",
+          "default": "0.9.5",
+          "description": "Semantic version tag of the bundle package."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "units": {
+          "type": "array",
+          "description": "List of bundled instructional units, syllabi, and lessons.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "lessons": {
+          "type": "array",
+          "description": "List of interactive lessons and assignable exercise blocks in the bundle.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

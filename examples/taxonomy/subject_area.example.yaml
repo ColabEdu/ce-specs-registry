@@ -1,0 +1,10 @@
+apiVersion: colabedu.ai/v1beta1
+kind: SubjectArea
+metadata:
+  name: global.c0.subject_area.ap_spanish_language_and_culture.v1
+  displayName: "AP Spanish Language and Culture"
+  description: "Subject Area: AP Spanish Language and Culture"
+  tags:
+    - global
+    - ap_spanish_language_and_culture
+  version: "1.0.0"

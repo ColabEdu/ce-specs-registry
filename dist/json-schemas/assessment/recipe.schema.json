@@ -1,0 +1,103 @@
+{
+  "$id": "https://colabedu.org/schemas/assessment/recipe.v0.9.5.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe",
+  "description": "Open Pedagogy Specification (OPS) contract for C1 Recipes (Evaluation orchestrators linking ExerciseType and Rubric).",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "Recipe"
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "reference_code"
+          ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier for the recipe (e.g. global.c1.ib.paper2.recipe.v1)."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Standardized reference code identifying the recipe in the grading compiler."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for reference_code supported for backward compatibility."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable name or title of the evaluation recipe."
+        },
+        "title": {
+          "type": "string",
+          "description": "Descriptive title of the recipe."
+        },
+        "version": {
+          "type": "string",
+          "default": "0.9.5",
+          "description": "Semantic version tag of the recipe."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "exerciseTypeRef": {
+          "type": "string",
+          "description": "Reference code to the required interaction format (ExerciseType C1)."
+        },
+        "rubricRef": {
+          "type": "string",
+          "description": "Reference code to the grading rubric (BLOCK_RUBRIC C0/C2)."
+        },
+        "evaluatorPersonaRef": {
+          "type": "string",
+          "description": "Reference to the AI didactic persona or tone profile (Persona C3)."
+        },
+        "writtenTemplate": {
+          "type": "string",
+          "description": "Prompt template used for written student work assessment."
+        },
+        "oralTemplate": {
+          "type": "string",
+          "description": "Prompt template used for audio/oral student work evaluation."
+        },
+        "pedagogicalConfig": {
+          "type": "object",
+          "description": "Fine-grained behavioral parameters (e.g. spelling tolerance, CEFR boundary strictness)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$id": "https://colabedu.org/schemas/assessment/exercise_type.v0.9.5.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExerciseType",
+  "description": "Open Pedagogy Specification (OPS) contract for C1 Exercise Types (UI/UX layouts, widgets and form configurations).",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "ExerciseType"
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "reference_code"
+          ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier for the exercise type (e.g. global.exercise_type.free_text.v1)."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Reference code identifying the interaction format across environments."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for reference_code supported for backward compatibility."
+        },
+        "name": {
+          "type": "string",
+          "description": "Internal programmatic name of the exercise type."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable label displayed in authoring editors and catalogs."
+        },
+        "version": {
+          "type": "string",
+          "default": "0.9.5",
+          "description": "Semantic version of the exercise type contract."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PROPOSED",
+            "ACTIVE",
+            "PUBLISHED",
+            "DEPRECATED"
+          ],
+          "default": "ACTIVE",
+          "description": "Lifecycle status of the exercise type (ACTIVE = production ready)."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "ui_components"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Main type discriminator alias used by the evaluation engine (e.g. free_text, audio_response)."
+        },
+        "ui_components": {
+          "type": "array",
+          "description": "List of frontend UI widgets to dynamically render for student input (Flutter/React).",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "report_components": {
+          "type": "array",
+          "description": "Widgets and report visualizers to format grading results and teacher feedback.",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "configuration_schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "type"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "default": {},
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
