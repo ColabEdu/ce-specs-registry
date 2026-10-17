@@ -40,9 +40,17 @@
           "required": [
             "reference_code"
           ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
         }
       ],
       "properties": {
+        "type": {
+          "type": "string"
+        },
         "name": {
           "type": "string",
           "description": "Standard reference code or name identifying the lesson unit."
@@ -51,9 +59,34 @@
           "type": "string",
           "description": "Unique resource identifier (e.g. lesson.ap.unit1.thematic_intro.v1)."
         },
+        "title": {
+          "type": "string",
+          "description": "Lesson title."
+        },
         "displayName": {
           "type": "string",
           "description": "Student-facing lesson title displayed in the LMS course viewer."
+        },
+        "targetCourseRef": {
+          "type": "string"
+        },
+        "educationLevel": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "estimatedMinutes": {
+          "type": "integer"
+        },
+        "referenceCode": {
+          "type": "string"
+        },
+        "oerSources": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         },
         "description": {
           "type": "string",
@@ -105,14 +138,16 @@
           "items": {
             "type": "object",
             "required": [
-              "id",
-              "type"
+              "id"
             ],
             "properties": {
               "id": {
                 "type": "string"
               },
               "title": {
+                "type": "string"
+              },
+              "subtitle": {
                 "type": "string"
               },
               "type": {
@@ -122,11 +157,26 @@
                   "quiz",
                   "video",
                   "interactive",
-                  "summary"
+                  "summary",
+                  "title",
+                  "split",
+                  "full"
+                ]
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "title",
+                  "split",
+                  "full",
+                  "interactive"
                 ]
               },
               "content": {
                 "type": "string"
+              },
+              "embeddedWidget": {
+                "type": "object"
               },
               "assets": {
                 "type": "array",
