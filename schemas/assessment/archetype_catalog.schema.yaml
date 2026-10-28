@@ -1,0 +1,112 @@
+$id: "https://colabedu.org/schemas/assessment/archetype_catalog.v0.9.6.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "GenericArchetypeCatalog"
+description: "Open Pedagogy Specification (OPS v0.9.6) contract for generic benchmark calibration archetypes (Few-Shot In-Context Grounding)."
+type: "object"
+required:
+  - "apiVersion"
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "GenericArchetypeCatalog"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["id"]
+      - required: ["reference_code"]
+      - required: ["referenceCode"]
+    properties:
+      id:
+        type: "string"
+        description: "Canonical identifier for the archetype catalog (e.g. archetypes.ib.dp.humanities.essay.v1)."
+      reference_code:
+        type: "string"
+      referenceCode:
+        type: "string"
+      name:
+        type: "string"
+      title:
+        type: "string"
+      jurisdiction:
+        type: "string"
+        description: "Target educational jurisdiction (e.g. international.ibo, es.canarias, us.collegeboard)."
+      subjectFamily:
+        type: "string"
+        description: "Family of subjects (e.g. HUMANITIES_AND_SOCIAL_SCIENCES, WORLD_LANGUAGES, LANGUAGE_ARTS)."
+      targetLevel:
+        type: "string"
+      version:
+        type: "string"
+        default: "1.0.0"
+      provenance:
+        type: "object"
+        properties:
+          officialSource:
+            type: "string"
+          sourceHashSha256:
+            type: "string"
+  spec:
+    type: "object"
+    required:
+      - "criteriaArchetypes"
+    properties:
+      criteriaArchetypes:
+        type: "array"
+        items:
+          type: "object"
+          required:
+            - "criterionId"
+            - "criterionName"
+            - "bands"
+          properties:
+            criterionId:
+              type: "string"
+            criterionName:
+              type: "string"
+            scale:
+              type: "object"
+              properties:
+                type:
+                  type: "string"
+                minScore:
+                  type: "number"
+                maxScore:
+                  type: "number"
+            bands:
+              type: "array"
+              items:
+                type: "object"
+                required:
+                  - "bandId"
+                  - "levelLabel"
+                  - "benchmarkSample"
+                properties:
+                  bandId:
+                    type: "string"
+                    enum: ["band_high", "band_mid", "band_low", "band_4", "band_3", "band_2", "band_1"]
+                  levelLabel:
+                    type: "string"
+                  scoreRange:
+                    type: "array"
+                    items:
+                      type: "number"
+                  benchmarkSample:
+                    type: "object"
+                    required:
+                      - "textSnippet"
+                      - "examinerRationale"
+                    properties:
+                      textSnippet:
+                        type: "string"
+                      examinerRationale:
+                        type: "string"
+                      discriminantMarkers:
+                        type: "array"
+                        items:
+                          type: "string"

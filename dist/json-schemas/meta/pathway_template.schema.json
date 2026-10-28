@@ -1,5 +1,5 @@
 {
-  "$id": "https://colabedu.org/schemas/meta/pathway_template.v0.9.5.json",
+  "$id": "https://colabedu.org/schemas/meta/pathway_template.v0.9.6.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "PathwayTemplate",
   "description": "Open Pedagogy Specification (OPS) contract for Official Curriculum Frameworks (prescribed units, hour allocations, exam weights).",

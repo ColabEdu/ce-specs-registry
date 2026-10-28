@@ -1,5 +1,5 @@
 {
-  "$id": "https://colabedu.org/schemas/assessment/exercise_spec.v0.9.5.json",
+  "$id": "https://colabedu.org/schemas/assessment/exercise_spec.v0.9.6.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ExerciseSpec",
   "description": "Open Pedagogy Specification (OPS) contract for ExerciseSpec (assigned student tasks, essay prompts, quizzes, oral tasks).",
@@ -116,8 +116,202 @@
           "type": "array",
           "description": "Sub-questions or item components for multi-part examination prompts.",
           "items": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "part": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": [
+                  "string",
+                  "object"
+                ]
+              },
+              "points": {
+                "type": "number"
+              },
+              "maxScore": {
+                "type": "number"
+              },
+              "expectedOutputFormat": {
+                "type": "string"
+              },
+              "targetCompetencies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sourceSolutionLocator": {
+                "$ref": "#/properties/spec/properties/sourceSolutionLocator"
+              },
+              "answerKey": {
+                "$ref": "#/properties/spec/properties/answerKey"
+              },
+              "officialScoringGuideline": {
+                "type": "object",
+                "description": "Legacy scoring guidelines (subsumed by answerKey)."
+              }
+            }
           }
+        },
+        "solutionProvenance": {
+          "type": "string",
+          "enum": [
+            "OFFICIAL_OER_MARKSCHEME",
+            "TEACHER_PROVIDED",
+            "SYNTHETIC_AUDITED"
+          ],
+          "description": "Whether the solution originates from an official publisher markscheme (GOLD), teacher-provided correction materials (TEACHER), or an audited multi-agent loop (SILVER)."
+        },
+        "sourceSolutionRef": {
+          "type": "string",
+          "description": "ID reference to the official paired solution document in sources_manifest.json."
+        },
+        "sourceSolutionLocator": {
+          "type": "object",
+          "description": "Granular locator pinpointing the exact page, section, or item within the sourceSolutionRef document.",
+          "properties": {
+            "page": {
+              "type": "integer",
+              "description": "Primary page number in the source solution document where this exercise appears."
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "description": "List of page numbers spanned by this exercise in the source solution document."
+            },
+            "section": {
+              "type": "string",
+              "description": "Section, chapter, or header title within the solution document."
+            },
+            "exerciseNumber": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Number or identifier of the exercise in the original solution document."
+            },
+            "itemKey": {
+              "type": "string",
+              "description": "Item or subpart key in the original solution document (e.g. 'a', '1.a', 'item_3')."
+            },
+            "solutionTextSnippet": {
+              "type": "string",
+              "description": "Verbatim snippet or excerpt from the official solution document for immediate grounding."
+            }
+          }
+        },
+        "answerKey": {
+          "type": "object",
+          "description": "Universal polymorphic answer key and correction criteria for automated and AI evaluation across subjects (History, STEM, Languages, Deterministic).",
+          "properties": {
+            "format": {
+              "type": "string",
+              "enum": [
+                "QUALITATIVE_CRITERIA",
+                "NUMERIC_OR_CAS",
+                "GRAMMAR_SYNTAX",
+                "CLOSED_DETERMINISTIC"
+              ],
+              "description": "Evaluation domain format: QUALITATIVE_CRITERIA (Humanities/History/Essays), NUMERIC_OR_CAS (Math/Physics/Chemistry), GRAMMAR_SYNTAX (Language Arts/Syntax), CLOSED_DETERMINISTIC (Multiple choice/matching)."
+            },
+            "scoringRule": {
+              "type": "string",
+              "description": "Pedagogical scoring rule or directive (e.g. describe vs explain vs calculate)."
+            },
+            "acceptableCriteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of acceptable concepts, arguments, historical examples, or criteria for awarding points."
+            },
+            "unacceptableCriteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of common misconceptions or criteria for withholding points."
+            },
+            "sampleExemplar": {
+              "type": "string",
+              "description": "Model exemplar student response achieving full credit."
+            },
+            "exactValue": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Exact numerical or algebraic value expected for STEM problems."
+            },
+            "tolerance": {
+              "type": "number",
+              "description": "Acceptable numeric delta tolerance (e.g. 0.01 for 1%)."
+            },
+            "units": {
+              "type": "string",
+              "description": "Expected physical or mathematical units (e.g. 'm/s^2', 'mol/L')."
+            },
+            "casExpression": {
+              "type": "string",
+              "description": "Canonical Symja/CAS algebraic expression for symbolic equivalence checking."
+            },
+            "solutionSteps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Step-by-step mathematical or scientific derivation."
+            },
+            "solutionGuide": {
+              "type": "string",
+              "description": "Markdown explanation of the solution derivation or pedagogical rationale."
+            },
+            "syntaxTarget": {
+              "type": "string",
+              "description": "Target syntactic or morphological structure (e.g. 'Oración subordinada sustantiva de CD')."
+            },
+            "acceptableForms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Accepted syntactic parse representations or structural variants."
+            },
+            "canonicalAnalysis": {
+              "type": "string",
+              "description": "Authoritative grammatical analysis or syntactic tree breakdown."
+            },
+            "ruleReference": {
+              "type": "string",
+              "description": "Official grammar standard or citation (e.g. 'RAE Nueva Gramática §27.3')."
+            },
+            "correctAnswers": {
+              "type": [
+                "array",
+                "string"
+              ],
+              "description": "Correct key(s) or option(s) for closed deterministic questions."
+            },
+            "distractorExplanations": {
+              "type": "object",
+              "description": "Pedagogical explanation for each distractor or incorrect option."
+            },
+            "explanation": {
+              "type": "string",
+              "description": "Detailed explanatory feedback for the correct answer."
+            }
+          }
+        },
+        "confidenceScore": {
+          "type": "number",
+          "description": "Confidence or coverage score of the paired solution (0.0 to 1.0)."
         }
       }
     }

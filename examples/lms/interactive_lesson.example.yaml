@@ -4,6 +4,11 @@ metadata:
   name: "global.lesson.bio.mitosis.bach1.v1"
   displayName: "Cell Division: Mitosis and the Cell Cycle"
   description: "Interactive lesson imported from Canvas LMS covering the stages of mitosis with knowledge-check widgets."
+  assemblyProfile: "FULL_YEAR"
+  pacingStrategy: "CLASSROOM_SESSION_50MIN"
+  dokLevels:
+    - "DOK1"
+    - "DOK2"
   tags:
     - biology
     - bachillerato
@@ -14,6 +19,11 @@ metadata:
     importedAt: "2026-06-09T00:00:00Z"
 
 spec:
+  assemblyProfile: "FULL_YEAR"
+  pacingStrategy: "CLASSROOM_SESSION_50MIN"
+  dokLevels:
+    - "DOK1"
+    - "DOK2"
   learningObjectives:
     - "Students understand the phases of mitosis."
     - "Students identify differences between mitosis and meiosis."

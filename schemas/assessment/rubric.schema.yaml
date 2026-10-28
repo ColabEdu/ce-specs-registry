@@ -1,7 +1,7 @@
-$id: "https://colabedu.org/schemas/assessment/rubric.v0.9.5.json"
+$id: "https://colabedu.org/schemas/assessment/rubric.v0.9.6.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "BLOCK_RUBRIC"
-description: "Open Pedagogy Specification (OPS) contract for C0 Statutory Rubrics, Assessment Criteria and Crosswalks."
+description: "Open Pedagogy Specification (OPS v0.9.6) contract for C0 Statutory Rubrics, Assessment Criteria and Crosswalks."
 type: "object"
 required:
   - "apiVersion"
@@ -14,7 +14,7 @@ properties:
     enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
   kind:
     type: "string"
-    enum: ["BLOCK_RUBRIC", "Rubric"]
+    enum: ["BLOCK_RUBRIC", "Rubric", "BlockRubric", "RubricSpec"]
   metadata:
     type: "object"
     anyOf:
@@ -50,7 +50,7 @@ properties:
         description: "ISO country code or standard jurisdiction (e.g. ES, US, MX, GLOBAL)."
       version:
         type: "string"
-        default: "0.9.5"
+        default: "0.9.6"
         description: "Semantic version tag of the rubric contract."
       status:
         type: "string"

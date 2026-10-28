@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.10] - 2026-10-28
+
+### Added
+- **Postel's Robustness Law for Assessment Rubrics (`rubric.schema.yaml`)**:
+  - Expanded `properties.kind.enum` to accept `["BLOCK_RUBRIC", "Rubric", "BlockRubric"]` guaranteeing seamless schema validation for both legacy instances and new OPS v0.9.6 drafts.
+  - Recompiled JSON Schema artifacts in `dist/json-schemas/assessment/rubric.schema.json`.
+- **Ecosystem Alignment**:
+  - Bumped schema registry package version to `0.9.10`.
+
 ## [0.9.9] - 2026-10-17
 
 ### Added

@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.5.json"
+$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.6.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Taxonomy"
 description: "Open Pedagogy Specification (OPS) polymorphic contract for Educational Taxonomies."
@@ -53,3 +53,28 @@ properties:
   spec:
     type: "object"
     description: "Hierarchical or payload body of the taxonomy (regions, standards, org levels)."
+    properties:
+      evaluationPolicy:
+        type: "object"
+        description: "Pedagogical evaluation paradigm and archetype requirements."
+        properties:
+          epistemicParadigm:
+            type: "string"
+            enum: ["CLOSED_FACTUAL", "OPEN_DISCURSIVE", "HYBRID_SYNTHETIC"]
+            description: "Epistemic nature of student assessment."
+          requiresArchetypeCalibration:
+            type: "boolean"
+            description: "Whether recipes using this taxonomy must anchor to archetypes."
+          targetCalibrationLevel:
+            type: "string"
+            description: "Target layer for calibration (e.g. C1_RUBRIC_RECIPE, C0_FRAMEWORK)."
+          sourcingTarget:
+            type: "object"
+            properties:
+              documentType:
+                type: "string"
+              officialBands:
+                type: "array"
+                items:
+                  type: "string"
+

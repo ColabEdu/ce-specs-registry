@@ -1,7 +1,7 @@
-$id: "https://colabedu.org/schemas/lms/interactive_lesson.v0.9.5.json"
+$id: "https://colabedu.org/schemas/lms/interactive_lesson.v0.9.6.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "InteractiveLesson"
-description: "Open Pedagogy Specification (OPS) contract for Interactive Lessons generated from LMS packages (Canvas, Moodle) or Curators."
+description: "Open Pedagogy Specification (OPS v0.9.6) contract for Interactive Lessons generated from LMS packages (Canvas, Moodle) or Curators."
 type: "object"
 required:
   - "apiVersion"
@@ -45,12 +45,53 @@ properties:
         type: "string"
       estimatedMinutes:
         type: "integer"
+      assemblyProfile:
+        type: "string"
+        enum: ["FULL_YEAR", "INTENSIVE", "EXAM_MASTERY", "REMEDIATION"]
+        description: "Assembly profile of this lesson unit."
+      pacingStrategy:
+        type: "string"
+        enum: ["CLASSROOM_SESSION_50MIN", "MICROLEARNING_15MIN", "BLOCK_SCHEDULE_90MIN"]
+        description: "Pacing strategy and timing breakdown."
+      dokLevels:
+        type: "array"
+        items:
+          type: "string"
+        description: "Targeted depth of knowledge levels in this lesson."
       referenceCode:
         type: "string"
       oerSources:
         type: "array"
         items:
           type: "object"
+      solutionProvenance:
+        type: "string"
+        enum: ["OFFICIAL_OER_MARKSCHEME", "TEACHER_PROVIDED", "SYNTHETIC_AUDITED"]
+        description: "Whether the lesson solution guide originates from an official publisher markscheme (GOLD), teacher-provided materials (TEACHER), or an audited multi-agent loop (SILVER)."
+      sourceSolutionRef:
+        type: "string"
+        description: "ID reference to the official paired solution document in sources_manifest.json."
+      sourceSolutionLocator:
+        type: "object"
+        description: "Granular locator pinpointing the chapter, unit, or pages within the sourceSolutionRef document."
+        properties:
+          page:
+            type: "integer"
+            description: "Starting page number in the source solution document."
+          pages:
+            type: "array"
+            items:
+              type: "integer"
+            description: "List of page numbers covered by this lesson in the source solution document."
+          section:
+            type: "string"
+            description: "Section or module title within the solution document."
+          chapter:
+            type: "string"
+            description: "Chapter or unit identifier within the solution document."
+      confidenceScore:
+        type: "number"
+        description: "Confidence or coverage score of the paired solution (0.0 to 1.0)."
       description:
         type: "string"
         description: "Overview of instructional content and pedagogical goals."
@@ -72,11 +113,39 @@ properties:
           url:
             type: "string"
             description: "Origin source URL or ingestion file path."
+      seo:
+        type: "object"
+        description: "Declarative SEO and search matching metadata for static catalog generation."
+        properties:
+          slug:
+            type: "string"
+          meta_title:
+            type: "string"
+          meta_description:
+            type: "string"
+          search_queries:
+            type: "array"
+            items:
+              type: "string"
+          featured_axiom:
+            type: "string"
   spec:
     type: "object"
     required:
       - "slides"
     properties:
+      assemblyProfile:
+        type: "string"
+        enum: ["FULL_YEAR", "INTENSIVE", "EXAM_MASTERY", "REMEDIATION"]
+      pacingStrategy:
+        type: "string"
+        enum: ["CLASSROOM_SESSION_50MIN", "MICROLEARNING_15MIN", "BLOCK_SCHEDULE_90MIN"]
+      dokLevels:
+        type: "array"
+        items:
+          type: "string"
+      curricularContext:
+        type: "object"
       learningObjectives:
         type: "array"
         description: "Pedagogical competencies and learning targets covered in this lesson."

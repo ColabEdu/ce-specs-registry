@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.5.json"
+$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.6.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Recipe"
 description: "Open Pedagogy Specification (OPS) contract for C1 Recipes (Evaluation orchestrators linking ExerciseType and Rubric)."
@@ -62,3 +62,21 @@ properties:
       pedagogicalConfig:
         type: "object"
         description: "Fine-grained behavioral parameters (e.g. spelling tolerance, CEFR boundary strictness)."
+      calibrationPolicy:
+        type: "object"
+        description: "Benchmark calibration archetypes policy and injection strategy."
+        properties:
+          archetypeCatalogRef:
+            type: "string"
+            description: "Reference code to the GenericArchetypeCatalog (e.g. archetypes.lomloe.canarias.lengua.redaccion.v1)."
+          injectionStrategy:
+            type: "string"
+            enum: ["IN_CONTEXT_CACHE_SHARED", "FEW_SHOT_DYNAMIC", "DISABLED"]
+            default: "IN_CONTEXT_CACHE_SHARED"
+          compactSnippetsOnly:
+            type: "boolean"
+            default: true
+          maxSnippetsPerCriterion:
+            type: "integer"
+            default: 3
+

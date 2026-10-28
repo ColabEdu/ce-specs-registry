@@ -1,5 +1,5 @@
 {
-  "$id": "https://colabedu.org/schemas/assessment/recipe.v0.9.5.json",
+  "$id": "https://colabedu.org/schemas/assessment/recipe.v0.9.6.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Recipe",
   "description": "Open Pedagogy Specification (OPS) contract for C1 Recipes (Evaluation orchestrators linking ExerciseType and Rubric).",

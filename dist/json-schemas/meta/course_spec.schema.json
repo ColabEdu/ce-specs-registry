@@ -1,8 +1,8 @@
 {
-  "$id": "https://colabedu.org/schemas/meta/course_spec.v0.9.5.json",
+  "$id": "https://colabedu.org/schemas/meta/course_spec.v0.9.6.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CourseSpec",
-  "description": "Open Pedagogy Specification (OPS) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course).",
+  "description": "Open Pedagogy Specification (OPS v0.9.6) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course).",
   "type": "object",
   "required": [
     "kind",
@@ -72,7 +72,7 @@
         },
         "version": {
           "type": "string",
-          "default": "0.9.5",
+          "default": "0.9.6",
           "description": "Semantic version tag of the course specification."
         },
         "authority": {
@@ -85,6 +85,73 @@
             "type": "string"
           },
           "description": "Taxonomy tags and curricular keywords for catalog indexing."
+        },
+        "standard": {
+          "type": "string",
+          "description": "Standard identifier (e.g. standard.lomloe.es)."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country ISO code (e.g. ES, US, MX)."
+        },
+        "level": {
+          "type": "string",
+          "description": "Target grade or level code (e.g. 1_ESO, 2_BACH)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject matter code (e.g. lengua_castellana)."
+        },
+        "multi_source_manifest": {
+          "type": "array",
+          "description": "Cryptographically verified L0/L3 multi-OER sources composing this course.",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "source_id"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "Pedagogical role of this source (e.g. CORE_THEORY, WORKSHOPS, BENCHMARK_ASSESSMENTS)."
+              },
+              "source_id": {
+                "type": "string",
+                "description": "Source ID registered in sources_manifest.json."
+              },
+              "title": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "seo": {
+          "type": "object",
+          "description": "Declarative SEO metadata for static course catalog generation.",
+          "properties": {
+            "slug": {
+              "type": "string"
+            },
+            "meta_title": {
+              "type": "string"
+            },
+            "meta_description": {
+              "type": "string"
+            },
+            "search_queries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -99,6 +166,28 @@
           "type": "string",
           "description": "Reference code to the underlying official PathwayTemplate curriculum framework."
         },
+        "taxonomy_ref": {
+          "type": "string",
+          "description": "Canonical reference to the primary curriculum Taxonomy."
+        },
+        "rubric_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "References to canonical rubrics linked to this course."
+        },
+        "recipe_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "References to pedagogical recipes for exercise and assessment generation."
+        },
+        "assembly_policy_ref": {
+          "type": "string",
+          "description": "Reference to the assembly policy spec governing unit composition."
+        },
         "modality": {
           "type": "string",
           "enum": [
@@ -107,7 +196,33 @@
             "EXAM_MASTERY",
             "REMEDIATION"
           ],
-          "description": "Academic delivery track and pacing modality."
+          "description": "Academic delivery track and pacing modality (alias for assemblyProfile)."
+        },
+        "assemblyProfile": {
+          "type": "string",
+          "enum": [
+            "FULL_YEAR",
+            "INTENSIVE",
+            "EXAM_MASTERY",
+            "REMEDIATION"
+          ],
+          "description": "Target academic pacing track and assembly profile."
+        },
+        "pacingStrategy": {
+          "type": "string",
+          "enum": [
+            "CLASSROOM_SESSION_50MIN",
+            "MICROLEARNING_15MIN",
+            "BLOCK_SCHEDULE_90MIN"
+          ],
+          "description": "Session granularity and instructional pacing strategy."
+        },
+        "dokLevels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Depth of Knowledge levels targeted in this course (DOK 1-4)."
         },
         "academic_year": {
           "type": "string",

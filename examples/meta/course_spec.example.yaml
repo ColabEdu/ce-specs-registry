@@ -5,12 +5,20 @@ metadata:
   name: "IB Spanish B — Standard Level"
   description: "IB Spanish B course for Standard Level (SL). Target CEFR level: B2."
   author: "ColabEdu Core"
-  version: "0.9.4"
+  version: "0.9.6"
   authority: "GLOBAL"
 spec:
   standardRef: "standard.ib.spanish_b"
   pathway_template_ref: "tmpl.ib.spanish_b.sl.v1"
+  taxonomy_ref: "taxonomy.ib.spanish_b"
+  rubric_refs:
+    - "rubric.ib.spanish_b.criterion_a"
   modality: "FULL_YEAR"
+  assemblyProfile: "FULL_YEAR"
+  pacingStrategy: "CLASSROOM_SESSION_50MIN"
+  dokLevels:
+    - "DOK2"
+    - "DOK3"
   academic_year: "2026-2027"
   target_weeks: 36
   misconceptionRefs:

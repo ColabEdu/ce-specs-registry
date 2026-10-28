@@ -13,6 +13,11 @@ spec:
 
     Your teacher wants you to talk about an important tradition celebrated in
     Texas or in a Spanish-speaking country (such as Cinco de Mayo or the Rodeo).
+  solutionProvenance: "OFFICIAL_OER_MARKSCHEME"
+  sourceSolutionRef: "src.us.actfl.aappl.2024.scoring_guide"
+  sourceSolutionLocator:
+    page: 14
+    section: "Presentational Speaking Rubric & Sample Criteria"
   exercises:
     - id: q1
       type: audio_response
@@ -21,3 +26,10 @@ spec:
       maxScore: 4.0
       targetCompetencies:
         - lote-presentational
+      answerKey:
+        format: "QUALITATIVE_CRITERIA"
+        scoringRule: "Award 4.0 for sustained presentation with rich cultural detail, clear pronunciation, and varied vocabulary."
+        acceptableCriteria:
+          - "Identifies specific tradition (e.g. Cinco de Mayo, Rodeo) and historical or cultural context."
+          - "Describes at least two distinct activities performed during the event."
+          - "Demonstrates Novice-High / Intermediate-Low oral proficiency in target language."
