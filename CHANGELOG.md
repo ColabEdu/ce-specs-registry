@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.11] - 2026-11-12
+
+### Added
+- **Evolución del Esquema de Lección Interactiva (`interactive_lesson.schema.yaml`)**:
+  - Soporte formal para la estructura socrática de 10 diapositivas, incluyendo metadatos de diagramas vectoriales, widgets de dominio y cuestiones de tribunal evaluador en diapositivas finales.
+- **Ampliación del Esquema de Ejercicios (`exercise_spec.schema.yaml`)**:
+  - Nuevos tipos de interacción A2UI admitidos: `spot_and_swap`, `timeline_sorter`, `chemical_balancer`.
+
+### Changed
+- **Ecosystem Alignment**: Bump de versión a **`0.9.11`**.
+
 ## [0.9.10] - 2026-10-28
 
 ### Added

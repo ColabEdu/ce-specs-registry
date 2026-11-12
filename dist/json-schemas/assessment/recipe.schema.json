@@ -96,6 +96,33 @@
         "pedagogicalConfig": {
           "type": "object",
           "description": "Fine-grained behavioral parameters (e.g. spelling tolerance, CEFR boundary strictness)."
+        },
+        "calibrationPolicy": {
+          "type": "object",
+          "description": "Benchmark calibration archetypes policy and injection strategy.",
+          "properties": {
+            "archetypeCatalogRef": {
+              "type": "string",
+              "description": "Reference code to the GenericArchetypeCatalog (e.g. archetypes.lomloe.canarias.lengua.redaccion.v1)."
+            },
+            "injectionStrategy": {
+              "type": "string",
+              "enum": [
+                "IN_CONTEXT_CACHE_SHARED",
+                "FEW_SHOT_DYNAMIC",
+                "DISABLED"
+              ],
+              "default": "IN_CONTEXT_CACHE_SHARED"
+            },
+            "compactSnippetsOnly": {
+              "type": "boolean",
+              "default": true
+            },
+            "maxSnippetsPerCriterion": {
+              "type": "integer",
+              "default": 3
+            }
+          }
         }
       }
     }

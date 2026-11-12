@@ -80,7 +80,46 @@
     },
     "spec": {
       "type": "object",
-      "description": "Hierarchical or payload body of the taxonomy (regions, standards, org levels)."
+      "description": "Hierarchical or payload body of the taxonomy (regions, standards, org levels).",
+      "properties": {
+        "evaluationPolicy": {
+          "type": "object",
+          "description": "Pedagogical evaluation paradigm and archetype requirements.",
+          "properties": {
+            "epistemicParadigm": {
+              "type": "string",
+              "enum": [
+                "CLOSED_FACTUAL",
+                "OPEN_DISCURSIVE",
+                "HYBRID_SYNTHETIC"
+              ],
+              "description": "Epistemic nature of student assessment."
+            },
+            "requiresArchetypeCalibration": {
+              "type": "boolean",
+              "description": "Whether recipes using this taxonomy must anchor to archetypes."
+            },
+            "targetCalibrationLevel": {
+              "type": "string",
+              "description": "Target layer for calibration (e.g. C1_RUBRIC_RECIPE, C0_FRAMEWORK)."
+            },
+            "sourcingTarget": {
+              "type": "object",
+              "properties": {
+                "documentType": {
+                  "type": "string"
+                },
+                "officialBands": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

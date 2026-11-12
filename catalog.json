@@ -22,7 +22,8 @@
         { "category": "LOCATION", "schemaPath": "schemas/taxonomy/taxonomy.location.schema.yaml" },
         { "category": "MASTERY_SCALES", "schemaPath": "schemas/taxonomy/taxonomy.mastery_scales.schema.yaml" },
         { "category": "STANDARD", "schemaPath": "schemas/taxonomy/taxonomy.standard.schema.yaml" },
-        { "category": "POLICY", "schemaPath": "schemas/taxonomy/taxonomy.base.schema.yaml" }
+        { "category": "POLICY", "schemaPath": "schemas/taxonomy/taxonomy.base.schema.yaml" },
+        { "category": "BLUEPRINT", "schemaPath": "schemas/taxonomy/taxonomy.base.schema.yaml" }
       ]
     },
     "ExerciseType": {

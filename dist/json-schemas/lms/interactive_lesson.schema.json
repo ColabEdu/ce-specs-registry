@@ -208,6 +208,57 @@
               "type": "string"
             }
           }
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Provenance metadata tracking the authorship origin, license, and community or institutional source.",
+          "properties": {
+            "originType": {
+              "type": "string",
+              "enum": [
+                "COLABEDU_NATIVE",
+                "INSTITUTIONAL_OFFICIAL",
+                "OER_TRANSFORMED",
+                "COMMUNITY_CONTRIBUTED"
+              ],
+              "description": "Origin classification of the specification."
+            },
+            "author": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "organization": {
+                  "type": "string"
+                },
+                "school": {
+                  "type": "string"
+                }
+              }
+            },
+            "license": {
+              "type": "string",
+              "description": "Open license identifier (e.g. CC-BY-4.0, CC-BY-SA-4.0)."
+            },
+            "sourceUrl": {
+              "type": "string",
+              "description": "Direct URL to the original open repository or publisher source."
+            },
+            "pedagogicalIntent": {
+              "type": "string",
+              "enum": [
+                "CORE",
+                "REINFORCEMENT",
+                "EXTENSION",
+                "EXAM_PRACTICE"
+              ],
+              "description": "Pedagogical role of this lesson (core syllabus, remedial reinforcement, or extension)."
+            }
+          }
         }
       }
     },
@@ -294,7 +345,19 @@
                 "type": "string"
               },
               "embeddedWidget": {
-                "type": "object"
+                "type": "object",
+                "description": "A2UI reactive widget embedded in this slide (e.g. quiz_widget, math_parameter_slider, limit_table_stepper, function_plotter_interactive, justification_scaffolder_widget, step_by_step_cas_scratchpad, mermaid_viewer, grouping_widget).",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "props": {
+                    "type": "object"
+                  }
+                }
               },
               "assets": {
                 "type": "array",

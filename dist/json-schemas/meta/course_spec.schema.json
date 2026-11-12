@@ -184,6 +184,22 @@
           },
           "description": "References to pedagogical recipes for exercise and assessment generation."
         },
+        "archetype_catalog_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "References to generic calibration archetype catalogs for open/discursive evaluation."
+        },
+        "epistemicParadigm": {
+          "type": "string",
+          "enum": [
+            "CLOSED_FACTUAL",
+            "OPEN_DISCURSIVE",
+            "HYBRID_SYNTHETIC"
+          ],
+          "description": "Epistemic nature of evaluation for this course."
+        },
         "assembly_policy_ref": {
           "type": "string",
           "description": "Reference to the assembly policy spec governing unit composition."
