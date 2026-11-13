@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.12] - 2026-11-13
+
+### Added
+- **Evaluación Competencial y Proyección Multi-Marco en Grading V2 (`rubric.schema.yaml`, `taxonomy.base.schema.yaml`, `recipe.schema.yaml`)**:
+  - `rubric.schema.yaml`: soporte opcional para `weight`, `projection_authority` (`NORMATIVE` | `TERMINOLOGICAL` | `INTERPRETIVE`) y `source_ref` (obligatorio cuando la autoridad es `NORMATIVE` o `TERMINOLOGICAL`) tanto en `spec.taxonomy_crosswalks` como en `spec.criteria[].maps_to_taxonomy`.
+  - `taxonomy.base.schema.yaml`: propiedades aditivas opcionales `provenance`, `competencies`, `descriptors`, `subject_competency_matrix` y `proficiency_scale` (`scale_authority`, `longitudinal_only`) para fundamentación L0 de descriptores operativos y escalas longitudinales.
+  - `recipe.schema.yaml`: bloque opcional `competencyHighlightDirectives` con guardrails de calibración (`requireLiteralDescriptorAnchor`, `forbidEvaluativeAdjectives`, `forbidScoresAndLevels`, `requireEvidenceQuote`, `allowedProjectionAuthorities`).
+
+### Changed
+- **Contrato Canónico Único OPS v0.9.11 (`catalog.json`, `schemas/**`, `dist/json-schemas/**`)**:
+  - `rubric.schema.yaml`: exigido `required: ["criteria"]` en `spec`, consolidando `weight` ($0.0\text{–}1.0$), `maxScore`, `levels[].score` y `maps_to_taxonomy` como contrato canónico único (eliminando dialectos heredados `dimensions`, `criteriaBlocks`, `weightPct`, `criteriaRef`, `targetRubricRef`).
+  - Sincronizados todos los meta-esquemas (`$id: *.v0.9.11.json`), `catalog.json` (`version: "0.9.11"`, `clientCompatibility >= 0.9.11`) y compilación de los 11 JSON Schemas (`dist/json-schemas/**`).
+- **Ecosystem Alignment**: Bump de versión de paquete (`package.json`) a **`0.9.12`**.
+
 ## [0.9.11] - 2026-11-12
 
 ### Added

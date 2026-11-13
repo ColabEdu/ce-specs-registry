@@ -1,8 +1,8 @@
 {
-  "$id": "https://colabedu.org/schemas/assessment/archetype_catalog.v0.9.6.json",
+  "$id": "https://colabedu.org/schemas/assessment/archetype_catalog.v0.9.11.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "GenericArchetypeCatalog",
-  "description": "Open Pedagogy Specification (OPS v0.9.6) contract for generic benchmark calibration archetypes (Few-Shot In-Context Grounding).",
+  "description": "Open Pedagogy Specification (OPS v0.9.11) contract for generic benchmark calibration archetypes (Few-Shot In-Context Grounding).",
   "type": "object",
   "required": [
     "apiVersion",

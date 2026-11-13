@@ -1,7 +1,7 @@
-$id: "https://colabedu.org/schemas/assessment/rubric.v0.9.6.json"
+$id: "https://colabedu.org/schemas/assessment/rubric.v0.9.11.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "BLOCK_RUBRIC"
-description: "Open Pedagogy Specification (OPS v0.9.6) contract for C0 Statutory Rubrics, Assessment Criteria and Crosswalks."
+description: "Open Pedagogy Specification (OPS v0.9.11) contract for C0 Statutory Rubrics, Assessment Criteria and Crosswalks."
 type: "object"
 required:
   - "apiVersion"
@@ -50,7 +50,7 @@ properties:
         description: "ISO country code or standard jurisdiction (e.g. ES, US, MX, GLOBAL)."
       version:
         type: "string"
-        default: "0.9.6"
+        default: "0.9.11"
         description: "Semantic version tag of the rubric contract."
       status:
         type: "string"
@@ -59,10 +59,15 @@ properties:
         description: "Lifecycle state (ACTIVE = normative and verified for grading)."
   spec:
     type: "object"
+    anyOf:
+      - required: ["criteria"]
+      - required: ["levels"]
     properties:
+      maxScore:
+        type: "number"
+        description: "Canonical maximum score for the rubric."
       scale:
-        type: "string"
-        description: "Scoring scale reference (e.g. ebau_10, lomloe_10, actfl_ap_5, ib_7)."
+        description: "Scoring scale reference (e.g. ebau_10, lomloe_10, actfl_ap_5, ib_7) or scale definition object."
       taxonomy_crosswalks:
         type: "array"
         description: "Mappable transversal competencies and key skill alignments."
@@ -74,6 +79,13 @@ properties:
             taxonomy_ref:
               type: "string"
               description: "Reference code to the target taxonomy competency."
+            projection_authority:
+              type: "string"
+              enum: ["NORMATIVE", "TERMINOLOGICAL", "INTERPRETIVE"]
+              description: "Strength of the official backing for this alignment. When omitted, engines MUST treat it as INTERPRETIVE."
+            source_ref:
+              type: "string"
+              description: "Id of the entry in sources_manifest.json that backs the alignment. Required when projection_authority is NORMATIVE or TERMINOLOGICAL."
       criteria:
         type: "array"
         description: "List of analytical grading criteria with weights, descriptors, and levels."
@@ -87,8 +99,12 @@ properties:
               type: "string"
             name:
               type: "string"
+            maxScore:
+              type: "number"
             weight:
               type: "number"
+              minimum: 0
+              maximum: 1
             maps_to_taxonomy:
               type: "array"
               items:
@@ -96,18 +112,49 @@ properties:
                 properties:
                   ref:
                     type: "string"
+                  taxonomy_ref:
+                    type: "string"
+                  framework:
+                    type: "string"
                   node:
                     type: "string"
+                  code:
+                    type: "string"
+                  weight:
+                    type: "number"
+                    exclusiveMinimum: 0
+                    description: "Optional relative contribution of this criterion to the target node. When omitted, engines MUST default to the criterion's maximum points (backwards compatible with specs that predate this field)."
+                  projection_authority:
+                    type: "string"
+                    enum: ["NORMATIVE", "TERMINOLOGICAL", "INTERPRETIVE"]
+                    description: "Strength of the official backing for this criterion-to-node link. NORMATIVE: literal in the official text of the same framework. TERMINOLOGICAL: an official source states it builds on the other. INTERPRETIVE: ColabEdu proposal with no official text. When omitted, engines MUST treat the link as INTERPRETIVE."
+                  source_ref:
+                    type: "string"
+                    description: "Id of the entry in ce-specs/sources/sources_manifest.json that backs the link. Required when projection_authority is NORMATIVE or TERMINOLOGICAL; MUST be omitted when INTERPRETIVE."
+                allOf:
+                  - if:
+                      required: ["projection_authority"]
+                      properties:
+                        projection_authority:
+                          enum: ["NORMATIVE", "TERMINOLOGICAL"]
+                    then:
+                      required: ["source_ref"]
             levels:
-              type: "array"
-              items:
-                type: "object"
-                properties:
-                  level:
-                    type: "string"
-                  points:
-                    type: "number"
-                  score:
-                    type: "number"
-                  description:
-                    type: "string"
+              oneOf:
+                - type: "array"
+                  items:
+                    type: "object"
+                    required:
+                      - "score"
+                    properties:
+                      id:
+                        type: "string"
+                      label:
+                        type: "string"
+                      level:
+                        type: "string"
+                      score:
+                        type: "number"
+                      description:
+                        type: "string"
+                - type: "object"

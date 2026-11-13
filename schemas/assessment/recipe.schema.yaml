@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.6.json"
+$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.11.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Recipe"
 description: "Open Pedagogy Specification (OPS) contract for C1 Recipes (Evaluation orchestrators linking ExerciseType and Rubric)."
@@ -39,7 +39,7 @@ properties:
         description: "Descriptive title of the recipe."
       version:
         type: "string"
-        default: "0.9.5"
+        default: "0.9.11"
         description: "Semantic version tag of the recipe."
   spec:
     type: "object"
@@ -79,4 +79,36 @@ properties:
           maxSnippetsPerCriterion:
             type: "integer"
             default: 3
+      competencyHighlightDirectives:
+        type: "object"
+        description: "Calibration guardrails for qualitative competencyFormativeHighlights in Grading V2."
+        properties:
+          enabled:
+            type: "boolean"
+            default: false
+            description: "When true, RecipeCompilerService injects competencyFormativeHighlights into the structured JSON output schema."
+          requireLiteralDescriptorAnchor:
+            type: "boolean"
+            default: true
+            description: "Requires each highlight to anchor directly to the official L0 operational descriptor text."
+          forbidEvaluativeAdjectives:
+            type: "boolean"
+            default: true
+            description: "Prohibits holistic band adjectives (Excelente, Sobresaliente, Insuficiente, Novice, Advanced) in qualitative observations."
+          forbidScoresAndLevels:
+            type: "boolean"
+            default: true
+            description: "Prohibits numerical scores, percentages, or proficiency band claims inside formative highlights."
+          requireEvidenceQuote:
+            type: "boolean"
+            default: true
+            description: "Requires a literal quote or concrete span from the student submission."
+          allowedProjectionAuthorities:
+            type: "array"
+            items:
+              type: "string"
+              enum: ["NORMATIVE", "TERMINOLOGICAL", "INTERPRETIVE"]
+            default: ["NORMATIVE", "TERMINOLOGICAL"]
+            description: "Only projections with these authority levels receive LLM formative highlights."
+
 

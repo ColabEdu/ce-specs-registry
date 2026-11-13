@@ -1,5 +1,5 @@
 {
-  "$id": "https://colabedu.org/schemas/assessment/exercise_spec.v0.9.6.json",
+  "$id": "https://colabedu.org/schemas/assessment/exercise_spec.v0.9.11.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ExerciseSpec",
   "description": "Open Pedagogy Specification (OPS) contract for ExerciseSpec (assigned student tasks, essay prompts, quizzes, oral tasks).",
@@ -72,7 +72,7 @@
         },
         "version": {
           "type": "string",
-          "default": "0.9.5",
+          "default": "0.9.11",
           "description": "Semantic version tag of the exercise specification."
         },
         "description": {

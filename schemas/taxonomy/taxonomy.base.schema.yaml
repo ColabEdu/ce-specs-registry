@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.6.json"
+$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.11.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Taxonomy"
 description: "Open Pedagogy Specification (OPS) polymorphic contract for Educational Taxonomies."
@@ -48,7 +48,7 @@ properties:
         description: "ISO country code or global reference."
       version:
         type: "string"
-        default: "0.9.5"
+        default: "0.9.11"
         description: "Semantic version tag of the taxonomy definition."
   spec:
     type: "object"
@@ -77,4 +77,124 @@ properties:
                 type: "array"
                 items:
                   type: "string"
+      provenance:
+        type: "object"
+        description: "L0 normative grounding provenance linking to ce-specs/sources/sources_manifest.json."
+        properties:
+          source_ref:
+            type: "string"
+            description: "Primary manifest ID in ce-specs/sources/sources_manifest.json."
+          additional_source_refs:
+            type: "array"
+            items:
+              type: "string"
+            description: "Additional L0 manifest IDs backing this taxonomy."
+          official_reference:
+            type: "string"
+            description: "Official legal or institutional citation (e.g. BOE-A-2022-5521, RD 243/2022 Anexo I)."
+          verified_sha256:
+            type: "string"
+            description: "SHA-256 checksum of the primary L0 source document."
+      competencies:
+        type: "array"
+        description: "Top-level key competences, goal areas, or skill categories."
+        items:
+          type: "object"
+          required: ["code", "name"]
+          properties:
+            id:
+              type: "string"
+            code:
+              type: "string"
+              description: "Canonical code (e.g. CCL, STEM, 1.A, WL.CM1)."
+            name:
+              type: "string"
+              description: "Official name of the competence or standard."
+            official_descriptor:
+              type: "string"
+              description: "Verbatim text from the L0 normative source."
+            source_ref:
+              type: "string"
+              description: "L0 manifest ID for this entry."
+      descriptors:
+        type: "array"
+        description: "Granular operational descriptors, indicators, or sub-standards (e.g. CCL1..CCEC4, 1.A..3.A)."
+        items:
+          type: "object"
+          required: ["code", "official_descriptor"]
+          properties:
+            id:
+              type: "string"
+            code:
+              type: "string"
+              description: "Operational descriptor code (e.g. CCL1, CPSAA3.1, 1.A, WL.CM1.I)."
+            parent_code:
+              type: "string"
+              description: "Parent competence or category code (e.g. CCL, CPSAA, 1)."
+            name:
+              type: "string"
+              description: "Short label or title when defined by the standard."
+            official_descriptor:
+              type: "string"
+              description: "Literal end-of-stage or target operational descriptor from the L0 document."
+            source_ref:
+              type: "string"
+              description: "L0 manifest ID backing this descriptor."
+      subject_competency_matrix:
+        type: "array"
+        description: "Normative matrix linking subject-specific competencies (e.g. LCL CE1..CE10) to operational descriptors."
+        items:
+          type: "object"
+          required: ["specific_competency_code", "linked_descriptors", "projection_authority", "source_ref"]
+          properties:
+            subject_code:
+              type: "string"
+              description: "Subject identifier (e.g. LCL, LENGUA_EXTRANJERA)."
+            specific_competency_code:
+              type: "string"
+              description: "Specific competency identifier (e.g. CE1, CE2)."
+            title:
+              type: "string"
+              description: "Summary or literal text of the specific competency."
+            linked_descriptors:
+              type: "array"
+              items:
+                type: "string"
+              description: "Unweighted binary list of operational descriptors linked by law (e.g. [CCL1, CCL5, CP2])."
+            projection_authority:
+              type: "string"
+              enum: ["NORMATIVE", "TERMINOLOGICAL", "INTERPRETIVE"]
+            source_ref:
+              type: "string"
+      proficiency_scale:
+        type: "object"
+        description: "Proficiency or mastery scale governance for longitudinal vs single-task reporting."
+        properties:
+          scale_authority:
+            type: "string"
+            enum: ["NORMATIVE", "INSTITUTIONAL"]
+            description: "Whether the scale bands come from an L0 standard or are an institutional rubric scale."
+          longitudinal_only:
+            type: "boolean"
+            default: false
+            description: "If true (e.g. ACTFL 2024 or CA WLS 2019 proficiency ranges), bands must only be assigned on longitudinal profiles, never on a single task."
+          source_ref:
+            type: "string"
+          levels:
+            type: "array"
+            items:
+              type: "object"
+              required: ["code", "label"]
+              properties:
+                code:
+                  type: "string"
+                label:
+                  type: "string"
+                sublevels:
+                  type: "array"
+                  items:
+                    type: "string"
+                descriptor:
+                  type: "string"
+
 

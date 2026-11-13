@@ -23,3 +23,28 @@ spec:
       name: "Infantil"
     - id: org.lvl.es.primaria
       name: "Primaria"
+  provenance:
+    source_ref: "src.es.national.boe.rd243_2022_bachillerato"
+    official_reference: "Real Decreto 243/2022, de 5 de abril (BOE-A-2022-5521), Anexo I"
+    verified_sha256: "f4830be1b983b283f6722d97eb7a02a8f6f74036e8ab97450ec7ec404d340928"
+  competencies:
+    - code: "CCL"
+      name: "Competencia en comunicación lingüística"
+      source_ref: "src.es.national.boe.rd243_2022_bachillerato"
+  descriptors:
+    - code: "CCL1"
+      parent_code: "CCL"
+      official_descriptor: "Se expresa de forma oral, escrita, signada o multimodal con fluidez, coherencia, cohesión y adecuación."
+      source_ref: "src.es.national.boe.rd243_2022_bachillerato"
+  subject_competency_matrix:
+    - subject_code: "LCL"
+      specific_competency_code: "CE1"
+      linked_descriptors: ["CCL1", "CCL5", "CP2", "CP3", "CC1", "CC2", "CCEC1"]
+      projection_authority: "NORMATIVE"
+      source_ref: "src.es.national.boe.rd243_2022_bachillerato"
+  proficiency_scale:
+    scale_authority: "INSTITUTIONAL"
+    longitudinal_only: false
+    levels:
+      - code: "DOMINIO"
+        label: "Dominio"

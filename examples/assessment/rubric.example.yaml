@@ -10,9 +10,26 @@ metadata:
   version: "1.0.0"
 spec:
   scale: "actfl_ap_5"
+  taxonomy_crosswalks:
+    - taxonomy_ref: "standard.ap.spanish_language.v1"
+      code: "1.A"
+      weight: 0.6
+      projection_authority: "NORMATIVE"
+      source_ref: "src.us.collegeboard.ap_spanish_language_ced_2026"
+    - taxonomy_ref: "standard.actfl.wrs.v1"
+      code: "COM.INTERPRETIVE"
+      weight: 0.4
+      projection_authority: "TERMINOLOGICAL"
+      source_ref: "src.intl.actfl.world_readiness"
   criteria:
     - id: "content"
       name: "Content"
+      maps_to_taxonomy:
+        - framework: "standard.ap.spanish_language.v1"
+          code: "1.A"
+          weight: 1.0
+          projection_authority: "NORMATIVE"
+          source_ref: "src.us.collegeboard.ap_spanish_language_ced_2026"
       levels:
         - score: 5
           label: "Sobresaliente"

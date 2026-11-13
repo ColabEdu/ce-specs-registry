@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/assessment/exercise_type.v0.9.6.json"
+$id: "https://colabedu.org/schemas/assessment/exercise_type.v0.9.11.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "ExerciseType"
 description: "Open Pedagogy Specification (OPS) contract for C1 Exercise Types (UI/UX layouts, widgets and form configurations)."
@@ -40,7 +40,7 @@ properties:
         description: "Human-readable label displayed in authoring editors and catalogs."
       version:
         type: "string"
-        default: "0.9.5"
+        default: "0.9.11"
         description: "Semantic version of the exercise type contract."
       status:
         type: "string"

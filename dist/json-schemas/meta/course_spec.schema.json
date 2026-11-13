@@ -1,8 +1,8 @@
 {
-  "$id": "https://colabedu.org/schemas/meta/course_spec.v0.9.6.json",
+  "$id": "https://colabedu.org/schemas/meta/course_spec.v0.9.11.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CourseSpec",
-  "description": "Open Pedagogy Specification (OPS v0.9.6) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course).",
+  "description": "Open Pedagogy Specification (OPS v0.9.11) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course).",
   "type": "object",
   "required": [
     "kind",
@@ -72,7 +72,7 @@
         },
         "version": {
           "type": "string",
-          "default": "0.9.6",
+          "default": "0.9.11",
           "description": "Semantic version tag of the course specification."
         },
         "authority": {

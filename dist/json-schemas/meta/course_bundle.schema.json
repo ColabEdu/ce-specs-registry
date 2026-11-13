@@ -1,5 +1,5 @@
 {
-  "$id": "https://colabedu.org/schemas/meta/course_bundle.v0.9.6.json",
+  "$id": "https://colabedu.org/schemas/meta/course_bundle.v0.9.11.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CourseBundle",
   "description": "Open Pedagogy Specification (OPS) contract for Course Bundles (aggregated package of lessons, units and assessments).",
@@ -94,7 +94,7 @@
         },
         "version": {
           "type": "string",
-          "default": "0.9.5",
+          "default": "0.9.11",
           "description": "Semantic version tag of the bundle package."
         }
       }

@@ -20,3 +20,12 @@ spec:
     rubric_refs:
       - global.c0.ap.spanish_literature.essay.text_comparison.v1.v1.6a4ae1
     directive_refs: []
+  competencyHighlightDirectives:
+    enabled: true
+    requireLiteralDescriptorAnchor: true
+    forbidEvaluativeAdjectives: true
+    forbidScoresAndLevels: true
+    requireEvidenceQuote: true
+    allowedProjectionAuthorities:
+      - "NORMATIVE"
+      - "TERMINOLOGICAL"

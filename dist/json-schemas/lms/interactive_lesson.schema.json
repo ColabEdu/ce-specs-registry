@@ -1,8 +1,8 @@
 {
-  "$id": "https://colabedu.org/schemas/lms/interactive_lesson.v0.9.6.json",
+  "$id": "https://colabedu.org/schemas/lms/interactive_lesson.v0.9.11.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "InteractiveLesson",
-  "description": "Open Pedagogy Specification (OPS v0.9.6) contract for Interactive Lessons generated from LMS packages (Canvas, Moodle) or Curators.",
+  "description": "Open Pedagogy Specification (OPS v0.9.11) contract for Interactive Lessons generated from LMS packages (Canvas, Moodle) or Curators.",
   "type": "object",
   "required": [
     "apiVersion",
