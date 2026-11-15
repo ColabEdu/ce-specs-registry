@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.11.json"
+$id: "https://colabedu.org/schemas/assessment/recipe.v0.9.12.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Recipe"
 description: "Open Pedagogy Specification (OPS) contract for C1 Recipes (Evaluation orchestrators linking ExerciseType and Rubric)."
@@ -39,7 +39,7 @@ properties:
         description: "Descriptive title of the recipe."
       version:
         type: "string"
-        default: "0.9.11"
+        default: "0.9.12"
         description: "Semantic version tag of the recipe."
   spec:
     type: "object"
@@ -50,6 +50,14 @@ properties:
       rubricRef:
         type: "string"
         description: "Reference code to the grading rubric (BLOCK_RUBRIC C0/C2)."
+      taxonomyRef:
+        type: "string"
+        description: "Reference code to the curriculum taxonomy (Taxonomy C0)."
+      evaluatedCompetencies:
+        type: "array"
+        items:
+          type: "string"
+        description: "Canonical English-keyed list of competency codes evaluated by this recipe (OPS v0.9.12+)."
       evaluatorPersonaRef:
         type: "string"
         description: "Reference to the AI didactic persona or tone profile (Persona C3)."
