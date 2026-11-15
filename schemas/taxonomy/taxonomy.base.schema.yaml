@@ -1,4 +1,4 @@
-$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.11.json"
+$id: "https://colabedu.org/schemas/taxonomy/taxonomy.base.v0.9.12.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "Taxonomy"
 description: "Open Pedagogy Specification (OPS) polymorphic contract for Educational Taxonomies."
@@ -48,7 +48,7 @@ properties:
         description: "ISO country code or global reference."
       version:
         type: "string"
-        default: "0.9.11"
+        default: "0.9.12"
         description: "Semantic version tag of the taxonomy definition."
   spec:
     type: "object"
@@ -196,5 +196,44 @@ properties:
                     type: "string"
                 descriptor:
                   type: "string"
+      specificCompetencies:
+        type: "array"
+        description: "Canonical English-keyed subject-specific competencies (OPS v0.9.12+)."
+        items:
+          type: "object"
+          properties:
+            id:
+              type: "string"
+            code:
+              type: "string"
+            title:
+              type: "string"
+            name:
+              type: "string"
+            description:
+              type: "string"
+            operationalDescriptors:
+              type: "array"
+              items:
+                type: "string"
+      evaluationCriteria:
+        type: "array"
+        description: "Canonical English-keyed evaluation criteria linked to specific competencies and scoped operational descriptors (OPS v0.9.12+)."
+        items:
+          type: "object"
+          properties:
+            id:
+              type: "string"
+            code:
+              type: "string"
+            competencyRef:
+              type: "string"
+            description:
+              type: "string"
+            operationalDescriptors:
+              type: "array"
+              items:
+                type: "string"
+              description: "Criterion-scoped operational descriptors preventing blind fan-out (Competency Bleed)."
 
 
