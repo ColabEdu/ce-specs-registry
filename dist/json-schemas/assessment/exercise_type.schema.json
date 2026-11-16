@@ -97,6 +97,31 @@
           "type": "string",
           "description": "Main type discriminator alias used by the evaluation engine (e.g. free_text, audio_response)."
         },
+        "uiStatus": {
+          "type": "string",
+          "enum": [
+            "PLANNED",
+            "TESTING",
+            "ACTIVE"
+          ],
+          "default": "PLANNED",
+          "description": "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection."
+        },
+        "payloadExample": {
+          "type": "object",
+          "description": "Minimal valid JSON/YAML props contract consumed by EmbeddedWidgetResolver.dart and Curator prompts."
+        },
+        "deprecatedAliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Legacy widget IDs retired in favor of spec.type."
+        },
+        "replacedBy": {
+          "type": "string",
+          "description": "Canonical spec.type that replaces this legacy ExerciseType."
+        },
         "ui_components": {
           "type": "array",
           "description": "List of frontend UI widgets to dynamically render for student input (Flutter/React).",
