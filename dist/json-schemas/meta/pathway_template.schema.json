@@ -108,6 +108,194 @@
           "items": {
             "type": "object"
           }
+        },
+        "examProfile": {
+          "type": "object",
+          "description": "Declarative official examination profile generated in NormativeMatrix (replaces hardcoded PAU/AP/IB exam templates).",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Display title template for official exam simulations."
+            },
+            "organization": {
+              "type": "string",
+              "description": "Examining board or official authority (e.g. College Board, IB, Comisión PAU)."
+            },
+            "legalReference": {
+              "type": "string",
+              "description": "Official decree, CED, or guide reference."
+            },
+            "durationMinutes": {
+              "type": "integer",
+              "description": "Official examination duration in minutes."
+            },
+            "maxScore": {
+              "type": "number",
+              "description": "Maximum exam score (e.g. 10.0, 5.0, 7.0, 100.0)."
+            },
+            "passingScore": {
+              "type": "number",
+              "description": "Passing threshold on the official scale."
+            },
+            "scoringNotes": {
+              "type": "string",
+              "description": "Official scoring and formal/orthographic weighting instructions."
+            },
+            "sections": {
+              "type": "array",
+              "description": "Ordered exam sections/blocks (e.g. MCQ, SAQ, DBQ, LEQ, FRQ, Paper 1, Bloque A).",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "title",
+                  "format"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "description": "Canonical section format (MCQ, SAQ, DBQ, LEQ, FRQ, OPEN_PROBLEM, TEXT_ANALYSIS, ORAL, LAB)."
+                  },
+                  "questionCount": {
+                    "type": "integer"
+                  },
+                  "pointsPerItem": {
+                    "type": "number"
+                  },
+                  "weightPct": {
+                    "type": "number"
+                  },
+                  "rubricRef": {
+                    "type": "string"
+                  },
+                  "recipeRef": {
+                    "type": "string"
+                  },
+                  "promptTemplate": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "lessonPracticeSlots": {
+              "type": "array",
+              "description": "Declarative exam practice slots embedded in interactive lessons.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "slotId",
+                  "titleTemplate"
+                ],
+                "properties": {
+                  "slotId": {
+                    "type": "string"
+                  },
+                  "titleTemplate": {
+                    "type": "string"
+                  },
+                  "pointsLabel": {
+                    "type": "string"
+                  },
+                  "promptTemplate": {
+                    "type": "string"
+                  },
+                  "rubricCriteriaRef": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sourcePolicy": {
+          "type": "object",
+          "description": "Declarative multi-OER prioritization and blending policy per standard x subject x level.",
+          "properties": {
+            "combinationStrategy": {
+              "type": "string",
+              "enum": [
+                "PRIMARY_WITH_COMPANIONS",
+                "BALANCED_BLEND",
+                "EXAM_FOCUSED"
+              ]
+            },
+            "oerSources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "sourceId",
+                  "priority",
+                  "role"
+                ],
+                "properties": {
+                  "sourceId": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "integer"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "PRIMARY_TEXTBOOK",
+                      "REGIONAL_COMPANION",
+                      "OFFICIAL_EXAM_BANK",
+                      "WORKSHOP_COMPANION"
+                    ]
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "string"
+                  },
+                  "defaultRubricRef": {
+                    "type": "string"
+                  },
+                  "unitMappingHint": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mixPolicyRef": {
+          "type": "string",
+          "description": "Reference to the PedagogicalMixPolicy taxonomy governing widget variety and slide pacing."
+        },
+        "misconceptionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Declarative references to misconception catalog taxonomies or libraries for this subject/standard."
+        },
+        "pacingStrategy": {
+          "type": "object",
+          "description": "Declarative lesson and unit pacing configuration."
+        },
+        "exercisePolicy": {
+          "type": "object",
+          "description": "Declarative exercise targets, classroom groups, and allowed A2UI widgets."
+        },
+        "examPolicy": {
+          "type": "object",
+          "description": "Declarative official exam simulation models."
+        },
+        "modalities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Supported delivery modalities (FULL_YEAR, INTENSIVE, EXAM_MASTERY, REMEDIATION)."
         }
       }
     }

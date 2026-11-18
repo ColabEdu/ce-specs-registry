@@ -169,3 +169,32 @@ properties:
         items:
           type: "object"
         description: "Ordered sequence of pedagogical teaching units and thematic modules."
+      examProfileRef:
+        type: "string"
+        description: "Reference to the PathwayTemplate or AssemblyProfile supplying the official examProfile."
+      sourcePolicy:
+        type: "object"
+        description: "Multi-OER prioritization policy inherited from NormativeMatrix or customized for this course."
+        properties:
+          combinationStrategy:
+            type: "string"
+            enum: ["PRIMARY_WITH_COMPANIONS", "BALANCED_BLEND", "EXAM_FOCUSED"]
+          oerSources:
+            type: "array"
+            items:
+              type: "object"
+              required: ["sourceId", "priority", "role"]
+              properties:
+                sourceId:
+                  type: "string"
+                priority:
+                  type: "integer"
+                role:
+                  type: "string"
+                  enum: ["PRIMARY_TEXTBOOK", "REGIONAL_COMPANION", "OFFICIAL_EXAM_BANK", "WORKSHOP_COMPANION"]
+                language:
+                  type: "string"
+                license:
+                  type: "string"
+                defaultRubricRef:
+                  type: "string"

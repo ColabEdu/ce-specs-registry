@@ -1,0 +1,147 @@
+{
+  "$id": "https://colabedu.org/schemas/meta/normative_matrix.v0.9.12.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormativeMatrix",
+  "description": "Declarative hierarchical matrix for autonomous C0/C1 normative bootstrap without fixed OERs.",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "NormativeMatrix"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "boot",
+            "global",
+            "country",
+            "region"
+          ]
+        },
+        "country": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "authority": {
+          "type": "string"
+        },
+        "includes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "standard",
+              "targets"
+            ],
+            "properties": {
+              "standard": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string",
+                "enum": [
+                  "boot",
+                  "global",
+                  "country",
+                  "region"
+                ]
+              },
+              "country": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "authority": {
+                "type": "string"
+              },
+              "inherits_from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "searchHints": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "filePath": {
+                "type": "string"
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "subject",
+                    "levels"
+                  ],
+                  "properties": {
+                    "subject": {
+                      "type": "string"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "type": "string"
+                    },
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
