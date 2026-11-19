@@ -96,6 +96,36 @@
           "type": "string",
           "default": "0.9.11",
           "description": "Semantic version tag of the bundle package."
+        },
+        "seo": {
+          "type": "object",
+          "description": "Declarative SEO metadata for static course catalog generation.",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "EXPERIMENTAL",
+                "ACTIVE"
+              ],
+              "description": "SEO publication status controlling static catalog generation (DRAFT excluded, EXPERIMENTAL published with preview badge, ACTIVE certified)."
+            },
+            "slug": {
+              "type": "string"
+            },
+            "meta_title": {
+              "type": "string"
+            },
+            "meta_description": {
+              "type": "string"
+            },
+            "search_queries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },

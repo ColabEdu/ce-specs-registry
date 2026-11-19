@@ -64,6 +64,26 @@ properties:
         type: "array"
         items:
           type: "object"
+      deepDiveOerRefs:
+        type: "array"
+        description: "Direct deep-dive cross-references from this canonical lesson to 1:1 Live OER SmartBook sections and companion national OERs."
+        items:
+          type: "object"
+          properties:
+            oerSourceId:
+              type: "string"
+            smartBookCourseRef:
+              type: "string"
+            lessonSpecRef:
+              type: "string"
+            targetSlideId:
+              type: "string"
+            title:
+              type: "string"
+            pageHint:
+              type: "string"
+            role:
+              type: "string"
       solutionProvenance:
         type: "string"
         enum: ["OFFICIAL_OER_MARKSCHEME", "TEACHER_PROVIDED", "SYNTHETIC_AUDITED"]
@@ -117,6 +137,10 @@ properties:
         type: "object"
         description: "Declarative SEO and search matching metadata for static catalog generation."
         properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            description: "SEO publication status controlling static catalog generation (DRAFT excluded, EXPERIMENTAL published with preview badge, ACTIVE certified)."
           slug:
             type: "string"
           meta_title:
@@ -216,3 +240,23 @@ properties:
               type: "array"
               items:
                 type: "object"
+            deepDiveOerRefs:
+              type: "array"
+              description: "Slide-level deep-dive references to 1:1 Live OER SmartBook sections/slides for student content expansion."
+              items:
+                type: "object"
+                properties:
+                  oerSourceId:
+                    type: "string"
+                  smartBookCourseRef:
+                    type: "string"
+                  lessonSpecRef:
+                    type: "string"
+                  targetSlideId:
+                    type: "string"
+                  title:
+                    type: "string"
+                  pageHint:
+                    type: "string"
+                  role:
+                    type: "string"
