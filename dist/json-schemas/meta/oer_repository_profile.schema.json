@@ -1,0 +1,204 @@
+{
+  "$id": "https://colabedu.org/schemas/meta/oer_repository_profile.v0.9.12.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OerRepositoryProfile",
+  "description": "Declarative specification for sovereign OER repositories and their discovery protocol configuration (OPS v0.9.12).",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "ops/v0.9.12"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "OerRepositoryProfile"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "catalogId",
+        "name",
+        "jurisdiction"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "catalogId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "jurisdiction": {
+          "type": "string"
+        },
+        "regionalBlock": {
+          "type": "string",
+          "enum": [
+            "AMERICA",
+            "EUROPE",
+            "ASIA_PACIFIC",
+            "GLOBAL_SUPRANATIONAL"
+          ]
+        },
+        "authority": {
+          "type": "string"
+        },
+        "authorityTier": {
+          "type": "string",
+          "enum": [
+            "TIER_1",
+            "TIER_2",
+            "TIER_3"
+          ]
+        },
+        "pillarRole": {
+          "type": "string",
+          "enum": [
+            "PILAR_1",
+            "PILAR_2",
+            "PILAR_3",
+            "PILAR_4"
+          ]
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "status",
+        "baseUrl"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "OAI_PMH",
+            "CKAN",
+            "REST_JSON",
+            "PRESSBOOKS_WP",
+            "OPDS_ATOM",
+            "HTML_INDEX",
+            "AUTH_REQUIRED",
+            "WAF_BLOCKED"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "PLANNED",
+            "WAF_BLOCKED",
+            "AUTH_REQUIRED",
+            "DEPRECATED"
+          ]
+        },
+        "replacedBy": {
+          "type": "string",
+          "description": "Canonical catalogId of the active repository profile that replaces this deprecated or blocked profile."
+        },
+        "deprecationReason": {
+          "type": "string",
+          "description": "Explanation for why this profile was deprecated (e.g. WAF_BLOCKED or AUTH_REQUIRED with sovereign alternative available)."
+        },
+        "baseUrl": {
+          "type": "string"
+        },
+        "searchEndpoint": {
+          "type": "string"
+        },
+        "queryTemplate": {
+          "type": "string"
+        },
+        "httpMethod": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST"
+          ]
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "requestBodyTemplate": {
+          "type": "string"
+        },
+        "responseMapping": {
+          "type": "object",
+          "properties": {
+            "itemsPath": {
+              "type": "string"
+            },
+            "titlePath": {
+              "type": "string"
+            },
+            "urlPath": {
+              "type": "string"
+            },
+            "formatPath": {
+              "type": "string"
+            },
+            "urlTemplate": {
+              "type": "string"
+            },
+            "formatFallback": {
+              "type": "string"
+            },
+            "linkRegex": {
+              "type": "string"
+            }
+          }
+        },
+        "supportedFormats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subjectPages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "subjectSynonyms": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "levelMappings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "defaultLanguage": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

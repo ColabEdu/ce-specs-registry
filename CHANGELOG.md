@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.16] - 2026-11-20
+
+### Added
+- **Declarative OER Repository Profile Meta-Schema (`schemas/meta/oer_repository_profile.schema.yaml`)**:
+  - Added `OerRepositoryProfile` schema (`$id: https://colabedu.org/schemas/meta/oer_repository_profile.v0.9.12.json`) supporting `protocol` (`REST_JSON`, `OAI_PMH`, `CKAN`, `PRESSBOOKS_WP`, `OPDS_ATOM`, `HTML_INDEX`, `AUTH_REQUIRED`, `WAF_BLOCKED`), `status` (`ACTIVE`, `PLANNED`, `WAF_BLOCKED`, `AUTH_REQUIRED`, `DEPRECATED`), declarative deprecation fields (`replacedBy`, `deprecationReason`), `responseMapping`, `subjectPages`, `subjectSynonyms`, and `levelMappings`.
+  - Compiled `dist/json-schemas/meta/oer_repository_profile.schema.json` (`13/13` schemas compiled and verified via `pnpm test`).
+
 ## [0.9.12] - 2026-11-13
 
 ### Added
