@@ -433,6 +433,55 @@
                     }
                   }
                 }
+              },
+              "companionConfig": {
+                "type": "object",
+                "description": "Declarative configuration for the per-slide Student Companion and predefined Socratic debates.",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "OPEN_QA",
+                      "SOCRATIC_SCAFFOLD",
+                      "DEBATE_ONLY"
+                    ],
+                    "description": "Governs whether the Companion answers freely or enforces anti-spoiler Socratic scaffolding."
+                  },
+                  "socraticDebates": {
+                    "type": "array",
+                    "maxItems": 3,
+                    "description": "Predefined Socratic debate starters curated for this slide.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "chipLabel",
+                        "openingPrompt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "chipLabel": {
+                          "type": "string"
+                        },
+                        "openingPrompt": {
+                          "type": "string"
+                        },
+                        "gemType": {
+                          "type": "string"
+                        },
+                        "pedagogicalGoal": {
+                          "type": "string"
+                        },
+                        "maxTurns": {
+                          "type": "integer",
+                          "default": 4
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
