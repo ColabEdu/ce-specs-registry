@@ -36,3 +36,36 @@ spec:
         - id: "subcultures"
           title: "Subcultures in the Hispanic World"
           competency_refs: ["ib.lang_b.intercultural.awareness"]
+
+  examProfile:
+    title: "IB Spanish B SL — Official Examination Simulation"
+    organization: "International Baccalaureate Organization"
+    legalReference: "IB Language B Guide (First Assessment 2020)"
+    durationMinutes: 135
+    maxScore: 7
+    passingScore: 4
+    scoringNotes: "Criterion-referenced assessment across Paper 1 (25%), Paper 2 (50%), and Individual Oral (25%)."
+    sections:
+      - id: "paper_1"
+        title: "Paper 1: Productive Skills (Writing)"
+        format: "FRQ"
+        questionCount: 1
+        pointsPerItem: 30
+        weightPct: 25
+        rubricRef: "global.c0.ib.spanish_b.paper1.v1"
+        promptTemplate: "Write a 250-400 word response in an appropriate text type addressing {topic}."
+    lessonPracticeSlots:
+      - slotId: "ib_paper1_slot"
+        titleTemplate: "Práctica Oficial IB Paper 1 — {lessonTitle}"
+        pointsLabel: "30 pts"
+        promptTemplate: "Redacta un texto adecuado al registro sobre {lessonTitle} siguiendo los criterios de Paper 1."
+        rubricCriteriaRef: "global.c0.ib.spanish_b.paper1.v1"
+
+  sourcePolicy:
+    combinationStrategy: "PRIMARY_WITH_COMPANIONS"
+    oerSources:
+      - sourceId: "src.global.ib.spanish_b.guide"
+        priority: 1
+        role: "PRIMARY_TEXTBOOK"
+        language: "es"
+        license: "CC-BY-4.0"

@@ -71,6 +71,32 @@
           "type": "string",
           "description": "ISO country code or global reference."
         },
+        "standardRef": {
+          "type": "string",
+          "description": "Canonical standard reference code (e.g. standard.lomloe.es, standard.ib.dp)."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Target subject identifier when the taxonomy is subject-scoped."
+        },
+        "disciplinaryDomain": {
+          "type": "string",
+          "description": "Canonical disciplinary domain (e.g. MATHEMATICS, NATURAL_SCIENCES, HISTORY_AND_SOCIAL_SCIENCES, LANGUAGE_AND_LITERATURE)."
+        },
+        "appliedStandards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Standards or standard tokens to which a pedagogical mix policy archetype applies."
+        },
+        "appliedSubjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Subjects or subject tokens to which a pedagogical mix policy archetype applies."
+        },
         "version": {
           "type": "string",
           "default": "0.9.12",
@@ -361,6 +387,42 @@
                 },
                 "description": "Criterion-scoped operational descriptors preventing blind fan-out (Competency Bleed)."
               }
+            }
+          }
+        },
+        "domainProfile": {
+          "type": "object",
+          "description": "Declarative disciplinary domain metadata (replaces hardcoded substring switches and ISCED maps).",
+          "properties": {
+            "disciplinaryDomain": {
+              "type": "string",
+              "description": "Canonical domain key (e.g. LIFE_SCIENCES, MATHEMATICS, PHYSICS, CHEMISTRY, HISTORY_AND_SOCIAL_SCIENCES, LANGUAGE_AND_LITERATURE)."
+            },
+            "iscedCode": {
+              "type": "string",
+              "description": "UNESCO ISCED-F 2013 field code (e.g. 0511, 0541, 0222, 0232)."
+            },
+            "cognitiveDomains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Ordered cognitive domain tags for lessons and assessments."
+            },
+            "defaultWorkshopRubricRef": {
+              "type": "string",
+              "description": "Default formative rubric reference for workshops/labs in this domain and standard."
+            },
+            "defaultLearningObjectiveTemplates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Parameterized learning objective templates using {sectionTitle} and {bookTitle}."
+            },
+            "fallbackDecisionTreeMermaid": {
+              "type": "string",
+              "description": "Domain-specific fallback Mermaid flowchart template."
             }
           }
         }
