@@ -1,0 +1,49 @@
+apiVersion: colabedu.ai/v1beta1
+kind: SubjectArchetype
+metadata:
+  id: "global.subject_archetype.biology.v1"
+  reference_code: "global.subject_archetype.biology.v1"
+  title: "Multi-Country Subject Archetype: Biology & Life Sciences (HS -> MS)"
+  subject: "BIOLOGY"
+  disciplinaryDomain: "NATURAL_SCIENCES"
+  version: "0.9.12"
+spec:
+  sourcePolicy: "SOVEREIGN_FIRST_HYBRID"
+  allowedRingsForCoreTheory: [1, 2, 4]
+  allowedRingsForWorkshopsAndSlides: [1, 2, 3, 4]
+  epistemicParadigm: "HYBRID_SYNTHETIC"
+  validators:
+    - "KATEX_SYNTAX"
+    - "A2UI_WIDGET_CONTRACT"
+    - "ANTI_ND_LICENSE_GATE"
+  sharedGlobalPillars:
+    workshopLabs:
+      - "global_phet"
+      - "us_labxchange"
+    visualSlideBackbones:
+      - "openstax_biology_2e"
+      - "openstax_biology_for_ap_courses"
+  levelProfiles:
+    HS:
+      developmentalStage: "UPPER_SECONDARY"
+      cognitiveCeilingBloom: 6
+      targetWidgets:
+        - "interactive_diagram_hotspot_widget"
+        - "quiz_widget"
+        - "essay_widget"
+        - "concept_map_widget"
+      mixRatios:
+        theory: 0.35
+        interactive_practice: 0.35
+        authentic_exam: 0.30
+    MS:
+      developmentalStage: "LOWER_SECONDARY"
+      cognitiveCeilingBloom: 4
+      targetWidgets:
+        - "interactive_diagram_hotspot_widget"
+        - "quiz_widget"
+        - "flashcard_deck_widget"
+      mixRatios:
+        theory: 0.40
+        interactive_practice: 0.45
+        authentic_exam: 0.15

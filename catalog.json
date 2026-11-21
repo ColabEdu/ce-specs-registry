@@ -88,6 +88,13 @@
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/pathway_template.schema.yaml"
+    },
+    "SubjectArchetype": {
+      "kind": "SubjectArchetype",
+      "version": "0.9.12",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/subject_archetype.schema.yaml"
     }
   }
 }
