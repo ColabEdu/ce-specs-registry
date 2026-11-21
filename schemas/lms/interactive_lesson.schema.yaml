@@ -182,6 +182,18 @@ properties:
             type: "string"
             enum: ["CORE", "REINFORCEMENT", "EXTENSION", "EXAM_PRACTICE"]
             description: "Pedagogical role of this lesson (core syllabus, remedial reinforcement, or extension)."
+          modelId:
+            type: "string"
+          promptVersion:
+            type: "string"
+          agentRunId:
+            type: "string"
+          generatedAt:
+            type: "string"
+          specFingerprint:
+            type: "string"
+          sourceOerId:
+            type: "string"
   spec:
     type: "object"
     required:

@@ -7,6 +7,13 @@ metadata:
   author: "ColabEdu Core"
   version: "0.9.6"
   authority: "GLOBAL"
+  language: "es"
+  provenance:
+    originType: "COLABEDU_NATIVE"
+    modelId: "qwen3.8-omni-flash"
+    promptVersion: "curator-gem-v2.5"
+    generatedAt: "2026-11-21T00:00:00Z"
+    specFingerprint: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 spec:
   standardRef: "standard.ib.spanish_b"
   pathway_template_ref: "tmpl.ib.spanish_b.sl.v1"

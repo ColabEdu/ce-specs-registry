@@ -57,6 +57,21 @@ properties:
         enum: ["DRAFT", "PROPOSED", "ACTIVE", "PUBLISHED", "DEPRECATED"]
         default: "ACTIVE"
         description: "Lifecycle state (ACTIVE = normative and verified for grading)."
+      provenance:
+        type: "object"
+        properties:
+          modelId:
+            type: "string"
+          promptVersion:
+            type: "string"
+          agentRunId:
+            type: "string"
+          generatedAt:
+            type: "string"
+          specFingerprint:
+            type: "string"
+          sourceOerId:
+            type: "string"
   spec:
     type: "object"
     anyOf:

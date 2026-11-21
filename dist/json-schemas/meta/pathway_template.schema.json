@@ -73,6 +73,34 @@
             "type": "string"
           },
           "description": "Keywords and standard classification tags."
+        },
+        "language": {
+          "type": "string",
+          "description": "ISO-639-1 primary curriculum language code."
+        },
+        "provenance": {
+          "type": "object",
+          "description": "Generation and L0 normative lineage metadata.",
+          "properties": {
+            "modelId": {
+              "type": "string"
+            },
+            "promptVersion": {
+              "type": "string"
+            },
+            "agentRunId": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            },
+            "specFingerprint": {
+              "type": "string"
+            },
+            "sourceOerId": {
+              "type": "string"
+            }
+          }
         }
       }
     },
