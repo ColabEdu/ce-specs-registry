@@ -15,7 +15,8 @@ const schemaMap = [
   { schema: 'schemas/meta/course_bundle.schema.yaml', example: 'examples/meta/course_bundle.example.yaml' },
   { schema: 'schemas/lms/interactive_lesson.schema.yaml', example: 'examples/lms/interactive_lesson.example.yaml' },
   { schema: 'schemas/lms/resource_learning.schema.yaml', example: 'examples/lms/resource_learning.example.yaml' },
-  { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/taxonomy.base.example.yaml' }
+  { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/taxonomy.base.example.yaml' },
+  { schema: 'schemas/meta/subject_archetype.schema.yaml', example: 'examples/meta/subject_archetype.example.yaml' }
 ];
 
 let errorsFound = false;

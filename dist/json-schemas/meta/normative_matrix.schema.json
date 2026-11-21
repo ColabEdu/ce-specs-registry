@@ -111,6 +111,15 @@
               "filePath": {
                 "type": "string"
               },
+              "language": {
+                "type": "string"
+              },
+              "commonFiles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
               "targets": {
                 "type": "array",
                 "items": {
@@ -128,6 +137,22 @@
                     },
                     "language": {
                       "type": "string"
+                    },
+                    "filePath": {
+                      "type": "string"
+                    },
+                    "subjectFiles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "sourcePolicy": {
+                      "type": "string",
+                      "enum": [
+                        "SOVEREIGN_FIRST_HYBRID",
+                        "STRICT_SOVEREIGN_RING_1"
+                      ]
                     },
                     "levels": {
                       "type": "array",

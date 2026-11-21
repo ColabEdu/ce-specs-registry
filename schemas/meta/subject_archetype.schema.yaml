@@ -1,0 +1,120 @@
+$id: "https://colabedu.org/schemas/meta/subject_archetype.v0.9.12.json"
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: "SubjectArchetype"
+description: "Declarative multi-country subject cohort archetype governing 4-Ring OER sovereignty (SOVEREIGN_FIRST_HYBRID vs. STRICT_SOVEREIGN_RING_1), A2UI widget palettes for HS vs. MS, and disciplinary validators (OPS v0.9.12)."
+type: "object"
+required:
+  - "apiVersion"
+  - "kind"
+  - "metadata"
+  - "spec"
+properties:
+  apiVersion:
+    type: "string"
+    enum: ["colabedu.ai/v1beta1", "core.oas.colabedu.io/v1beta1", "colabedu/v1"]
+  kind:
+    type: "string"
+    const: "SubjectArchetype"
+  metadata:
+    type: "object"
+    anyOf:
+      - required: ["id"]
+      - required: ["reference_code"]
+    properties:
+      id:
+        type: "string"
+      reference_code:
+        type: "string"
+      title:
+        type: "string"
+      description:
+        type: "string"
+      subject:
+        type: "string"
+      disciplinaryDomain:
+        type: "string"
+      version:
+        type: "string"
+        default: "0.9.12"
+      provenance:
+        type: "object"
+        properties:
+          modelId:
+            type: "string"
+          promptVersion:
+            type: "string"
+          generatedAt:
+            type: "string"
+          specFingerprint:
+            type: "string"
+  spec:
+    type: "object"
+    required:
+      - "sourcePolicy"
+      - "levelProfiles"
+    properties:
+      sourcePolicy:
+        type: "string"
+        enum: ["SOVEREIGN_FIRST_HYBRID", "STRICT_SOVEREIGN_RING_1"]
+        description: "SOVEREIGN_FIRST_HYBRID prioritizes Ring 1 national OERs (+12 pts: Marea Verde, CONALITEG, Colombia Aprende) with Ring 2 linguistic solidarity (+6 pts) and shared Ring 3/4 labs/slides. STRICT_SOVEREIGN_RING_1 restricts core theory strictly to Ring 1 national sources."
+      allowedRingsForCoreTheory:
+        type: "array"
+        items:
+          type: "integer"
+          minimum: 1
+          maximum: 4
+      allowedRingsForWorkshopsAndSlides:
+        type: "array"
+        items:
+          type: "integer"
+          minimum: 1
+          maximum: 4
+      epistemicParadigm:
+        type: "string"
+        enum: ["CLOSED_FACTUAL", "OPEN_DISCURSIVE", "HYBRID_SYNTHETIC"]
+      validators:
+        type: "array"
+        items:
+          type: "string"
+      sharedGlobalPillars:
+        type: "object"
+        properties:
+          workshopLabs:
+            type: "array"
+            items:
+              type: "string"
+          visualSlideBackbones:
+            type: "array"
+            items:
+              type: "string"
+      levelProfiles:
+        type: "object"
+        properties:
+          ENTRANCE:
+            $ref: "#/$defs/levelProfile"
+          HS:
+            $ref: "#/$defs/levelProfile"
+          MS:
+            $ref: "#/$defs/levelProfile"
+$defs:
+  levelProfile:
+    type: "object"
+    required:
+      - "developmentalStage"
+      - "targetWidgets"
+    properties:
+      developmentalStage:
+        type: "string"
+        enum: ["LOWER_SECONDARY", "MID_SECONDARY", "UPPER_SECONDARY"]
+      targetWidgets:
+        type: "array"
+        items:
+          type: "string"
+      mixRatios:
+        type: "object"
+        additionalProperties:
+          type: "number"
+      cognitiveCeilingBloom:
+        type: "integer"
+        minimum: 1
+        maximum: 6
