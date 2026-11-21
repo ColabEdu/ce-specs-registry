@@ -66,6 +66,9 @@ properties:
       subject:
         type: "string"
         description: "Subject matter code (e.g. lengua_castellana)."
+      language:
+        type: "string"
+        description: "ISO-639-1 primary instruction language code (e.g. es, pt, en, fr, de, it)."
       multi_source_manifest:
         type: "array"
         description: "Cryptographically verified L0/L3 multi-OER sources composing this course."
@@ -103,6 +106,35 @@ properties:
             type: "array"
             items:
               type: "string"
+      provenance:
+        type: "object"
+        description: "Authorship, licensing, and DAG generation lineage metadata."
+        properties:
+          originType:
+            type: "string"
+            enum: ["COLABEDU_NATIVE", "INSTITUTIONAL_OFFICIAL", "OER_TRANSFORMED", "COMMUNITY_CONTRIBUTED"]
+          license:
+            type: "string"
+          sourceUrl:
+            type: "string"
+          modelId:
+            type: "string"
+            description: "LLM or deterministic engine identifier (e.g. qwen3.8-omni-flash, deterministic-codemod)."
+          promptVersion:
+            type: "string"
+            description: "Curator or bootstrap prompt/Gem version tag (e.g. curator-gem-v2.5)."
+          agentRunId:
+            type: "string"
+            description: "Execution or batch trace identifier."
+          generatedAt:
+            type: "string"
+            description: "ISO-8601 UTC generation or upgrade timestamp."
+          specFingerprint:
+            type: "string"
+            description: "Composite SHA-256 content and dependency fingerprint."
+          sourceOerId:
+            type: "string"
+            description: "Primary OER asset or seed identifier backing this specification."
   spec:
     type: "object"
     properties:

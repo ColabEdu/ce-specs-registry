@@ -82,6 +82,21 @@
             },
             "sourceHashSha256": {
               "type": "string"
+            },
+            "modelId": {
+              "type": "string"
+            },
+            "promptVersion": {
+              "type": "string"
+            },
+            "agentRunId": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            },
+            "specFingerprint": {
+              "type": "string"
             }
           }
         }
