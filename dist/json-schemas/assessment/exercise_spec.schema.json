@@ -169,9 +169,54 @@
           "type": "integer",
           "description": "Suggested time limit allocated for completing the assessment in minutes."
         },
+        "examSessionConfig": {
+          "type": "object",
+          "description": "Timed exam simulation and Practice Academy runtime configuration (C3).",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "FORMATIVE_PRACTICE",
+                "EXAM_SIMULATION"
+              ],
+              "default": "EXAM_SIMULATION"
+            },
+            "strictCountdownMinutes": {
+              "type": "integer",
+              "description": "Total strict countdown timer for the exam paper in minutes."
+            },
+            "hideFeedbackUntilFinalSubmit": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, per-item explanations and answers are hidden until the full paper is submitted."
+            },
+            "allowSectionNavigation": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether the candidate can freely navigate across exam sections before final submission."
+            },
+            "defaultAudioPlayLimit": {
+              "type": "integer",
+              "default": 2,
+              "description": "Maximum number of times each listening track may be played (e.g. 1 for Gaokao/Suneung, 2 for PAU/AP/IB)."
+            },
+            "scoringModel": {
+              "type": "string",
+              "enum": [
+                "CLASSICAL_WEIGHTED",
+                "IRT_TRI_COHERENCE"
+              ],
+              "default": "CLASSICAL_WEIGHTED"
+            }
+          }
+        },
         "rubricRef": {
           "type": "string",
           "description": "Canonical reference code to the evaluation rubric (BLOCK_RUBRIC C0/C2)."
+        },
+        "recipeRef": {
+          "type": "string",
+          "description": "Canonical reference code to the evaluation recipe (Recipe C1)."
         },
         "theme": {
           "type": "string",
@@ -193,6 +238,10 @@
               "part": {
                 "type": "string"
               },
+              "type": {
+                "type": "string",
+                "description": "Canonical ExerciseType widget key (e.g. quiz_widget, cloze_widget, ordering_widget, markdown_editor, oral_submission, live_oral_conversation)."
+              },
               "prompt": {
                 "type": [
                   "string",
@@ -204,6 +253,37 @@
               },
               "maxScore": {
                 "type": "number"
+              },
+              "difficultyTier": {
+                "type": "string",
+                "enum": [
+                  "EASY",
+                  "MEDIUM",
+                  "HARD"
+                ],
+                "description": "Item difficulty tier used for IRT/TRI coherence scoring (e.g. INEP ENEM)."
+              },
+              "audioPlayLimit": {
+                "type": "integer",
+                "description": "Per-item override for maximum audio replays."
+              },
+              "recipeRef": {
+                "type": "string"
+              },
+              "rubricCriteriaRef": {
+                "type": "string"
+              },
+              "embeddedWidget": {
+                "type": "object",
+                "description": "A2UI embedded widget configuration for interactive exam section rendering.",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "props": {
+                    "type": "object"
+                  }
+                }
               },
               "expectedOutputFormat": {
                 "type": "string"
