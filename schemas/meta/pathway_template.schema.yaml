@@ -176,7 +176,7 @@ properties:
                   type: "integer"
                 role:
                   type: "string"
-                  enum: ["PRIMARY_TEXTBOOK", "REGIONAL_COMPANION", "OFFICIAL_EXAM_BANK", "WORKSHOP_COMPANION"]
+                  enum: ["PRIMARY_TEXTBOOK", "REGIONAL_COMPANION", "OFFICIAL_EXAM_BANK", "WORKSHOP_COMPANION", "AUTHENTIC_STIMULUS_SEED", "AUDIO_CORPUS_SEED", "OPEN_DATA_SEED"]
                 language:
                   type: "string"
                 license:
@@ -202,6 +202,14 @@ properties:
       examPolicy:
         type: "object"
         description: "Declarative official exam simulation models."
+      academyVolumePolicy:
+        type: "object"
+        description: "Declarative 35-week Academy editorial volume, supranational sharing, and TTS synthesis policy."
+      sharedPracticePoolRefs:
+        type: "array"
+        items:
+          type: "string"
+        description: "Supranational core practice & remediation pool references inherited by this pathway."
       modalities:
         type: "array"
         items:

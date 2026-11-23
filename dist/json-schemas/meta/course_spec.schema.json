@@ -362,7 +362,10 @@
                       "PRIMARY_TEXTBOOK",
                       "REGIONAL_COMPANION",
                       "OFFICIAL_EXAM_BANK",
-                      "WORKSHOP_COMPANION"
+                      "WORKSHOP_COMPANION",
+                      "AUTHENTIC_STIMULUS_SEED",
+                      "AUDIO_CORPUS_SEED",
+                      "OPEN_DATA_SEED"
                     ]
                   },
                   "language": {
@@ -378,6 +381,46 @@
               }
             }
           }
+        },
+        "sharedPracticePoolRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Inherited Supranational Core Pool references (regular exercises + remediation clinics shared at $0 marginal LLM/TTS cost)."
+        },
+        "examSectionDrillRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sovereign sectional exam drills (C2) generated across official examProfile sections for weekly Academy training."
+        },
+        "mockExamSchedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "examRef": {
+                "type": "string"
+              },
+              "cadenceSlot": {
+                "type": "string"
+              },
+              "targetWeek": {
+                "type": "integer"
+              }
+            }
+          },
+          "description": "35-week diagnostic, monthly, and intensive sprint C3 mock exam schedule."
+        },
+        "academyVolumePolicy": {
+          "type": "object",
+          "description": "Resolved 35-week Academy volume, pool sharing, symbolic verification, and TTS synthesis policy."
+        },
+        "audioVaultStats": {
+          "type": "object",
+          "description": "Content-addressable SHA-256 Audio Vault synthesis & reuse telemetry."
         }
       }
     }

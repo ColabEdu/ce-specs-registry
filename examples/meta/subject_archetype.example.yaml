@@ -23,6 +23,40 @@ spec:
     visualSlideBackbones:
       - "openstax_biology_2e"
       - "openstax_biology_for_ap_courses"
+    stimulusSeedRepos:
+      - "global_plos_scielo_open"
+      - "global_our_world_in_data_wb"
+  academyVolumePolicy:
+    enabled: true
+    targetAcademicWeeks: 35
+    supranationalPoolStrategy: "INHERIT_AND_TOP_UP"
+    poolSharingMode: "LANGUAGE_BLOCK_PLUS_ISOMORPHIC_TRANSLATION"
+    supranationalStandardRef: "standard.global.stem"
+    symbolicVerificationMode: "NONE"
+    regularPractice:
+      weeklyQuota: 3
+      minTotalExercises: 105
+      difficultyDistribution:
+        GROUP_A_FOUNDATIONAL: 0.30
+        GROUP_B_STANDARD: 0.45
+        GROUP_C_ADVANCED: 0.25
+    remediationClinic:
+      variantsPerMisconception: 3
+      requireInteractiveCheckWidget: true
+    examSectionDrills:
+      weeklyQuota: 2
+      minTotalDrills: 70
+      targetDurationMinutes: 20
+      balanceAcrossExamSections: true
+    fullMockExams:
+      targetCount: 10
+      scheduleCadence: ["DIAGNOSTIC_W1", "MONTHLY_W5_W25", "INTENSIVE_SPRINT_W30_W35"]
+    audioSynthesis:
+      scope: "SLIDE_PODCAST_AND_ACCESSIBILITY_ONLY"
+      preferredTier: "QWEN_SELF_HOSTED_TTS"
+      burstFallbackTier: "QWEN_DASHSCOPE_FLASH_TTS"
+      sovereignFallbackTier: "GOOGLE_GEMINI_CHIRP_TTS"
+      vaultDeduplication: "SHA256_CONTENT_ADDRESSABLE"
   levelProfiles:
     HS:
       developmentalStage: "UPPER_SECONDARY"
