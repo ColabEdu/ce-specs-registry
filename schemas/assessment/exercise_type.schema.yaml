@@ -71,30 +71,43 @@ properties:
       replacedBy:
         type: "string"
         description: "Canonical spec.type that replaces this legacy ExerciseType."
+      evaluationMode:
+        type: "string"
+        enum: ["DETERMINISTIC", "RUBRIC_AI", "MULTIMODAL_AUDIO_AI", "DIARIZED_LIVE_AUDIO_AI", "DISPLAY_ONLY"]
+        description: "Primary evaluation mechanism used when scoring student submissions from this widget."
+      supportedDomains:
+        type: "array"
+        items:
+          type: "string"
+        description: "Disciplinary domains where this ExerciseType is eligible for selection."
       ui_components:
         type: "array"
         description: "List of frontend UI widgets to dynamically render for student input (Flutter/React)."
         items:
-          type: "object"
-          required:
-            - "type"
-          properties:
-            type:
-              type: "string"
-            config:
-              type: "object"
+          oneOf:
+            - type: "string"
+            - type: "object"
+              required:
+                - "type"
+              properties:
+                type:
+                  type: "string"
+                config:
+                  type: "object"
       report_components:
         type: "array"
         description: "Widgets and report visualizers to format grading results and teacher feedback."
         items:
-          type: "object"
-          required:
-            - "type"
-          properties:
-            type:
-              type: "string"
-            config:
-              type: "object"
+          oneOf:
+            - type: "string"
+            - type: "object"
+              required:
+                - "type"
+              properties:
+                type:
+                  type: "string"
+                config:
+                  type: "object"
       configuration_schema:
         type: "array"
         items:

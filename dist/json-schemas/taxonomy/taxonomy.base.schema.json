@@ -157,6 +157,37 @@
               "type": "string",
               "description": "Target layer for calibration (e.g. C1_RUBRIC_RECIPE, C0_FRAMEWORK)."
             },
+            "scoringModel": {
+              "type": "string",
+              "enum": [
+                "CLASSICAL_WEIGHTED",
+                "IRT_TRI_COHERENCE"
+              ],
+              "default": "CLASSICAL_WEIGHTED",
+              "description": "Scoring algorithm applied to multi-item exam simulations (e.g. IRT_TRI_COHERENCE for Brazil INEP ENEM 0-1000 scale)."
+            },
+            "triParameters": {
+              "type": "object",
+              "description": "Declarative parameters for Item Response Theory (TRI) coherence-adjusted scoring.",
+              "properties": {
+                "scaleMin": {
+                  "type": "number",
+                  "default": 0
+                },
+                "scaleMax": {
+                  "type": "number",
+                  "default": 1000
+                },
+                "baselineThetaScore": {
+                  "type": "number",
+                  "default": 350
+                },
+                "coherencePenaltyFactor": {
+                  "type": "number",
+                  "default": 0.35
+                }
+              }
+            },
             "sourcingTarget": {
               "type": "object",
               "properties": {
