@@ -275,7 +275,10 @@
                       "PRIMARY_TEXTBOOK",
                       "REGIONAL_COMPANION",
                       "OFFICIAL_EXAM_BANK",
-                      "WORKSHOP_COMPANION"
+                      "WORKSHOP_COMPANION",
+                      "AUTHENTIC_STIMULUS_SEED",
+                      "AUDIO_CORPUS_SEED",
+                      "OPEN_DATA_SEED"
                     ]
                   },
                   "language": {
@@ -317,6 +320,17 @@
         "examPolicy": {
           "type": "object",
           "description": "Declarative official exam simulation models."
+        },
+        "academyVolumePolicy": {
+          "type": "object",
+          "description": "Declarative 35-week Academy editorial volume, supranational sharing, and TTS synthesis policy."
+        },
+        "sharedPracticePoolRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Supranational core practice & remediation pool references inherited by this pathway."
         },
         "modalities": {
           "type": "array",

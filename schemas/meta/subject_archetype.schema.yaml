@@ -62,16 +62,16 @@ properties:
         items:
           type: "integer"
           minimum: 1
-          maximum: 4
+          maximum: 5
       allowedRingsForWorkshopsAndSlides:
         type: "array"
         items:
           type: "integer"
           minimum: 1
-          maximum: 4
+          maximum: 5
       epistemicParadigm:
         type: "string"
-        enum: ["CLOSED_FACTUAL", "OPEN_DISCURSIVE", "HYBRID_SYNTHETIC"]
+        enum: ["CLOSED_FACTUAL", "OPEN_DISCURSIVE", "HYBRID_SYNTHETIC", "FORMAL_DEDUCTIVE"]
       validators:
         type: "array"
         items:
@@ -87,6 +87,13 @@ properties:
             type: "array"
             items:
               type: "string"
+          stimulusSeedRepos:
+            type: "array"
+            items:
+              type: "string"
+            description: "Ring 5 authentic stimulus corpus repository IDs (open press, public-domain literature, open audio, CC-BY science & stats)."
+      academyVolumePolicy:
+        $ref: "#/$defs/academyVolumePolicy"
       levelProfiles:
         type: "object"
         properties:
@@ -118,3 +125,82 @@ $defs:
         type: "integer"
         minimum: 1
         maximum: 6
+  academyVolumePolicy:
+    type: "object"
+    description: "Declarative 35-week Academy editorial quota, 3-mode supranational pool reuse, symbolic verification, and TTS routing policy."
+    properties:
+      enabled:
+        type: "boolean"
+        default: true
+      targetAcademicWeeks:
+        type: "integer"
+        default: 35
+      supranationalPoolStrategy:
+        type: "string"
+        enum: ["NONE", "PUBLISH_CORE_POOL", "INHERIT_AND_TOP_UP"]
+      poolSharingMode:
+        type: "string"
+        enum:
+          - "IMMUTABLE_TARGET_LANGUAGE"
+          - "LANGUAGE_BLOCK_PLUS_ISOMORPHIC_TRANSLATION"
+          - "SPLIT_TRANSVERSAL_SKILLS_SOVEREIGN_CANON"
+      supranationalStandardRef:
+        type: "string"
+      symbolicVerificationMode:
+        type: "string"
+        enum: ["NONE", "SYMJA_CAS_PARAMETRIC"]
+      regularPractice:
+        type: "object"
+        properties:
+          weeklyQuota:
+            type: "integer"
+          minTotalExercises:
+            type: "integer"
+          difficultyDistribution:
+            type: "object"
+            additionalProperties:
+              type: "number"
+      remediationClinic:
+        type: "object"
+        properties:
+          variantsPerMisconception:
+            type: "integer"
+          requireInteractiveCheckWidget:
+            type: "boolean"
+      examSectionDrills:
+        type: "object"
+        properties:
+          weeklyQuota:
+            type: "integer"
+          minTotalDrills:
+            type: "integer"
+          targetDurationMinutes:
+            type: "integer"
+          balanceAcrossExamSections:
+            type: "boolean"
+      fullMockExams:
+        type: "object"
+        properties:
+          targetCount:
+            type: "integer"
+          scheduleCadence:
+            type: "array"
+            items:
+              type: "string"
+      audioSynthesis:
+        type: "object"
+        properties:
+          scope:
+            type: "string"
+            enum:
+              - "EXAM_AND_PRACTICE_STIMULI"
+              - "DRAMATIZED_READINGS_AND_ORALS"
+              - "SLIDE_PODCAST_AND_ACCESSIBILITY_ONLY"
+          preferredTier:
+            type: "string"
+          burstFallbackTier:
+            type: "string"
+          sovereignFallbackTier:
+            type: "string"
+          vaultDeduplication:
+            type: "string"

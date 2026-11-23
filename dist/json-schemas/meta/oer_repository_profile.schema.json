@@ -197,6 +197,24 @@
         },
         "defaultLanguage": {
           "type": "string"
+        },
+        "corpusRole": {
+          "type": "string",
+          "enum": [
+            "CORE_TEXTBOOK",
+            "INTERACTIVE_LAB",
+            "SLIDE_BACKBONE",
+            "AUTHENTIC_PRESS_CORPUS",
+            "PUBLIC_DOMAIN_LITERATURE",
+            "OPEN_AUDIO_CORPUS",
+            "SCIENTIFIC_DATA_CORPUS",
+            "OPEN_DATA_AND_STATS_CORPUS"
+          ],
+          "description": "Functional role of this repository in the 5-Ring OER & Stimulus Seed architecture."
+        },
+        "licensePolicy": {
+          "type": "string",
+          "description": "Canonical open license family (e.g. CC-BY-4.0, CC-BY-SA-4.0, PUBLIC_DOMAIN); must pass ANTI_ND_LICENSE_GATE."
         }
       }
     }
