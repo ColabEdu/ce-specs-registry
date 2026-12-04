@@ -147,6 +147,31 @@
             }
           }
         },
+        "lifecycle": {
+          "type": "object",
+          "description": "Canonical publication maturity and regeneration-pin governance (supersedes metadata.seo.status).",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "EXPERIMENTAL",
+                "ACTIVE"
+              ],
+              "default": "EXPERIMENTAL",
+              "description": "Publication maturity status across SSG, LMS navigator, and lesson viewer (DRAFT hidden, EXPERIMENTAL visible with Alpha badge, ACTIVE certified)."
+            },
+            "pinned": {
+              "type": "boolean",
+              "default": false,
+              "description": "When true, automated normative/scaffold regeneration MUST fail closed rather than overwrite or delete this specification."
+            },
+            "pinReason": {
+              "type": "string",
+              "description": "Optional operational reason or pool identifier (e.g. pools/dev.txt)."
+            }
+          }
+        },
         "seo": {
           "type": "object",
           "description": "Declarative SEO metadata for static course catalog generation.",
@@ -158,7 +183,15 @@
                 "EXPERIMENTAL",
                 "ACTIVE"
               ],
-              "description": "SEO publication status controlling static catalog generation (DRAFT excluded, EXPERIMENTAL published with preview badge, ACTIVE certified)."
+              "default": "EXPERIMENTAL",
+              "deprecated": true,
+              "x-replaced-by": "metadata.lifecycle.status",
+              "description": "Deprecated alias for metadata.lifecycle.status (defaults to EXPERIMENTAL)."
+            },
+            "index": {
+              "type": "boolean",
+              "default": true,
+              "description": "Whether search engines should index this course page (orthogonal to lifecycle.status)."
             },
             "slug": {
               "type": "string"
@@ -207,6 +240,30 @@
             "agentRunId": {
               "type": "string",
               "description": "Execution or batch trace identifier."
+            },
+            "round": {
+              "type": "string",
+              "description": "Observable generation round identifier keyed on Curator commit and registry version."
+            },
+            "runId": {
+              "type": "string",
+              "description": "Batch ingestion / scaffold run record identifier (ce-specs/runs/<date>-round<N>.yaml)."
+            },
+            "sweepId": {
+              "type": "string",
+              "description": "Multi-jurisdiction or cohort sweep aggregator identifier."
+            },
+            "backendSha": {
+              "type": "string",
+              "description": "Git commit SHA of ce-svc-parent (Curator) that emitted this specification."
+            },
+            "registryVersion": {
+              "type": "string",
+              "description": "SemVer version of @colabedu/ce-specs-registry active during generation (e.g. 0.9.18)."
+            },
+            "blueprintHash": {
+              "type": "string",
+              "description": "SHA-256 hash of the resolved lesson/exam blueprint and assembly policy."
             },
             "generatedAt": {
               "type": "string",

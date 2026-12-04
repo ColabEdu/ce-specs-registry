@@ -133,6 +133,21 @@ properties:
           url:
             type: "string"
             description: "Origin source URL or ingestion file path."
+      lifecycle:
+        type: "object"
+        description: "Canonical publication maturity and regeneration-pin governance (supersedes metadata.seo.status)."
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+            description: "Publication maturity status across SSG, LMS navigator, and lesson viewer (DRAFT hidden, EXPERIMENTAL visible with Alpha badge, ACTIVE certified)."
+          pinned:
+            type: "boolean"
+            default: false
+            description: "When true, automated normative/scaffold regeneration MUST fail closed rather than overwrite or delete this specification."
+          pinReason:
+            type: "string"
       seo:
         type: "object"
         description: "Declarative SEO and search matching metadata for static catalog generation."
@@ -140,7 +155,14 @@ properties:
           status:
             type: "string"
             enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
-            description: "SEO publication status controlling static catalog generation (DRAFT excluded, EXPERIMENTAL published with preview badge, ACTIVE certified)."
+            default: "EXPERIMENTAL"
+            deprecated: true
+            x-replaced-by: "metadata.lifecycle.status"
+            description: "Deprecated alias for metadata.lifecycle.status (defaults to EXPERIMENTAL)."
+          index:
+            type: "boolean"
+            default: true
+            description: "Whether search engines should index this lesson page (orthogonal to lifecycle.status)."
           slug:
             type: "string"
           meta_title:
@@ -187,6 +209,18 @@ properties:
           promptVersion:
             type: "string"
           agentRunId:
+            type: "string"
+          round:
+            type: "string"
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"

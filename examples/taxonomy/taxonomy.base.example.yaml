@@ -48,3 +48,16 @@ spec:
     levels:
       - code: "DOMINIO"
         label: "Dominio"
+  specificCompetencies:
+    - id: "CE1"
+      title: "Descripción y análisis lingüístico"
+      operationalDescriptors: ["CCL1", "CCL5"]
+  evaluationCriteria:
+    - id: "1.1"
+      competencyRef: "CE1"
+      operationalDescriptors: ["CCL1"]
+      description: "Reconocer y valorar las lenguas de España y las variedades dialectales."
+  units:
+    - code: "unit_1"
+      name: "Las lenguas y sus hablantes"
+      criteriaRefs: ["1.1"]

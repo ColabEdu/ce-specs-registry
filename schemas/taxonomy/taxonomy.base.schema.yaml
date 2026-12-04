@@ -72,6 +72,19 @@ properties:
       language:
         type: "string"
         description: "ISO-639-1 primary curriculum language code."
+      lifecycle:
+        type: "object"
+        description: "Canonical publication maturity and regeneration-pin governance."
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+          pinned:
+            type: "boolean"
+            default: false
+          pinReason:
+            type: "string"
       provenance:
         type: "object"
         description: "DAG generation and normative synthesis lineage metadata."
@@ -81,6 +94,18 @@ properties:
           promptVersion:
             type: "string"
           agentRunId:
+            type: "string"
+          round:
+            type: "string"
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"
@@ -156,6 +181,9 @@ properties:
             description: "SHA-256 checksum of the primary L0 source document."
       competencies:
         type: "array"
+        uniqueItems: true
+        x-addressable: true
+        x-addressable-key: "code"
         description: "Top-level key competences, goal areas, or skill categories."
         items:
           type: "object"
@@ -163,8 +191,10 @@ properties:
           properties:
             id:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             code:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
               description: "Canonical code (e.g. CCL, STEM, 1.A, WL.CM1)."
             name:
               type: "string"
@@ -177,6 +207,9 @@ properties:
               description: "L0 manifest ID for this entry."
       descriptors:
         type: "array"
+        uniqueItems: true
+        x-addressable: true
+        x-addressable-key: "code"
         description: "Granular operational descriptors, indicators, or sub-standards (e.g. CCL1..CCEC4, 1.A..3.A)."
         items:
           type: "object"
@@ -184,8 +217,10 @@ properties:
           properties:
             id:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             code:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
               description: "Operational descriptor code (e.g. CCL1, CPSAA3.1, 1.A, WL.CM1.I)."
             parent_code:
               type: "string"
@@ -257,14 +292,20 @@ properties:
                   type: "string"
       specificCompetencies:
         type: "array"
+        uniqueItems: true
+        x-addressable: true
+        x-addressable-key: "id"
         description: "Canonical English-keyed subject-specific competencies (OPS v0.9.12+)."
         items:
           type: "object"
+          required: ["id"]
           properties:
             id:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             code:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             title:
               type: "string"
             name:
@@ -277,14 +318,20 @@ properties:
                 type: "string"
       evaluationCriteria:
         type: "array"
+        uniqueItems: true
+        x-addressable: true
+        x-addressable-key: "id"
         description: "Canonical English-keyed evaluation criteria linked to specific competencies and scoped operational descriptors (OPS v0.9.12+)."
         items:
           type: "object"
+          required: ["id"]
           properties:
             id:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             code:
               type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
             competencyRef:
               type: "string"
             description:
@@ -294,6 +341,32 @@ properties:
               items:
                 type: "string"
               description: "Criterion-scoped operational descriptors preventing blind fan-out (Competency Bleed)."
+      units:
+        type: "array"
+        uniqueItems: true
+        x-addressable: true
+        x-addressable-keys: ["code", "id"]
+        description: "Curricular units grouping evaluation criteria within a subject taxonomy."
+        items:
+          type: "object"
+          anyOf:
+            - required: ["code"]
+            - required: ["id"]
+          properties:
+            id:
+              type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
+            code:
+              type: "string"
+              pattern: "^[A-Za-z0-9_.:-]+$"
+            name:
+              type: "string"
+            title:
+              type: "string"
+            criteriaRefs:
+              type: "array"
+              items:
+                type: "string"
       domainProfile:
         type: "object"
         description: "Declarative disciplinary domain metadata (replaces hardcoded substring switches and ISCED maps)."

@@ -48,6 +48,18 @@ properties:
       language:
         type: "string"
         description: "ISO-639-1 primary curriculum language code."
+      lifecycle:
+        type: "object"
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+          pinned:
+            type: "boolean"
+            default: false
+          pinReason:
+            type: "string"
       provenance:
         type: "object"
         description: "Generation and L0 normative lineage metadata."
@@ -57,6 +69,18 @@ properties:
           promptVersion:
             type: "string"
           agentRunId:
+            type: "string"
+          round:
+            type: "string"
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"

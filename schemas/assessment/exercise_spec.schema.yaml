@@ -49,6 +49,18 @@ properties:
       description:
         type: "string"
         description: "Pedagogical purpose and problem context of this assessment instrument."
+      lifecycle:
+        type: "object"
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+          pinned:
+            type: "boolean"
+            default: false
+          pinReason:
+            type: "string"
       provenance:
         type: "object"
         description: "Provenance metadata tracking the authorship origin, license, and community or institutional source."
@@ -83,6 +95,18 @@ properties:
           promptVersion:
             type: "string"
           agentRunId:
+            type: "string"
+          round:
+            type: "string"
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"
