@@ -235,7 +235,61 @@ properties:
               enum: ["text_image", "quiz", "video", "interactive", "summary", "title", "split", "full"]
             layout:
               type: "string"
-              enum: ["title", "split", "full", "interactive"]
+              enum: ["title", "quote", "split", "full", "image", "video", "content", "alert", "task", "summary", "widget", "interactive", "assessment_interactive"]
+            slotType:
+              type: "string"
+              enum: ["HOOK", "THEORY_AXIOM", "THEORY_FOUNDATION", "PRIMARY_SOURCE", "CONTEXTUAL_GLOSSARY", "MODEL_EXAMPLE", "WORKED_EXAMPLE", "FORMATIVE_CHECK", "NUANCE_DEPTH", "MISCONCEPTION_ALERT", "PRACTICE_APPLIED", "EXAM_TRANSFER", "SYNTHESIS_META", "CUSTOM"]
+            phase:
+              type: "string"
+              enum: ["OPENING", "CHUNK_1_FOUNDATION", "PRACTICE_1_FORMATIVE", "CHUNK_2_MODELING", "PRACTICE_2_TRANSFER", "CLOSURE"]
+            fragmentsCount:
+              type: "integer"
+              minimum: 0
+              maximum: 8
+            backgroundImage:
+              type: "string"
+            imageUrl:
+              type: "string"
+            themeConfig:
+              type: "object"
+              properties:
+                gradientStart:
+                  type: "string"
+                  pattern: "^#[0-9A-Fa-f]{6}$"
+                gradientEnd:
+                  type: "string"
+                  pattern: "^#[0-9A-Fa-f]{6}$"
+                backgroundStyle:
+                  type: "string"
+                  enum: ["gradient", "solid", "image"]
+            media:
+              type: "object"
+              required:
+                - "type"
+                - "src"
+              properties:
+                type:
+                  type: "string"
+                  enum: ["image", "audio", "video"]
+                src:
+                  type: "string"
+                  minLength: 1
+                audioUrl:
+                  type: "string"
+                alt:
+                  type: "string"
+                caption:
+                  type: "string"
+                transcript:
+                  type: "string"
+                title:
+                  type: "string"
+                author:
+                  type: "string"
+                copyrightNotice:
+                  type: "string"
+                resourceRef:
+                  type: "string"
             content:
               type: "string"
             embeddedWidget:
