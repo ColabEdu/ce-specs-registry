@@ -130,4 +130,4 @@ properties:
         description: "Functional role of this repository in the 5-Ring OER & Stimulus Seed architecture."
       licensePolicy:
         type: "string"
-        description: "Canonical open license family (e.g. CC-BY-4.0, CC-BY-SA-4.0, PUBLIC_DOMAIN); must pass ANTI_ND_LICENSE_GATE."
+        description: "Canonical open license family (e.g. CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, PUBLIC_DOMAIN); must pass COMMERCIAL_DERIVATIVE_SAFE_GATE (no -ND and no -NC)."
