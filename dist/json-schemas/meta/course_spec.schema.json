@@ -213,6 +213,9 @@
         "provenance": {
           "type": "object",
           "description": "Authorship, licensing, and DAG generation lineage metadata.",
+          "required": [
+            "round"
+          ],
           "properties": {
             "originType": {
               "type": "string",
@@ -243,6 +246,7 @@
             },
             "round": {
               "type": "string",
+              "minLength": 1,
               "description": "Observable generation round identifier keyed on Curator commit and registry version."
             },
             "runId": {

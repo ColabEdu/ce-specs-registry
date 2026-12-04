@@ -102,6 +102,9 @@
         "provenance": {
           "type": "object",
           "description": "Generation and L0 normative lineage metadata.",
+          "required": [
+            "round"
+          ],
           "properties": {
             "modelId": {
               "type": "string"
@@ -113,7 +116,8 @@
               "type": "string"
             },
             "round": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
             },
             "runId": {
               "type": "string"

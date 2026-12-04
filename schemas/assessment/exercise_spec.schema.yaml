@@ -64,6 +64,8 @@ properties:
       provenance:
         type: "object"
         description: "Provenance metadata tracking the authorship origin, license, and community or institutional source."
+        required:
+          - "round"
         properties:
           originType:
             type: "string"
@@ -98,6 +100,7 @@ properties:
             type: "string"
           round:
             type: "string"
+            minLength: 1
           runId:
             type: "string"
           sweepId:

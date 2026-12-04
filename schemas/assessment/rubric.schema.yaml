@@ -71,6 +71,8 @@ properties:
             type: "string"
       provenance:
         type: "object"
+        required:
+          - "round"
         properties:
           modelId:
             type: "string"
@@ -80,6 +82,7 @@ properties:
             type: "string"
           round:
             type: "string"
+            minLength: 1
           runId:
             type: "string"
           sweepId:

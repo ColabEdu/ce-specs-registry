@@ -88,6 +88,8 @@ properties:
       provenance:
         type: "object"
         description: "DAG generation and normative synthesis lineage metadata."
+        required:
+          - "round"
         properties:
           modelId:
             type: "string"
@@ -97,6 +99,7 @@ properties:
             type: "string"
           round:
             type: "string"
+            minLength: 1
           runId:
             type: "string"
           sweepId:

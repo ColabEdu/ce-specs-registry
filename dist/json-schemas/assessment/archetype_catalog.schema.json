@@ -97,6 +97,9 @@
         },
         "provenance": {
           "type": "object",
+          "required": [
+            "round"
+          ],
           "properties": {
             "officialSource": {
               "type": "string"
@@ -114,7 +117,8 @@
               "type": "string"
             },
             "round": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
             },
             "runId": {
               "type": "string"
