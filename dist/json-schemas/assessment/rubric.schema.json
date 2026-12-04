@@ -144,6 +144,11 @@
           "type": "number",
           "description": "Canonical maximum score for the rubric."
         },
+        "casVerificationEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, Grading V2 invokes Symja CAS symbolic equivalence and Error Carried Forward (VALID_BY_ECF) verification."
+        },
         "scale": {
           "description": "Scoring scale reference (e.g. ebau_10, lomloe_10, actfl_ap_5, ib_7) or scale definition object."
         },

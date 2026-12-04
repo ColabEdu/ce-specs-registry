@@ -69,6 +69,14 @@ properties:
       language:
         type: "string"
         description: "ISO-639-1 primary instruction language code (e.g. es, pt, en, fr, de, it)."
+      deprecatedAliases:
+        type: "array"
+        items:
+          type: "string"
+        description: "Legacy course reference_codes superseded by this canonical CourseSpec (AGENTS.md Rule 16)."
+      replacedBy:
+        type: "string"
+        description: "Canonical CourseSpec reference_code that supersedes this legacy course (AGENTS.md Rule 16)."
       multi_source_manifest:
         type: "array"
         description: "Cryptographically verified L0/L3 multi-OER sources composing this course."
