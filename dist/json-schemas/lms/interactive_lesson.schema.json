@@ -76,6 +76,10 @@
         "subject": {
           "type": "string"
         },
+        "disciplinaryDomain": {
+          "type": "string",
+          "description": "Declared disciplinary domain key (e.g. MATHEMATICS, PHYSICS, LANGUAGE_AND_LITERATURE). Domain-specific quality gates are keyed on this field, never on substrings of subject or id."
+        },
         "estimatedMinutes": {
           "type": "integer"
         },
