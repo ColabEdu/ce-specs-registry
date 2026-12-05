@@ -132,6 +132,31 @@ properties:
       timeLimitMinutes:
         type: "integer"
         description: "Suggested time limit allocated for completing the assessment in minutes."
+      gradeScale:
+        type: "object"
+        description: "Official grade scale as structure (E5.2): range, passing mark and labelled bands. Cut scores are only declared when the L0 source publishes them."
+        properties:
+          min:
+            type: "number"
+          max:
+            type: "number"
+          passing:
+            type: "number"
+          bands:
+            type: "array"
+            items:
+              type: "object"
+              required: ["band"]
+              properties:
+                band:
+                  type: "number"
+                label:
+                  type: "string"
+                collegeGradeEquivalent:
+                  type: "string"
+                minCompositePct:
+                  type: "number"
+                  description: "Minimum composite percentage for this band; omit when the official source does not publish cut scores."
       examSessionConfig:
         type: "object"
         description: "Timed exam simulation and Practice Academy runtime configuration (C3)."
