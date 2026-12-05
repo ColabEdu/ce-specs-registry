@@ -63,6 +63,10 @@ properties:
       payloadExample:
         type: "object"
         description: "Minimal valid JSON/YAML props contract consumed by EmbeddedWidgetResolver.dart and Curator prompts."
+      universalBuiltIn:
+        type: "boolean"
+        default: false
+        description: "True when the widget is implemented directly in EmbeddedWidgetResolver.dart. Replaces the hardcoded Java exemption set: every selectable widget has a manifest."
       deprecatedAliases:
         type: "array"
         items:
