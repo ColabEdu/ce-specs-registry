@@ -396,5 +396,28 @@ properties:
           fallbackDecisionTreeMermaid:
             type: "string"
             description: "Domain-specific fallback Mermaid flowchart template."
+          casProblemPool:
+            type: "array"
+            description: "Declarative pool of CAS-verifiable problems for transfer/practice slides. Replaces subject-keyword switches in the generator: the generator selects a pair deterministically from this pool; with no pool it falls back to a neutral derived limit problem."
+            items:
+              type: "object"
+              required: ["targetExpression", "expectedExpression"]
+              properties:
+                id:
+                  type: "string"
+                targetExpression:
+                  type: "string"
+                  description: "Expression the student works on (LaTeX or CAS syntax)."
+                expectedExpression:
+                  type: "string"
+                  description: "Final value/expression the CAS must verify; author-declared and CAS-checkable."
+                prompt:
+                  type: "string"
+                  description: "Optional student-facing statement; defaults to a neutral step-by-step instruction."
+                matchKeywords:
+                  type: "array"
+                  items:
+                    type: "string"
+                  description: "Optional keywords declared by the spec author; the entry is preferred when the lesson title contains any of them."
 
 
