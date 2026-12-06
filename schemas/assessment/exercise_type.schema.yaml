@@ -51,6 +51,7 @@ properties:
     type: "object"
     required:
       - "ui_components"
+      - "uiStatus"
     if:
       properties:
         uiStatus:
@@ -71,6 +72,7 @@ properties:
         description: "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection."
       payloadExample:
         type: "object"
+        minProperties: 1
         description: "Minimal valid JSON/YAML props contract consumed by EmbeddedWidgetResolver.dart and Curator prompts."
       universalBuiltIn:
         type: "boolean"
