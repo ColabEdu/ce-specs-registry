@@ -25,7 +25,7 @@ properties:
     properties:
       id:
         type: "string"
-        description: "Canonical unique identifier for the exercise type (e.g. global.exercise_type.free_text.v1)."
+        description: "Canonical unique identifier for the exercise type (e.g. global.exercise_type.essay_widget.v1)."
       reference_code:
         type: "string"
         description: "Reference code identifying the interaction format across environments."
@@ -51,10 +51,19 @@ properties:
     type: "object"
     required:
       - "ui_components"
+    if:
+      properties:
+        uiStatus:
+          const: "ACTIVE"
+      required:
+        - "uiStatus"
+    then:
+      required:
+        - "payloadExample"
     properties:
       type:
         type: "string"
-        description: "Main type discriminator alias used by the evaluation engine (e.g. free_text, audio_response)."
+        description: "Main type discriminator alias used by the evaluation engine (e.g. essay_widget, oral_submission)."
       uiStatus:
         type: "string"
         enum: ["PLANNED", "TESTING", "ACTIVE"]
