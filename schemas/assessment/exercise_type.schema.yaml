@@ -55,7 +55,7 @@ properties:
     if:
       properties:
         uiStatus:
-          const: "ACTIVE"
+          enum: ["ACTIVE", "TESTING"]
       required:
         - "uiStatus"
     then:
@@ -69,7 +69,7 @@ properties:
         type: "string"
         enum: ["PLANNED", "TESTING", "ACTIVE"]
         default: "PLANNED"
-        description: "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection."
+        description: "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection (Flutter on-device LLM discovery is ACTIVE-only; allow-testing-widgets applies to backend curation)."
       payloadExample:
         type: "object"
         minProperties: 1
