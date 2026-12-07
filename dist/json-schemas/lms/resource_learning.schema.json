@@ -63,7 +63,73 @@
           "items": {
             "type": "string"
           },
-          "description": "Curriculum keywords, CEFR levels, and taxonomy tags."
+          "description": "Curriculum keywords, proficiency levels, and taxonomy tags."
+        },
+        "lifecycle": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "EXPERIMENTAL",
+                "ACTIVE"
+              ],
+              "default": "EXPERIMENTAL"
+            },
+            "pinned": {
+              "type": "boolean",
+              "default": false
+            },
+            "pinReason": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "round"
+          ],
+          "properties": {
+            "modelId": {
+              "type": "string"
+            },
+            "promptVersion": {
+              "type": "string"
+            },
+            "agentRunId": {
+              "type": "string"
+            },
+            "round": {
+              "type": "string",
+              "minLength": 1
+            },
+            "runId": {
+              "type": "string"
+            },
+            "sweepId": {
+              "type": "string"
+            },
+            "backendSha": {
+              "type": "string"
+            },
+            "registryVersion": {
+              "type": "string"
+            },
+            "blueprintHash": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            },
+            "specFingerprint": {
+              "type": "string"
+            },
+            "sourceOerId": {
+              "type": "string"
+            }
+          }
         }
       }
     },

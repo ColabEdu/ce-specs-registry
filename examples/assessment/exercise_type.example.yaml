@@ -7,6 +7,10 @@ metadata:
   version: "1.0.0"
 spec:
   type: "free_text"
+  uiStatus: "ACTIVE"
+  payloadExample:
+    prompt: "Write a 200-word essay analyzing the primary source."
+    minWords: 150
   ui_components:
     - type: "markdown_editor_widget"
       config:

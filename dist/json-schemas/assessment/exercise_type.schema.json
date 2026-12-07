@@ -50,7 +50,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Canonical unique identifier for the exercise type (e.g. global.exercise_type.free_text.v1)."
+          "description": "Canonical unique identifier for the exercise type (e.g. global.exercise_type.essay_widget.v1)."
         },
         "reference_code": {
           "type": "string",
@@ -90,12 +90,31 @@
     "spec": {
       "type": "object",
       "required": [
-        "ui_components"
+        "ui_components",
+        "uiStatus"
       ],
+      "if": {
+        "properties": {
+          "uiStatus": {
+            "enum": [
+              "ACTIVE",
+              "TESTING"
+            ]
+          }
+        },
+        "required": [
+          "uiStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "payloadExample"
+        ]
+      },
       "properties": {
         "type": {
           "type": "string",
-          "description": "Main type discriminator alias used by the evaluation engine (e.g. free_text, audio_response)."
+          "description": "Main type discriminator alias used by the evaluation engine (e.g. essay_widget, oral_submission)."
         },
         "uiStatus": {
           "type": "string",
@@ -105,11 +124,17 @@
             "ACTIVE"
           ],
           "default": "PLANNED",
-          "description": "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection."
+          "description": "A2UI widget lifecycle gate for Curator and CourseScaffoldService selection (Flutter on-device LLM discovery is ACTIVE-only; allow-testing-widgets applies to backend curation)."
         },
         "payloadExample": {
           "type": "object",
+          "minProperties": 1,
           "description": "Minimal valid JSON/YAML props contract consumed by EmbeddedWidgetResolver.dart and Curator prompts."
+        },
+        "universalBuiltIn": {
+          "type": "boolean",
+          "default": false,
+          "description": "True when the widget is implemented directly in EmbeddedWidgetResolver.dart. Replaces the hardcoded Java exemption set: every selectable widget has a manifest."
         },
         "deprecatedAliases": {
           "type": "array",

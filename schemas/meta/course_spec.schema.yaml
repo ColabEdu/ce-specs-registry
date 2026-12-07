@@ -1,7 +1,7 @@
-$id: "https://colabedu.org/schemas/meta/course_spec.v0.9.11.json"
+$id: "https://colabedu.org/schemas/meta/course_spec.v0.9.12.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "CourseSpec"
-description: "Open Pedagogy Specification (OPS v0.9.11) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course)."
+description: "Open Pedagogy Specification (OPS v0.9.12) contract for CourseSpec (the canonical L5 pedagogical architecture and lesson plan of an educational course)."
 type: "object"
 required:
   - "kind"
@@ -79,10 +79,12 @@ properties:
         description: "Canonical CourseSpec reference_code that supersedes this legacy course (AGENTS.md Rule 16)."
       multi_source_manifest:
         type: "array"
-        description: "Cryptographically verified L0/L3 multi-OER sources composing this course."
+        description: "Cryptographically verified L0/L3 multi-OER sources composing this course (verified in sources_manifest.json or vetted oer_documents)."
         items:
           type: "object"
-          required: ["role", "source_id"]
+          anyOf:
+            - required: ["role", "source_id"]
+            - required: ["role", "oer_ref"]
           properties:
             role:
               type: "string"
@@ -90,12 +92,52 @@ properties:
             source_id:
               type: "string"
               description: "Source ID registered in sources_manifest.json."
+            oer_ref:
+              type: "string"
+              description: "Verified OER reference code in sources_manifest.json or PostgreSQL oer_documents."
             title:
+              type: "string"
+            language:
               type: "string"
             sha256:
               type: "string"
             license:
               type: "string"
+      candidate_oer_sources:
+        type: "array"
+        description: "Advisory / not-yet-ingested OER discovery hints preserved separately from verified multi_source_manifest (AGENTS.md Rule 1 & Rule 16)."
+        items:
+          type: "object"
+          required: ["role", "candidate_source_id"]
+          properties:
+            role:
+              type: "string"
+              description: "Advisory pedagogical role (e.g. SUPPLEMENTAL_THEORY, WORKSHOP_LAB, EXAM_BANK)."
+            candidate_source_id:
+              type: "string"
+              description: "Non-authoritative candidate identifier awaiting L0/OER ingestion."
+            title:
+              type: "string"
+            language:
+              type: "string"
+            license:
+              type: "string"
+      lifecycle:
+        type: "object"
+        description: "Canonical publication maturity and regeneration-pin governance (supersedes metadata.seo.status)."
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+            description: "Publication maturity status across SSG, LMS navigator, and lesson viewer (DRAFT hidden, EXPERIMENTAL visible with Alpha badge, ACTIVE certified)."
+          pinned:
+            type: "boolean"
+            default: false
+            description: "When true, automated normative/scaffold regeneration MUST fail closed rather than overwrite or delete this specification."
+          pinReason:
+            type: "string"
+            description: "Optional operational reason or pool identifier (e.g. pools/dev.txt)."
       seo:
         type: "object"
         description: "Declarative SEO metadata for static course catalog generation."
@@ -103,7 +145,14 @@ properties:
           status:
             type: "string"
             enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
-            description: "SEO publication status controlling static catalog generation (DRAFT excluded, EXPERIMENTAL published with preview badge, ACTIVE certified)."
+            default: "EXPERIMENTAL"
+            deprecated: true
+            x-replaced-by: "metadata.lifecycle.status"
+            description: "Deprecated alias for metadata.lifecycle.status (defaults to EXPERIMENTAL)."
+          index:
+            type: "boolean"
+            default: true
+            description: "Whether search engines should index this course page (orthogonal to lifecycle.status)."
           slug:
             type: "string"
           meta_title:
@@ -117,6 +166,8 @@ properties:
       provenance:
         type: "object"
         description: "Authorship, licensing, and DAG generation lineage metadata."
+        required:
+          - "round"
         properties:
           originType:
             type: "string"
@@ -134,6 +185,25 @@ properties:
           agentRunId:
             type: "string"
             description: "Execution or batch trace identifier."
+          round:
+            type: "string"
+            minLength: 1
+            description: "Observable generation round identifier keyed on Curator commit and registry version."
+          runId:
+            type: "string"
+            description: "Batch ingestion / scaffold run record identifier (ce-specs/runs/<date>-round<N>.yaml)."
+          sweepId:
+            type: "string"
+            description: "Multi-jurisdiction or cohort sweep aggregator identifier."
+          backendSha:
+            type: "string"
+            description: "Git commit SHA of ce-svc-parent (Curator) that emitted this specification."
+          registryVersion:
+            type: "string"
+            description: "SemVer version of @colabedu/ce-specs-registry active during generation (e.g. 0.9.18)."
+          blueprintHash:
+            type: "string"
+            description: "SHA-256 hash of the resolved lesson/exam blueprint and assembly policy."
           generatedAt:
             type: "string"
             description: "ISO-8601 UTC generation or upgrade timestamp."

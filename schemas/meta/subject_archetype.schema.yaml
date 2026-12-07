@@ -36,12 +36,41 @@ properties:
       version:
         type: "string"
         default: "0.9.12"
+      lifecycle:
+        type: "object"
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+          pinned:
+            type: "boolean"
+            default: false
+          pinReason:
+            type: "string"
       provenance:
         type: "object"
+        required:
+          - "round"
         properties:
           modelId:
             type: "string"
           promptVersion:
+            type: "string"
+          agentRunId:
+            type: "string"
+          round:
+            type: "string"
+            minLength: 1
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"
@@ -96,6 +125,7 @@ properties:
         $ref: "#/$defs/academyVolumePolicy"
       levelProfiles:
         type: "object"
+        description: "Framework-neutral level or proficiency profiles (e.g. ENTRANCE, HS, MS, NOVICE, INTERMEDIATE, ADVANCED, SUPERIOR — never locked to a regional framework like CEFR)."
         properties:
           ENTRANCE:
             $ref: "#/$defs/levelProfile"
@@ -103,6 +133,8 @@ properties:
             $ref: "#/$defs/levelProfile"
           MS:
             $ref: "#/$defs/levelProfile"
+        additionalProperties:
+          $ref: "#/$defs/levelProfile"
 $defs:
   levelProfile:
     type: "object"
@@ -112,7 +144,7 @@ $defs:
     properties:
       developmentalStage:
         type: "string"
-        enum: ["LOWER_SECONDARY", "MID_SECONDARY", "UPPER_SECONDARY"]
+        enum: ["LOWER_SECONDARY", "MID_SECONDARY", "UPPER_SECONDARY", "NOVICE", "INTERMEDIATE", "ADVANCED", "SUPERIOR", "ADULT_PROFICIENCY"]
       targetWidgets:
         type: "array"
         items:

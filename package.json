@@ -1,6 +1,6 @@
 {
   "name": "@colabedu/ce-specs-registry",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "description": "ColabEdu Open Pedagogy Specification (OPS v0.9.12) Canonical Schemas and Contract Registry",
   "type": "module",
   "scripts": {

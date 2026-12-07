@@ -44,8 +44,22 @@ properties:
       version:
         type: "string"
         default: "1.0.0"
+      lifecycle:
+        type: "object"
+        properties:
+          status:
+            type: "string"
+            enum: ["DRAFT", "EXPERIMENTAL", "ACTIVE"]
+            default: "EXPERIMENTAL"
+          pinned:
+            type: "boolean"
+            default: false
+          pinReason:
+            type: "string"
       provenance:
         type: "object"
+        required:
+          - "round"
         properties:
           officialSource:
             type: "string"
@@ -56,6 +70,19 @@ properties:
           promptVersion:
             type: "string"
           agentRunId:
+            type: "string"
+          round:
+            type: "string"
+            minLength: 1
+          runId:
+            type: "string"
+          sweepId:
+            type: "string"
+          backendSha:
+            type: "string"
+          registryVersion:
+            type: "string"
+          blueprintHash:
             type: "string"
           generatedAt:
             type: "string"

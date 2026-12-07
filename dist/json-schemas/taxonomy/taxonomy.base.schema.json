@@ -106,9 +106,34 @@
           "type": "string",
           "description": "ISO-639-1 primary curriculum language code."
         },
+        "lifecycle": {
+          "type": "object",
+          "description": "Canonical publication maturity and regeneration-pin governance.",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "EXPERIMENTAL",
+                "ACTIVE"
+              ],
+              "default": "EXPERIMENTAL"
+            },
+            "pinned": {
+              "type": "boolean",
+              "default": false
+            },
+            "pinReason": {
+              "type": "string"
+            }
+          }
+        },
         "provenance": {
           "type": "object",
           "description": "DAG generation and normative synthesis lineage metadata.",
+          "required": [
+            "round"
+          ],
           "properties": {
             "modelId": {
               "type": "string"
@@ -117,6 +142,25 @@
               "type": "string"
             },
             "agentRunId": {
+              "type": "string"
+            },
+            "round": {
+              "type": "string",
+              "minLength": 1
+            },
+            "runId": {
+              "type": "string"
+            },
+            "sweepId": {
+              "type": "string"
+            },
+            "backendSha": {
+              "type": "string"
+            },
+            "registryVersion": {
+              "type": "string"
+            },
+            "blueprintHash": {
               "type": "string"
             },
             "generatedAt": {
@@ -231,6 +275,9 @@
         },
         "competencies": {
           "type": "array",
+          "uniqueItems": true,
+          "x-addressable": true,
+          "x-addressable-key": "code",
           "description": "Top-level key competences, goal areas, or skill categories.",
           "items": {
             "type": "object",
@@ -240,10 +287,12 @@
             ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "code": {
                 "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$",
                 "description": "Canonical code (e.g. CCL, STEM, 1.A, WL.CM1)."
               },
               "name": {
@@ -263,6 +312,9 @@
         },
         "descriptors": {
           "type": "array",
+          "uniqueItems": true,
+          "x-addressable": true,
+          "x-addressable-key": "code",
           "description": "Granular operational descriptors, indicators, or sub-standards (e.g. CCL1..CCEC4, 1.A..3.A).",
           "items": {
             "type": "object",
@@ -272,10 +324,12 @@
             ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "code": {
                 "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$",
                 "description": "Operational descriptor code (e.g. CCL1, CPSAA3.1, 1.A, WL.CM1.I)."
               },
               "parent_code": {
@@ -393,15 +447,23 @@
         },
         "specificCompetencies": {
           "type": "array",
+          "uniqueItems": true,
+          "x-addressable": true,
+          "x-addressable-key": "id",
           "description": "Canonical English-keyed subject-specific competencies (OPS v0.9.12+).",
           "items": {
             "type": "object",
+            "required": [
+              "id"
+            ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "code": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "title": {
                 "type": "string"
@@ -423,15 +485,23 @@
         },
         "evaluationCriteria": {
           "type": "array",
+          "uniqueItems": true,
+          "x-addressable": true,
+          "x-addressable-key": "id",
           "description": "Canonical English-keyed evaluation criteria linked to specific competencies and scoped operational descriptors (OPS v0.9.12+).",
           "items": {
             "type": "object",
+            "required": [
+              "id"
+            ],
             "properties": {
               "id": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "code": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
               },
               "competencyRef": {
                 "type": "string"
@@ -445,6 +515,53 @@
                   "type": "string"
                 },
                 "description": "Criterion-scoped operational descriptors preventing blind fan-out (Competency Bleed)."
+              }
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "uniqueItems": true,
+          "x-addressable": true,
+          "x-addressable-keys": [
+            "code",
+            "id"
+          ],
+          "description": "Curricular units grouping evaluation criteria within a subject taxonomy.",
+          "items": {
+            "type": "object",
+            "anyOf": [
+              {
+                "required": [
+                  "code"
+                ]
+              },
+              {
+                "required": [
+                  "id"
+                ]
+              }
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "criteriaRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -482,6 +599,41 @@
             "fallbackDecisionTreeMermaid": {
               "type": "string",
               "description": "Domain-specific fallback Mermaid flowchart template."
+            },
+            "casProblemPool": {
+              "type": "array",
+              "description": "Declarative pool of CAS-verifiable problems for transfer/practice slides. Replaces subject-keyword switches in the generator: the generator selects a pair deterministically from this pool; with no pool it falls back to a neutral derived limit problem.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "targetExpression",
+                  "expectedExpression"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "targetExpression": {
+                    "type": "string",
+                    "description": "Expression the student works on (LaTeX or CAS syntax)."
+                  },
+                  "expectedExpression": {
+                    "type": "string",
+                    "description": "Final value/expression the CAS must verify; author-declared and CAS-checkable."
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Optional student-facing statement; defaults to a neutral step-by-step instruction."
+                  },
+                  "matchKeywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional keywords declared by the spec author; the entry is preferred when the lesson title contains any of them."
+                  }
+                }
+              }
             }
           }
         }
