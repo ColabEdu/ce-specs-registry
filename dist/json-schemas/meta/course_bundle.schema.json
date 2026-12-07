@@ -1,8 +1,11 @@
 {
-  "$id": "https://colabedu.org/schemas/meta/course_bundle.v0.9.11.json",
+  "$id": "https://colabedu.org/schemas/meta/course_bundle.v0.9.12.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CourseBundle",
-  "description": "Open Pedagogy Specification (OPS) contract for Course Bundles (aggregated package of lessons, units and assessments).",
+  "description": "DEPRECATED AS FULL COURSE (OPS v0.9.12 — use CourseSpec for L5 courses; see x-replaced-by). Transitional Open Pedagogy Specification (OPS) contract retained only for sub-unit pathways (*.u<N>.v<N>) and shared pools (pool.*) until OPS v0.10.0 migration to PathwayTemplate / ExercisePool.",
+  "deprecated": true,
+  "x-deprecated-as-full-course": true,
+  "x-replaced-by": "CourseSpec",
   "type": "object",
   "required": [
     "kind",

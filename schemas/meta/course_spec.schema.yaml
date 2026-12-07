@@ -1,7 +1,7 @@
-$id: "https://colabedu.org/schemas/meta/course_spec.v0.9.11.json"
+$id: "https://colabedu.org/schemas/meta/course_spec.v0.9.12.json"
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: "CourseSpec"
-description: "Open Pedagogy Specification (OPS v0.9.11) contract for CourseSpec (the pedagogical architecture and lesson plan of an educational course)."
+description: "Open Pedagogy Specification (OPS v0.9.12) contract for CourseSpec (the canonical L5 pedagogical architecture and lesson plan of an educational course)."
 type: "object"
 required:
   - "kind"
@@ -79,10 +79,12 @@ properties:
         description: "Canonical CourseSpec reference_code that supersedes this legacy course (AGENTS.md Rule 16)."
       multi_source_manifest:
         type: "array"
-        description: "Cryptographically verified L0/L3 multi-OER sources composing this course."
+        description: "Cryptographically verified L0/L3 multi-OER sources composing this course (verified in sources_manifest.json or vetted oer_documents)."
         items:
           type: "object"
-          required: ["role", "source_id"]
+          anyOf:
+            - required: ["role", "source_id"]
+            - required: ["role", "oer_ref"]
           properties:
             role:
               type: "string"
@@ -90,9 +92,33 @@ properties:
             source_id:
               type: "string"
               description: "Source ID registered in sources_manifest.json."
+            oer_ref:
+              type: "string"
+              description: "Verified OER reference code in sources_manifest.json or PostgreSQL oer_documents."
             title:
               type: "string"
+            language:
+              type: "string"
             sha256:
+              type: "string"
+            license:
+              type: "string"
+      candidate_oer_sources:
+        type: "array"
+        description: "Advisory / not-yet-ingested OER discovery hints preserved separately from verified multi_source_manifest (AGENTS.md Rule 1 & Rule 16)."
+        items:
+          type: "object"
+          required: ["role", "candidate_source_id"]
+          properties:
+            role:
+              type: "string"
+              description: "Advisory pedagogical role (e.g. SUPPLEMENTAL_THEORY, WORKSHOP_LAB, EXAM_BANK)."
+            candidate_source_id:
+              type: "string"
+              description: "Non-authoritative candidate identifier awaiting L0/OER ingestion."
+            title:
+              type: "string"
+            language:
               type: "string"
             license:
               type: "string"

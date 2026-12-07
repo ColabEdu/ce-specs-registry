@@ -11,6 +11,33 @@
     "flutterApp": ">=1.8.0",
     "ceCli": ">=0.9.11"
   },
+  "derivedReferenceSuffixes": [
+    ".exam_pool",
+    ".drill_pool",
+    ".remediation_pool",
+    ".practice_pool",
+    ".exam_transfer"
+  ],
+  "supranationalDomainStandards": [
+    "standard.global.stem",
+    "standard.global.mathematics",
+    "standard.global.natural_sciences",
+    "standard.global.social_sciences",
+    "standard.global.humanities",
+    "standard.global.languages",
+    "standard.global.general"
+  ],
+  "bannedLocalizedKeys": [
+    "competenciasEspecificas",
+    "competencias_especificas",
+    "criteriosEvaluacion",
+    "criterios_evaluacion",
+    "descriptoresOperativos",
+    "descriptores_operativos",
+    "saberesBasicos",
+    "saberes_basicos",
+    "competenciaRef"
+  ],
   "types": {
     "Taxonomy": {
       "kind": "Taxonomy",
@@ -70,14 +97,24 @@
     },
     "CourseBundle": {
       "kind": "CourseBundle",
-      "version": "0.9.11",
+      "aliases": ["CourseBundle", "BUNDLE_COURSE"],
+      "version": "0.9.12",
       "status": "ACTIVE",
+      "deprecatedAsFullCourse": true,
+      "replacedBy": "CourseSpec",
+      "transitionalAllowedScopes": ["pathways", "pools", "remediation_pack"],
+      "legacyFullCourseAllowlist": [
+        "bundle.es.lomloe.eso1.",
+        "bundle.global.ib.spanish_b.remediation_pack.",
+        "bundle.us.ca.spanish_heritage.",
+        "bundle.us.ap.spanish_literature."
+      ],
       "layer": "META",
       "schemaPath": "schemas/meta/course_bundle.schema.yaml"
     },
     "CourseSpec": {
       "kind": "CourseSpec",
-      "version": "0.9.11",
+      "version": "0.9.12",
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/course_spec.schema.yaml"
