@@ -95,23 +95,6 @@
       "layer": "C0",
       "schemaPath": "schemas/lms/resource_learning.schema.yaml"
     },
-    "CourseBundle": {
-      "kind": "CourseBundle",
-      "aliases": ["CourseBundle", "BUNDLE_COURSE"],
-      "version": "0.9.12",
-      "status": "ACTIVE",
-      "deprecatedAsFullCourse": true,
-      "replacedBy": "CourseSpec",
-      "transitionalAllowedScopes": ["pathways", "pools", "remediation_pack"],
-      "legacyFullCourseAllowlist": [
-        "bundle.es.lomloe.eso1.",
-        "bundle.global.ib.spanish_b.remediation_pack.",
-        "bundle.us.ca.spanish_heritage.",
-        "bundle.us.ap.spanish_literature."
-      ],
-      "layer": "META",
-      "schemaPath": "schemas/meta/course_bundle.schema.yaml"
-    },
     "CourseSpec": {
       "kind": "CourseSpec",
       "version": "0.9.12",
@@ -121,7 +104,7 @@
     },
     "PathwayTemplate": {
       "kind": "PathwayTemplate",
-      "version": "0.9.11",
+      "version": "0.9.12",
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/pathway_template.schema.yaml"
@@ -132,6 +115,16 @@
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/subject_archetype.schema.yaml"
+    }
+  },
+  "retiredTypes": {
+    "CourseBundle": {
+      "kind": "CourseBundle",
+      "aliases": ["CourseBundle", "BUNDLE_COURSE"],
+      "status": "RETIRED",
+      "retiredInVersion": "0.9.19",
+      "replacedBy": "CourseSpec",
+      "subUnitReplacedBy": "PathwayTemplate"
     }
   }
 }
