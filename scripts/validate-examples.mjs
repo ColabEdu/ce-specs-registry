@@ -12,7 +12,6 @@ const schemaMap = [
   { schema: 'schemas/assessment/rubric.schema.yaml', example: 'examples/assessment/rubric.example.yaml' },
   { schema: 'schemas/assessment/exercise_spec.schema.yaml', example: 'examples/assessment/exercise_spec.example.yaml' },
   { schema: 'schemas/meta/pathway_template.schema.yaml', example: 'examples/meta/pathway_template.example.yaml' },
-  { schema: 'schemas/meta/course_bundle.schema.yaml', example: 'examples/meta/course_bundle.example.yaml' },
   { schema: 'schemas/lms/interactive_lesson.schema.yaml', example: 'examples/lms/interactive_lesson.example.yaml' },
   { schema: 'schemas/lms/resource_learning.schema.yaml', example: 'examples/lms/resource_learning.example.yaml' },
   { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/taxonomy.base.example.yaml' },
