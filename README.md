@@ -1,16 +1,16 @@
 # ColabEdu Open Pedagogy Specification (OPS) Registry
 
-[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.5-blue.svg)](catalog.json)
+[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.17-blue.svg)](catalog.json)
 [![Lifecycle Status](https://img.shields.io/badge/Status-ACTIVE-emerald.svg)](catalog.json)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
-> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.5)** in ColabEdu.
+> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.17)** in ColabEdu.
 
 ---
 
 ## 🏛️ Architecture & Overview
 
-ColabEdu organizes educational specifications as declarative artifacts (Pedagogy-as-Code). This repository maintains the **formal structural schemas** (`schemas/**/*.yaml`), compiled JSON schemas (`compiled/**/*.json`), and the central type catalog (`catalog.json`).
+ColabEdu organizes educational specifications as declarative artifacts (Pedagogy-as-Code). This repository maintains the **formal structural schemas** (`schemas/**/*.yaml`), compiled JSON schemas (`dist/json-schemas/**/*.json`), and the central type catalog (`catalog.json`).
 
 Concrete pedagogical instances, curriculum course catalogs, and question banks reside in the `ce-specs` repository.
 
@@ -19,19 +19,19 @@ Concrete pedagogical instances, curriculum course catalogs, and question banks r
 | Layer | `kind` Identifier | Schema | Description |
 | :--- | :--- | :--- | :--- |
 | **TAXONOMY** | `Taxonomy`, `StandardSpec` | `schemas/taxonomy/taxonomy.base.schema.yaml` | Educational standards & frameworks (LOMLOE, EBAU, IB, CDE). |
-| **C0 (LMS)** | `InteractiveLesson`, `ResourceLearning` | `schemas/lms/*.schema.yaml` | LMS interactive lessons, readings, and OER units. |
-| **C1 (Type)** | `ExerciseType` | `schemas/assessment/exercise_type.schema.yaml` | Assessment micro-architecture contracts (cloze, essay, speech). |
-| **C2 (Rubric)** | `Rubric`, `BLOCK_RUBRIC` | `schemas/assessment/rubric.schema.yaml` | Analytical/holistic rubrics & mastery scale levels. |
+| **C0 (LMS)** | `InteractiveLesson`, `ResourceLearning` | `schemas/lms/*.schema.yaml` | LMS interactive lessons (`companionConfig`, `socraticDebates`), readings, and OER units. |
+| **C1 (Type)** | `ExerciseType` | `schemas/assessment/exercise_type.schema.yaml` | Assessment micro-architecture contracts with `uiStatus` (`PLANNED \| TESTING \| ACTIVE`), `payloadExample`, and `deprecatedAliases`/`replacedBy`. |
+| **C2 (Rubric)** | `Rubric`, `BLOCK_RUBRIC` | `schemas/assessment/rubric.schema.yaml` | Analytical/holistic rubrics, mastery scale levels, and `casVerificationEnabled`. |
 | **C2 (Recipe)** | `Recipe`, `C1Recipe` | `schemas/assessment/recipe.schema.yaml` | Pedagogical assembly recipes wiring rubrics and instructions. |
-| **C2 (Item)** | `ExerciseSpec` | `schemas/assessment/exercise_spec.schema.yaml` | Student exercises and assessment banks. |
-| **META** | `CourseSpec`, `CourseBundle`, `PathwayTemplate` | `schemas/meta/*.schema.yaml` | Curricular courses, degree pathways, and bundle packages. |
+| **C2 (Item)** | `ExerciseSpec`, `GenericArchetypeCatalog` | `schemas/assessment/exercise_spec.schema.yaml`, `schemas/assessment/archetype_catalog.schema.yaml` | Student exercises, IRT/TRI calibration, and benchmark archetype catalogs. |
+| **META** | `CourseSpec`, `CourseBundle`, `PathwayTemplate`, `NormativeMatrix`, `SubjectArchetype`, `OerRepositoryProfile` | `schemas/meta/*.schema.yaml` | Curricular courses (`academyVolumePolicy`, `poolSharingMode`), pathways, normative rollout matrices, subject archetypes, and OER repository profiles. |
 
 ---
 
 ## 🚀 Lifecycle State Machine
 
 1. **`DRAFT`**: Experimental schema, open for additive changes and iterations.
-2. **`ACTIVE`**: Canonical production contract (`v0.9.5`). Zero breaking changes allowed.
+2. **`ACTIVE`**: Canonical production contract (`v0.9.17`). Zero breaking changes allowed.
 3. **`DEPRECATED`**: Scheduled for sunsetting, maintained for backward compatibility.
 
 ---
