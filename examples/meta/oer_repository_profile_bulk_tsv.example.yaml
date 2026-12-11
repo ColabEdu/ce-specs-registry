@@ -1,0 +1,36 @@
+apiVersion: ops/v0.9.12
+kind: OerRepositoryProfile
+metadata:
+  id: repo.global_tatoeba_parallel_audio.v1
+  catalogId: global_tatoeba_parallel_audio
+  name: Tatoeba Community-Recorded Parallel Sentences & Audio Bulk Corpus (CC-BY)
+  jurisdiction: GLOBAL
+  regionalBlock: GLOBAL_SUPRANATIONAL
+  authority: Tatoeba Project
+  authorityTier: TIER_2
+  pillarRole: PILAR_4
+spec:
+  protocol: BULK_TSV
+  status: ACTIVE
+  corpusRole: OPEN_AUDIO_CORPUS
+  licensePolicy: CC-BY-2.0
+  baseUrl: https://tatoeba.org
+  defaultLanguage: spa
+  supportedFormats:
+    - tsv
+    - mp3
+  bulkTsv:
+    dumpUrls:
+      - https://downloads.tatoeba.org/exports/per_language/{lang}/{lang}_sentences.tsv.bz2
+    container: AUTO
+    headerRow: false
+    columns:
+      - id
+      - lang
+      - text
+    languageColumn: lang
+    titleColumn: text
+    urlTemplate: https://tatoeba.org/en/audio/sentence/{id}
+    formatFallback: mp3
+    maxItems: 25
+    scanLimit: 50000

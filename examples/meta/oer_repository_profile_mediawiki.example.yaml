@@ -1,0 +1,42 @@
+apiVersion: ops/v0.9.12
+kind: OerRepositoryProfile
+metadata:
+  id: repo.global_wikisource_multilingual.v1
+  catalogId: global_wikisource_multilingual
+  name: Wikisource Multilingual Primary Texts & Philosophy Corpus (Public Domain)
+  jurisdiction: GLOBAL
+  regionalBlock: GLOBAL_SUPRANATIONAL
+  authority: Wikimedia Foundation
+  authorityTier: TIER_1
+  pillarRole: PILAR_4
+spec:
+  protocol: MEDIAWIKI
+  status: ACTIVE
+  corpusRole: PUBLIC_DOMAIN_LITERATURE
+  licensePolicy: PUBLIC_DOMAIN
+  baseUrl: https://wikisource.org
+  defaultLanguage: en
+  supportedFormats:
+    - html
+    - wikitext
+  searchEndpoint: https://en.wikisource.org/w/api.php
+  mediawiki:
+    listMode: SEARCH
+    namespace: 0
+    batchLimit: 10
+    maxItems: 12
+    continueMaxPages: 3
+    extractCharacters: 0
+    withCategories: false
+    sectionProbe: false
+    fileMode: false
+  responseMapping:
+    itemsPath: $.query.search
+    titlePath: $.title
+    urlPath: $.pageid
+    urlTemplate: https://en.wikisource.org/?curid={url}
+    formatFallback: html
+  subjectSynonyms:
+    LANGUAGE_AND_LITERATURE:
+      - classic literature
+      - poetry
