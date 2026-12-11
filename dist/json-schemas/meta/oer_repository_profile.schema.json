@@ -92,6 +92,8 @@
             "PRESSBOOKS_WP",
             "OPDS_ATOM",
             "HTML_INDEX",
+            "MEDIAWIKI",
+            "BULK_TSV",
             "AUTH_REQUIRED",
             "WAF_BLOCKED"
           ]
@@ -138,6 +140,119 @@
         },
         "requestBodyTemplate": {
           "type": "string"
+        },
+        "mediawiki": {
+          "type": "object",
+          "description": "First-class MediaWiki Action API configuration (protocol MEDIAWIKI): continuation pagination, enrichment, section probe, Special:Export fallback and Special:FilePath file mode.",
+          "properties": {
+            "listMode": {
+              "type": "string",
+              "enum": [
+                "SEARCH",
+                "CATEGORYMEMBERS"
+              ]
+            },
+            "namespace": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "category": {
+              "type": "string",
+              "description": "Category title for list=categorymembers, without the 'Category:' prefix."
+            },
+            "maxItems": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "batchLimit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "continueMaxPages": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "extractCharacters": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "When > 0, batch-enrich with action=query&prop=extracts|categories&explaintext&exchars=N and drop pages without extractable text."
+            },
+            "withCategories": {
+              "type": "boolean"
+            },
+            "sectionProbe": {
+              "type": "boolean",
+              "description": "When true, gate candidates through action=parse&prop=sections (keep structured long-form pages only)."
+            },
+            "fileMode": {
+              "type": "boolean",
+              "description": "When true, assets are media files resolved through Special:FilePath (e.g. Wikimedia Commons spoken-word audio)."
+            },
+            "pageUrlTemplate": {
+              "type": "string",
+              "description": "Optional page URL template with {url} / {title} placeholders."
+            }
+          }
+        },
+        "bulkTsv": {
+          "type": "object",
+          "description": "Bulk tabular-dump configuration (protocol BULK_TSV): streaming GZIP/BZIP2/TAR decompression, header-driven column mapping and ISO-639-3 language filtering.",
+          "required": [
+            "dumpUrls"
+          ],
+          "properties": {
+            "dumpUrls": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "description": "Dump URL templates; {lang} is replaced with the requested ISO-639-3 code."
+            },
+            "entryPattern": {
+              "type": "string",
+              "description": "Regex matched against archive member names when the container is TAR (e.g. 'sentences\\.tsv$')."
+            },
+            "container": {
+              "type": "string",
+              "enum": [
+                "AUTO",
+                "NONE",
+                "TAR"
+              ]
+            },
+            "headerRow": {
+              "type": "boolean",
+              "default": true
+            },
+            "languageColumn": {
+              "type": "string",
+              "description": "Column whose value must equal the requested ISO-639-3 language."
+            },
+            "titleColumn": {
+              "type": "string"
+            },
+            "urlTemplate": {
+              "type": "string",
+              "description": "Asset URL template with {column} placeholders resolved from row values.",
+              "pattern": "^https?://"
+            },
+            "formatFallback": {
+              "type": "string"
+            },
+            "maxItems": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "scanLimit": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
         },
         "responseMapping": {
           "type": "object",

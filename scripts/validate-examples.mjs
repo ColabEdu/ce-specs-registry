@@ -15,10 +15,13 @@ const schemaMap = [
   { schema: 'schemas/lms/interactive_lesson.schema.yaml', example: 'examples/lms/interactive_lesson.example.yaml' },
   { schema: 'schemas/lms/resource_learning.schema.yaml', example: 'examples/lms/resource_learning.example.yaml' },
   { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/taxonomy.base.example.yaml' },
-  { schema: 'schemas/meta/subject_archetype.schema.yaml', example: 'examples/meta/subject_archetype.example.yaml' }
+  { schema: 'schemas/meta/subject_archetype.schema.yaml', example: 'examples/meta/subject_archetype.example.yaml' },
+  { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_mediawiki.example.yaml' },
+  { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_bulk_tsv.example.yaml' }
 ];
 
 let errorsFound = false;
+const compiledValidators = new Map();
 
 for (const pair of schemaMap) {
   const schemaFile = path.resolve(process.cwd(), pair.schema);
@@ -30,10 +33,14 @@ for (const pair of schemaMap) {
     continue;
   }
 
-  const schemaObj = yaml.parse(fs.readFileSync(schemaFile, 'utf8'));
   const exampleObj = yaml.parse(fs.readFileSync(exampleFile, 'utf8'));
 
-  const validate = ajv.compile(schemaObj);
+  let validate = compiledValidators.get(schemaFile);
+  if (!validate) {
+    const schemaObj = yaml.parse(fs.readFileSync(schemaFile, 'utf8'));
+    validate = ajv.compile(schemaObj);
+    compiledValidators.set(schemaFile, validate);
+  }
   const valid = validate(exampleObj);
 
   if (valid) {
