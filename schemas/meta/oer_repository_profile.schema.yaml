@@ -139,6 +139,11 @@ properties:
           headerRow:
             type: "boolean"
             default: true
+          columns:
+            type: "array"
+            items:
+              type: "string"
+            description: "Positional column names for header-less dumps (e.g. [id, lang, text]); ignored when headerRow is true."
           languageColumn:
             type: "string"
             description: "Column whose value must equal the requested ISO-639-3 language."

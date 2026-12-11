@@ -23,7 +23,11 @@ spec:
     dumpUrls:
       - https://downloads.tatoeba.org/exports/per_language/{lang}/{lang}_sentences.tsv.bz2
     container: AUTO
-    headerRow: true
+    headerRow: false
+    columns:
+      - id
+      - lang
+      - text
     languageColumn: lang
     titleColumn: text
     urlTemplate: https://tatoeba.org/en/audio/sentence/{id}
