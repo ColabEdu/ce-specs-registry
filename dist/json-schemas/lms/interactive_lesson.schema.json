@@ -201,6 +201,76 @@
           },
           "description": "Curriculum alignment tags, CEFR levels, and subject keywords."
         },
+        "targetLanguage": {
+          "type": "string",
+          "description": "ISO-639-1 or BCP-47 language code being learned in World Languages lessons (e.g. es, en, fr, de, zh)."
+        },
+        "sourceLanguage": {
+          "type": "string",
+          "description": "ISO-639-1 UI/support language code for bilingual scaffolding (e.g. en, es)."
+        },
+        "cefrLevel": {
+          "type": "string",
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "description": "CEFR proficiency band targeted by this lesson."
+        },
+        "skillDimension": {
+          "type": "string",
+          "enum": [
+            "listening",
+            "reading",
+            "spoken_interaction",
+            "spoken_production",
+            "written_production",
+            "mediation",
+            "integrated"
+          ],
+          "description": "Primary communicative skill dimension trained by this lesson."
+        },
+        "contentFormat": {
+          "type": "string",
+          "enum": [
+            "structured_lesson",
+            "podcast_capsule",
+            "situational_roleplay",
+            "grammar_clinic",
+            "vocab_sprint",
+            "official_exam_drill"
+          ],
+          "description": "Content presentation format."
+        },
+        "situationDomain": {
+          "type": "string",
+          "description": "Real-world communicative domain (e.g. travel_mobility, health_emergencies, food_dining, work_business, academic_debate)."
+        },
+        "register": {
+          "type": "string",
+          "enum": [
+            "informal",
+            "neutral",
+            "formal",
+            "academic"
+          ],
+          "description": "Sociolinguistic register of the lesson scenario."
+        },
+        "communicativeFunctions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "CEFR Can-Do communicative functions practiced (e.g. complain_and_resolve, negotiate_terms)."
+        },
+        "lessonArchetype": {
+          "type": "string",
+          "description": "Polymorphic blueprint archetype ID governing slide ordering (e.g. cold_open_immersion, media_detective, official_exam_sprint, commute_burst, synthesis_dossier)."
+        },
         "lmsSource": {
           "type": "object",
           "description": "Provenance metadata tracking the source LMS package (Canvas IMSCC, Moodle MBZ).",
