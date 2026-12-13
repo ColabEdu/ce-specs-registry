@@ -18,7 +18,8 @@ const schemaMap = [
   { schema: 'schemas/meta/subject_archetype.schema.yaml', example: 'examples/meta/subject_archetype.example.yaml' },
   { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_mediawiki.example.yaml' },
   { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_bulk_tsv.example.yaml' },
-  { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_podcast_rss.example.yaml' }
+  { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_podcast_rss.example.yaml' },
+  { schema: 'schemas/meta/video_plan_spec.schema.yaml', example: 'examples/meta/video_plan_spec.example.yaml' }
 ];
 
 let errorsFound = false;

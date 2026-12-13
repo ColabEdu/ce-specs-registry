@@ -115,6 +115,13 @@
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/subject_archetype.schema.yaml"
+    },
+    "VideoPlanSpec": {
+      "kind": "VideoPlanSpec",
+      "version": "0.9.20",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/video_plan_spec.schema.yaml"
     }
   },
   "retiredTypes": {
