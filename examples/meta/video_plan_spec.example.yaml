@@ -1,0 +1,64 @@
+apiVersion: colabedu.ai/v1beta1
+kind: VideoPlanSpec
+metadata:
+  id: video.ap_spanish.simulated_conversation_20s.short_01.v1
+  reference_code: video.ap_spanish.simulated_conversation_20s.short_01.v1
+  title: "AP Spanish Simulated Conversation (5x20s Timer) — Avoid This Common Register Mistake"
+  targetLanguage: es
+  sourceLanguage: en
+  examFramework: AP_WORLD_LANGUAGES
+  targetLessonRef: lang.es.b1.travel.lost_luggage_claim
+  destinationUrl: "https://colabedu.org/catalog/languages"
+  hashtags:
+    - "#apstudents"
+    - "#apspanish"
+    - "#simulatedconversation"
+    - "#apexams"
+spec:
+  aspectRatio: "9:16"
+  resolution: "1080x1920"
+  fps: 60
+  durationSeconds: 28
+  targetUrl: "https://app.colabedu.org/lesson/lang.es.b1.travel.lost_luggage_claim?guest=true"
+  ttsProvider: "qwen3-tts-flash"
+  gcsOutputPrefix: "gs://colabedu-oer-vault/marketing/shorts/ap_spanish/"
+  burnSubtitles: true
+  voiceoverTracks:
+    - id: vo_hook
+      startSec: 0.0
+      endSec: 5.5
+      text: "Freezing on the 20-second AP Spanish speaking timer? Watch how to fix your formal register in one turn."
+      language: en-US
+      voiceStyle: energetic_coach
+    - id: vo_demo
+      startSec: 6.0
+      endSec: 21.0
+      text: "Notice the prompt uses usted. Instead of saying quiero mi maleta ya, open with Le agradecería mucho su ayuda con mi equipaje."
+      language: en-US
+      voiceStyle: clear_instructor
+    - id: vo_cta
+      startSec: 21.5
+      endSec: 28.0
+      text: "Practice this full 5-turn 20-second simulator free in your browser with zero login on ColabEdu."
+      language: en-US
+      voiceStyle: energetic_coach
+  timelineEvents:
+    - atSec: 0.0
+      eventType: "io.colabedu.ui.navigate"
+      targetId: "lesson_player_root"
+      payload:
+        slideIndex: 3
+    - atSec: 6.2
+      eventType: "io.colabedu.ui.click"
+      targetId: "turn_stepper_start_btn"
+    - atSec: 12.0
+      eventType: "io.colabedu.ui.highlight"
+      targetId: "turn_stepper_20s_countdown"
+    - atSec: 18.5
+      eventType: "io.colabedu.ui.show_feedback"
+      targetId: "grading_v2_register_badge"
+    - atSec: 22.0
+      eventType: "io.colabedu.ui.cta_overlay"
+      targetId: "zero_login_trial_banner"
+      payload:
+        ctaText: "Try 5x20s Drill Free (No Login)"
