@@ -1,0 +1,32 @@
+apiVersion: ops/v0.9.12
+kind: OerRepositoryProfile
+metadata:
+  id: oer.repo.global.voa_learning_english_podcast.v1
+  catalogId: global_voa_learning_english_podcast
+  name: "VOA Learning English Podcast RSS"
+  jurisdiction: GLOBAL
+  regionalBlock: GLOBAL_SUPRANATIONAL
+  authority: US_AGENCY_FOR_GLOBAL_MEDIA
+  authorityTier: TIER_1
+  pillarRole: PILAR_3
+spec:
+  protocol: PODCAST_RSS
+  status: ACTIVE
+  baseUrl: "https://learningenglish.voanews.com"
+  corpusRole: OPEN_PODCAST_CORPUS
+  licensePolicy: PUBLIC_DOMAIN
+  defaultLanguage: en
+  supportedFormats:
+    - mp3
+    - vtt
+    - transcript_html
+  podcastRss:
+    feedUrl: "https://learningenglish.voanews.com/podcast/?zoneId=1689"
+    maxEpisodes: 25
+    requireTranscript: false
+    allowedLicenses:
+      - PUBLIC_DOMAIN
+      - CC0-1.0
+      - CC-BY-4.0
+      - CC-BY-SA-4.0
+    audioPlayLimitDefault: 2

@@ -94,6 +94,7 @@
             "HTML_INDEX",
             "MEDIAWIKI",
             "BULK_TSV",
+            "PODCAST_RSS",
             "AUTH_REQUIRED",
             "WAF_BLOCKED"
           ]
@@ -261,6 +262,39 @@
             }
           }
         },
+        "podcastRss": {
+          "type": "object",
+          "description": "First-class Podcast RSS 2.0 + Podcasting 2.0 configuration (protocol PODCAST_RSS): enclosure audio extraction, transcript parsing, and commercial license gate.",
+          "required": [
+            "feedUrl"
+          ],
+          "properties": {
+            "feedUrl": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "maxEpisodes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "requireTranscript": {
+              "type": "boolean",
+              "default": false
+            },
+            "allowedLicenses": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "audioPlayLimitDefault": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          }
+        },
         "responseMapping": {
           "type": "object",
           "properties": {
@@ -329,6 +363,7 @@
             "AUTHENTIC_PRESS_CORPUS",
             "PUBLIC_DOMAIN_LITERATURE",
             "OPEN_AUDIO_CORPUS",
+            "OPEN_PODCAST_CORPUS",
             "SCIENTIFIC_DATA_CORPUS",
             "OPEN_DATA_AND_STATS_CORPUS"
           ],

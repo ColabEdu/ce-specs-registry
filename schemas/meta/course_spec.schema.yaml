@@ -69,6 +69,19 @@ properties:
       language:
         type: "string"
         description: "ISO-639-1 primary instruction language code (e.g. es, pt, en, fr, de, it)."
+      targetLanguage:
+        type: "string"
+        description: "ISO-639-1 or BCP-47 language being learned when assembling a World Languages course."
+      sourceLanguage:
+        type: "string"
+        description: "ISO-639-1 UI/support language code for bilingual scaffolding."
+      cefrLevel:
+        type: "string"
+        enum: ["A1", "A2", "B1", "B2", "C1", "C2"]
+        description: "Target CEFR proficiency band for language-learning courses."
+      situationDomain:
+        type: "string"
+        description: "Primary communicative domain for situational language playlists."
       deprecatedAliases:
         type: "array"
         items:
@@ -247,6 +260,18 @@ properties:
       assembly_policy_ref:
         type: "string"
         description: "Reference to the assembly policy spec governing unit composition."
+      assemblyMode:
+        type: "string"
+        enum: ["official_exam_course", "oer_curriculum_mapping", "situational_playlist", "just_in_time_situation_course", "dynamic_stream_query", "remediation_clinic"]
+        description: "Assembly modality projecting the shared atom pool into exam courses, situational playlists, or infinite streams."
+      maxConsecutiveBlueprint:
+        type: "integer"
+        minimum: 1
+        default: 1
+        description: "Anti-monotony guardrail limiting consecutive lessons sharing the same polymorphic blueprint archetype."
+      modalityProfiles:
+        type: "object"
+        description: "Multi-pacing course projections (FULL_YEAR, INTENSIVE, EXAM_MASTERY, REMEDIATION) computed over the same units."
       modality:
         type: "string"
         enum: ["FULL_YEAR", "INTENSIVE", "EXAM_MASTERY", "REMEDIATION"]
