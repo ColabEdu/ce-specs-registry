@@ -155,7 +155,17 @@ properties:
         description: "CEFR Can-Do communicative functions practiced (e.g. complain_and_resolve, negotiate_terms)."
       lessonArchetype:
         type: "string"
-        description: "Polymorphic blueprint archetype ID governing slide ordering (e.g. cold_open_immersion, media_detective, official_exam_sprint, commute_burst, synthesis_dossier)."
+        description: "Polymorphic blueprint archetype ID governing slide ordering (e.g. visual_intuition_discovery, phenomenon_simulation_lab, cold_open_immersion, media_detective)."
+      blueprintRef:
+        type: "string"
+        description: "Reference code of the LessonBlueprint Taxonomy (category: BLUEPRINT) from which this InteractiveLesson was synthesized."
+      disciplinaryFamily:
+        type: "string"
+        enum: ["MATHEMATICS", "PHYSICAL_SCIENCES", "LIFE_SCIENCES", "SOCIAL_STUDIES", "LANGUAGE_ARTS", "WORLD_LANGUAGES", "GENERAL"]
+        description: "Disciplinary family governing polymorphic archetype rotation and domain widget selection."
+      sessionPurpose:
+        type: "string"
+        description: "Cognitive session purpose inherited from the originating LessonBlueprint."
       lmsSource:
         type: "object"
         description: "Provenance metadata tracking the source LMS package (Canvas IMSCC, Moodle MBZ)."
@@ -299,6 +309,9 @@ properties:
           properties:
             id:
               type: "string"
+            slotId:
+              type: "string"
+              description: "Originating slotId in the LessonBlueprint specification."
             title:
               type: "string"
             subtitle:

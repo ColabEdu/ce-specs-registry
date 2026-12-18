@@ -1,10 +1,10 @@
 # ColabEdu Open Pedagogy Specification (OPS) Registry
 
-[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.20-blue.svg)](catalog.json)
+[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.21-blue.svg)](catalog.json)
 [![Lifecycle Status](https://img.shields.io/badge/Status-ACTIVE-emerald.svg)](catalog.json)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
-> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.20)** in ColabEdu.
+> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.21)** in ColabEdu.
 
 ---
 
@@ -18,7 +18,7 @@ Concrete pedagogical instances, curriculum course catalogs, and question banks r
 
 | Layer | `kind` Identifier | Schema | Description |
 | :--- | :--- | :--- | :--- |
-| **TAXONOMY** | `Taxonomy`, `StandardSpec` | `schemas/taxonomy/taxonomy.base.schema.yaml` | Educational standards & frameworks (LOMLOE, EBAU, IB, CDE). |
+| **TAXONOMY** | `Taxonomy`, `StandardSpec` | `schemas/taxonomy/taxonomy.base.schema.yaml` | Educational standards & frameworks (LOMLOE, EBAU, IB, CDE, AP) and polymorphic `BLUEPRINT` lesson archetypes (`lessonArchetype`, `sessionPurpose`, `disciplinaryFamily`, `minWordsTarget`, `slides[]`). |
 | **C0 (LMS)** | `InteractiveLesson`, `ResourceLearning` | `schemas/lms/*.schema.yaml` | LMS interactive lessons (`companionConfig`, `socraticDebates`), readings, and OER units. |
 | **C1 (Type)** | `ExerciseType` | `schemas/assessment/exercise_type.schema.yaml` | Assessment micro-architecture contracts with `uiStatus` (`PLANNED \| TESTING \| ACTIVE`), `payloadExample`, and `deprecatedAliases`/`replacedBy`. |
 | **C2 (Rubric)** | `Rubric`, `BLOCK_RUBRIC` | `schemas/assessment/rubric.schema.yaml` | Analytical/holistic rubrics, mastery scale levels, and `casVerificationEnabled`. |
@@ -31,7 +31,7 @@ Concrete pedagogical instances, curriculum course catalogs, and question banks r
 ## 🚀 Lifecycle State Machine
 
 1. **`DRAFT`**: Experimental schema, open for additive changes and iterations.
-2. **`ACTIVE`**: Canonical production contract (`v0.9.20`). Zero breaking changes allowed. Includes polymorphic Language Hub axes (`targetLanguage`, `cefrLevel`, `skillDimension`, `contentFormat`, `situationDomain`, `lessonArchetype`), `CourseSpec.assemblyMode`/`modalityProfiles`, and `OerRepositoryProfile` `PODCAST_RSS` protocol.
+2. **`ACTIVE`**: Canonical production contract (`v0.9.21`). Zero breaking changes allowed. Includes polymorphic curriculum & Language Hub `LessonBlueprint` archetypes (`lessonArchetype`, `sessionPurpose`, `disciplinaryFamily`, `minWordsTarget`, `maxConsecutiveBlueprint`, `injectPayloadExample`), `CourseSpec.assemblyMode`/`modalityProfiles`, and `OerRepositoryProfile` `PODCAST_RSS` protocol.
 3. **`DEPRECATED`**: Scheduled for sunsetting, maintained for backward compatibility.
 
 ---

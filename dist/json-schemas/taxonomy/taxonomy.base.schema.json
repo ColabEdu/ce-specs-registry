@@ -35,6 +35,11 @@
           "required": [
             "reference_code"
           ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
         }
       ],
       "properties": {
@@ -46,6 +51,10 @@
           "type": "string",
           "description": "Standardized reference code used across curriculum specifications."
         },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for standardized reference code used across blueprint and curriculum specifications."
+        },
         "name": {
           "type": "string",
           "description": "Readable name of the taxonomy concept, country, or standard."
@@ -54,13 +63,17 @@
           "type": "string",
           "description": "Official title of the standard or educational level."
         },
+        "description": {
+          "type": "string",
+          "description": "Pedagogical summary of the taxonomy, policy, or polymorphic lesson blueprint."
+        },
         "type": {
           "type": "string",
-          "description": "Taxonomy type classifier (e.g. location_country, standard, subject_area)."
+          "description": "Taxonomy type classifier (e.g. location_country, standard, subject_area, lesson_blueprint)."
         },
         "category": {
           "type": "string",
-          "description": "Faceted category discriminator (LOCATION, STANDARD, MASTERY_SCALES, COMPETENCY)."
+          "description": "Faceted category discriminator (LOCATION, STANDARD, MASTERY_SCALES, COMPETENCY, POLICY, BLUEPRINT)."
         },
         "active": {
           "type": "boolean",
@@ -82,6 +95,53 @@
         "disciplinaryDomain": {
           "type": "string",
           "description": "Canonical disciplinary domain (e.g. MATHEMATICS, NATURAL_SCIENCES, HISTORY_AND_SOCIAL_SCIENCES, LANGUAGE_AND_LITERATURE)."
+        },
+        "disciplinaryFamily": {
+          "type": "string",
+          "enum": [
+            "MATHEMATICS",
+            "PHYSICAL_SCIENCES",
+            "LIFE_SCIENCES",
+            "SOCIAL_STUDIES",
+            "LANGUAGE_ARTS",
+            "WORLD_LANGUAGES",
+            "GENERAL"
+          ],
+          "description": "Polymorphic curriculum archetype family governing anti-monotony blueprint rotation."
+        },
+        "iscedCode": {
+          "type": "string",
+          "description": "UNESCO ISCED-F 2013 field code (e.g. 0541, 0533, 0531, 0511, 0222, 0232)."
+        },
+        "appliesTo": {
+          "type": "object",
+          "description": "Declarative selector matching curriculum standards, subjects, disciplinary families, and education levels for a lesson blueprint.",
+          "properties": {
+            "standards": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "subjects": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "educationLevels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "disciplinaryFamilies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "appliedStandards": {
           "type": "array",
@@ -633,6 +693,174 @@
                     "description": "Optional keywords declared by the spec author; the entry is preferred when the lesson title contains any of them."
                   }
                 }
+              }
+            }
+          }
+        },
+        "lessonArchetype": {
+          "type": "string",
+          "description": "Polymorphic lesson archetype identifier for anti-monotony session rotation (e.g. visual_intuition_discovery, phenomenon_simulation_lab, mechanism_pathway_explorer, primary_source_dbq_exegesis, linguistic_and_syntax_lab)."
+        },
+        "sessionPurpose": {
+          "type": "string",
+          "enum": [
+            "CONCEPTUAL_DISCOVERY",
+            "FORMAL_THEOREM_AND_MODELING",
+            "PROCEDURAL_LABORATORY",
+            "DATA_AND_SOURCE_INQUIRY",
+            "EXAM_CLINIC_AND_TRANSFER",
+            "REMEDIATION_CLINIC",
+            "COMMUNICATIVE_IMMERSION"
+          ],
+          "description": "Cognitive purpose of the lesson archetype session."
+        },
+        "disciplinaryFamily": {
+          "type": "string",
+          "enum": [
+            "MATHEMATICS",
+            "PHYSICAL_SCIENCES",
+            "LIFE_SCIENCES",
+            "SOCIAL_STUDIES",
+            "LANGUAGE_ARTS",
+            "WORLD_LANGUAGES",
+            "GENERAL"
+          ],
+          "description": "Target disciplinary family for polymorphic blueprint rotation."
+        },
+        "rotationOrder": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Deterministic rotation index within a disciplinary family (enforces maxConsecutiveBlueprint = 1 across consecutive unit sessions)."
+        },
+        "maxConsecutiveBlueprint": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "Maximum consecutive lessons permitted to reuse this exact blueprint within a course unit."
+        },
+        "minWordsTarget": {
+          "type": "integer",
+          "minimum": 100,
+          "description": "Declarative total lesson word-depth floor tailored to this archetype (replaces hardcoded 1800-word global floor)."
+        },
+        "bannedWidgets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A2UI widget IDs prohibited in this domain archetype (e.g. flashcards_deck_widget in STEM calculus/physics workshops)."
+        },
+        "targetDurationMinutes": {
+          "description": "Target session duration in minutes (integer or min/max/default range).",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "default": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 16,
+          "description": "Ordered slot sequence defining a polymorphic LessonBlueprint (category: BLUEPRINT).",
+          "items": {
+            "type": "object",
+            "required": [
+              "slotId",
+              "slotType"
+            ],
+            "properties": {
+              "slotId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "description": "Blueprint-local slot identifier."
+              },
+              "slotType": {
+                "type": "string",
+                "enum": [
+                  "HOOK",
+                  "THEORY_AXIOM",
+                  "THEORY_FOUNDATION",
+                  "PRIMARY_SOURCE",
+                  "CONTEXTUAL_GLOSSARY",
+                  "MODEL_EXAMPLE",
+                  "WORKED_EXAMPLE",
+                  "FORMATIVE_CHECK",
+                  "NUANCE_DEPTH",
+                  "MISCONCEPTION_ALERT",
+                  "PRACTICE_APPLIED",
+                  "EXAM_TRANSFER",
+                  "SYNTHESIS_META",
+                  "CUSTOM"
+                ],
+                "description": "Canonical pedagogical slot role consumed by slotType-driven synthesis and quality gate remediators."
+              },
+              "required": {
+                "type": "boolean",
+                "default": true
+              },
+              "allowedLayouts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fragmentsCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "progressiveReveal": {
+                "type": "boolean"
+              },
+              "minWords": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxWords": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "injectPayloadExample": {
+                "type": "boolean",
+                "default": true,
+                "description": "When true, LessonBlueprintSynthesisService injects the authoritative payloadExample from ExerciseTypeRegistry into the slot prompt."
+              },
+              "requiredWidgets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Candidate ACTIVE ExerciseType IDs; at least one must be materialized as slide.embeddedWidget.type."
+              },
+              "allowedWidgets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "promptDirectives": {
+                "type": "string",
+                "description": "Domain-specific pedagogical synthesis directives for this slot."
               }
             }
           }
