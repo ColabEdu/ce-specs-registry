@@ -1,0 +1,94 @@
+apiVersion: core.oas.colabedu.io/v1beta1
+kind: Taxonomy
+metadata:
+  category: "BLUEPRINT"
+  type: "lesson_blueprint"
+  name: math_blueprint_visual_intuition_discovery
+  id: "global.blueprint.math.visual_intuition_discovery.v1"
+  referenceCode: "global.blueprint.math.visual_intuition_discovery.v1"
+  description: "Polymorphic Mathematics & Calculus archetype (8 slides): graphical and numerical phenomenon discovery before formal theorem statement."
+  disciplinaryDomain: "MATHEMATICS"
+  disciplinaryFamily: "MATHEMATICS"
+  iscedCode: "0541"
+  appliesTo:
+    standards: ["standard.ap.math", "standard.ebau.madrid", "standard.lomloe.es", "standard.ib.dp"]
+    subjects: ["calculus_ab", "calculus_bc", "mathematics", "mathematics_ii", "mathematics_ccss"]
+    educationLevels: ["hs", "bach", "college"]
+    disciplinaryFamilies: ["MATHEMATICS"]
+spec:
+  lessonArchetype: "visual_intuition_discovery"
+  sessionPurpose: "CONCEPTUAL_DISCOVERY"
+  disciplinaryFamily: "MATHEMATICS"
+  rotationOrder: 1
+  maxConsecutiveBlueprint: 1
+  minWordsTarget: 1200
+  bannedWidgets: ["flashcards_deck_widget"]
+  targetDurationMinutes:
+    min: 35
+    max: 50
+    default: 45
+  slides:
+    - slotId: "slide_01_phenomenon_hook"
+      slotType: HOOK
+      required: true
+      allowedLayouts: ["title"]
+      minWords: 90
+      promptDirectives: "Real-world continuous rate or area paradox introducing the mathematical question before formal notation."
+    - slotId: "slide_02_numerical_table_probe"
+      slotType: MODEL_EXAMPLE
+      required: true
+      allowedLayouts: ["split"]
+      fragmentsCount: 1
+      injectPayloadExample: true
+      requiredWidgets: ["limit_table_stepper"]
+      minWords: 140
+      promptDirectives: "Left- and right-hand numerical table exploration converging toward the target behavior."
+    - slotId: "slide_03_interactive_curve_lab"
+      slotType: PRACTICE_APPLIED
+      required: true
+      allowedLayouts: ["split"]
+      fragmentsCount: 1
+      injectPayloadExample: true
+      requiredWidgets: ["function_plotter_interactive", "math_parameter_slider"]
+      minWords: 150
+      promptDirectives: "Interactive curve and parameter exploration linking graphical slope/concavity/asymptotes to the numerical table."
+    - slotId: "slide_04_formal_definition_axiom"
+      slotType: THEORY_AXIOM
+      required: true
+      allowedLayouts: ["split", "quote"]
+      minWords: 180
+      promptDirectives: "Rigorous LaTeX formalization of the definition or theorem discovered empirically in slides 2-3, highlighting every hypothesis."
+    - slotId: "slide_05_hypothesis_counterexample_check"
+      slotType: FORMATIVE_CHECK
+      required: true
+      allowedLayouts: ["split"]
+      fragmentsCount: 1
+      injectPayloadExample: true
+      requiredWidgets: ["quiz_widget"]
+      minWords: 140
+      promptDirectives: "Conceptual multiple-choice check testing edge cases where one theorem hypothesis fails (discontinuity, cusp, open endpoint)."
+    - slotId: "slide_06_worked_analytical_bridge"
+      slotType: WORKED_EXAMPLE
+      required: true
+      allowedLayouts: ["split"]
+      fragmentsCount: 1
+      injectPayloadExample: true
+      requiredWidgets: ["step_by_step_cas_scratchpad"]
+      minWords: 180
+      promptDirectives: "Step-by-step analytical resolution connecting the visual/numerical intuition to exact symbolic manipulation."
+    - slotId: "slide_07_exam_notation_alert"
+      slotType: MISCONCEPTION_ALERT
+      required: true
+      allowedLayouts: ["split", "alert"]
+      injectPayloadExample: true
+      requiredWidgets: ["spot_and_swap"]
+      minWords: 150
+      promptDirectives: "Official AP/PAU grading penalty alert: spot and repair informal limit/derivative notation (e.g. '0/0 = 1' or unlinked '=' chains)."
+    - slotId: "slide_08_transfer_and_synthesis"
+      slotType: EXAM_TRANSFER
+      required: true
+      allowedLayouts: ["split"]
+      injectPayloadExample: true
+      requiredWidgets: ["justification_scaffolder_widget"]
+      minWords: 170
+      promptDirectives: "Exam-calibrated graphical/tabular justification prompt requiring explicit citation of hypotheses and units."
