@@ -16,6 +16,7 @@ const schemaMap = [
   { schema: 'schemas/lms/resource_learning.schema.yaml', example: 'examples/lms/resource_learning.example.yaml' },
   { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/taxonomy.base.example.yaml' },
   { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/lesson_blueprint.polymorphic.example.yaml' },
+  { schema: 'schemas/taxonomy/taxonomy.base.schema.yaml', example: 'examples/taxonomy/homologation_contract.policy.example.yaml' },
   { schema: 'schemas/meta/subject_archetype.schema.yaml', example: 'examples/meta/subject_archetype.example.yaml' },
   { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_mediawiki.example.yaml' },
   { schema: 'schemas/meta/oer_repository_profile.schema.yaml', example: 'examples/meta/oer_repository_profile_bulk_tsv.example.yaml' },

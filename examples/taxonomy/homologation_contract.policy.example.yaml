@@ -1,0 +1,95 @@
+apiVersion: colabedu.ai/v1beta1
+kind: Taxonomy
+metadata:
+  id: policy.homologation.example.ap_slc.v1
+  reference_code: policy.homologation.example.ap_slc.v1
+  name: "Canonical Homologation Contract Example — AP World Languages L2"
+  type: pedagogical_homologation_policy
+  category: POLICY
+  active: true
+  countryRef: US
+  standardRef: standard.ap.slc
+  subject: SPANISH_L2
+  disciplinaryFamily: WORLD_LANGUAGES
+  version: "0.9.20"
+spec:
+  homologationContract:
+    inheritsFromArchetype: "policy.homologation.archetype.world_languages_l2.v1"
+    inheritsFromFramework: "policy.homologation.framework.ap.v1"
+    learnerProfile: "L2_ACQUISITION"
+    courseCadence: "FULL_YEAR"
+    bellPeriodBudgetMinutes: 50
+    scriptMetricsMode: "WHITESPACE_WORDS"
+    allowedMathFormalism: "ARITHMETIC_AND_DATA_TABLES"
+    normativeTerminologyAuthority: "ACTFL_AND_PANHISPANIC_ASALE"
+    effectiveExamYear: 2020
+    scopeBoundaries:
+      gradeLevelAnchor: "US_HS_AP_UPPER_SECONDARY"
+      mustCoverOfficialUnitsCount: 6
+      minUnitsCount: 6
+      maxUnitsCount: 8
+      minOerUnitCoverageRatio: 0.80
+      forbiddenGradeTags: ["PRIMARY_ELEMENTARY", "HERITAGE_NATIVE_ONLY"]
+      scopeExclusions:
+        - "Do NOT test native/heritage orthographic traps detached from L2 communicative proficiency"
+        - "Do NOT test abstract sociology/linguistics definitions detached from Spanish communicative tasks"
+    requiredSourceTriad:
+      blockIncompatibleProfiles: ["HERITAGE_L1", "PRIMARY_ELEMENTARY"]
+      minLiteraryWorksCount: 0
+      mandatoryCorpora:
+        - role: "COMMUNICATIVE_L2_CORE_OER"
+          minItems: 1
+        - role: "QUANTITATIVE_CHARTS_AND_INFOGRAPHICS"
+          minItems: 2
+        - role: "MULTI_ACCENT_PANHISPANIC_AUDIO"
+          minItems: 3
+          minVarieties: ["es-MX", "es-ES", "es-CO", "es-AR"]
+    mediaSafetyPolicy:
+      requirePhysicalAssetOrHttp200: true
+      blockSingleWordLanguageQueries: true
+      blockedTitleAndCategoryTokens: ["rectal", "genital", "firearm", "pistol", "recoil_operation"]
+    longitudinalProgressionPolicy:
+      entryLevel: "CEFR_B1_PLUS"
+      exitLevel: "CEFR_B2_PLUS_C1"
+      requireAnnotatedMentorExemplarsInC1: true
+      fadeSentenceStartersAfterWeekPct: 0.78
+      enforceStrictSlidePhaseOrder: true
+      forbidForwardUnitConceptSpoilers: true
+    mandatoryExamTasks:
+      totalDurationMinutes: 183
+      scoringModel: "CLASSICAL_WEIGHTED"
+      calculatorPolicy: "NOT_PERMITTED"
+      officialCompositeScale:
+        min: 1
+        max: 5
+        qualifying: 3
+      sections:
+        - id: "section_i_interpretive_mcq"
+          widgetType: "quiz_widget"
+          durationMinutes: 95
+          itemCount: 65
+          mcqOptionCount: 4
+          audioPlayLimit: 2
+          requiredStimulusModalities: ["PRINT_ONLY", "PRINT_AND_AUDIO", "AUDIO_ONLY"]
+        - id: "frq_1_email_reply"
+          widgetType: "essay_widget"
+          durationMinutes: 15
+          rubricRef: "rubric.standard_ap_slc.spanish_l2.email_reply_0_5.v1"
+          mandatoryPromptElements: ["FORMAL_USTED_REGISTER", "TWO_EXPLICIT_QUESTIONS_TO_ANSWER", "FOLLOW_UP_QUESTION_REQUIRED"]
+        - id: "frq_2_argumentative_essay_3_sources"
+          widgetType: "dbq_source_viewer"
+          durationMinutes: 55
+          rubricRef: "rubric.standard_ap_slc.spanish_l2.argumentative_3source_0_5.v1"
+          requiredStimulusModalities: ["PRINTED_ARTICLE", "QUANTITATIVE_TABLE_OR_CHART", "AUDIO_SOURCE"]
+        - id: "frq_3_simulated_conversation"
+          widgetType: "audio_conversation_turn_stepper"
+          turns: 5
+          responseSecondsPerTurn: 20
+          domainConstraint: "EVERYDAY_INTERPERSONAL_SCENARIO"
+          rubricRef: "rubric.standard_ap_slc.spanish_l2.interpersonal_speaking_0_5.v1"
+        - id: "frq_4_cultural_comparison"
+          widgetType: "oral_submission"
+          prepSeconds: 240
+          speakSeconds: 120
+          frameworkConstraint: "COMPARE_OWN_AND_HISPANIC_COMMUNITY_PRODUCTS_PRACTICES_PERSPECTIVES"
+          rubricRef: "rubric.standard_ap_slc.spanish_l2.cultural_comparison_0_5.v1"
