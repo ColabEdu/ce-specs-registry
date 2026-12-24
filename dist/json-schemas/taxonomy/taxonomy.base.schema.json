@@ -864,6 +864,344 @@
               }
             }
           }
+        },
+        "homologationContract": {
+          "type": "object",
+          "description": "Declarative Pre-Generation, In-Generation, and Post-Generation Pedagogical & Classroom Homologation Contract (U-CRIT-01..12).",
+          "properties": {
+            "inheritsFromArchetype": {
+              "type": "string",
+              "description": "Reference code of one of the 5 global disciplinary homologation archetype policies."
+            },
+            "inheritsFromFramework": {
+              "type": "string",
+              "description": "Optional reference code of the parent exam-authority framework homologation policy (e.g. AP, IB_DP, PAU, ENEM, CEFR_HSK)."
+            },
+            "learnerProfile": {
+              "type": "string",
+              "enum": [
+                "L2_ACQUISITION",
+                "HERITAGE_L1",
+                "NATIVE_L1_ACADEMIC",
+                "GENERAL_ACADEMIC"
+              ]
+            },
+            "courseCadence": {
+              "type": "string",
+              "enum": [
+                "FULL_YEAR",
+                "SINGLE_SEMESTER",
+                "TWO_YEAR_DIPLOMA",
+                "CERT_SPRINT"
+              ]
+            },
+            "bellPeriodBudgetMinutes": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 180,
+              "default": 50
+            },
+            "scriptMetricsMode": {
+              "type": "string",
+              "enum": [
+                "WHITESPACE_WORDS",
+                "CJK_CHARACTERS_AND_PINYIN"
+              ],
+              "default": "WHITESPACE_WORDS"
+            },
+            "allowedMathFormalism": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "ARITHMETIC_AND_DATA_TABLES",
+                "ALGEBRA_AND_TRIG_ONLY",
+                "SINGLE_VAR_CALCULUS",
+                "MULTIVAR_AND_VECTOR_CALCULUS"
+              ]
+            },
+            "normativeTerminologyAuthority": {
+              "type": "string",
+              "description": "Authoritative disciplinary nomenclature required (e.g. RAE_NGLE_GTG, IUPAC_AND_SI, SI_VECTORS, ACTFL_AND_PANHISPANIC_ASALE)."
+            },
+            "effectiveExamYear": {
+              "type": "integer",
+              "minimum": 1990,
+              "maximum": 2100,
+              "description": "Minimum effective year of the L0 exam specification (blocks obsolete pre-reform guides)."
+            },
+            "scopeBoundaries": {
+              "type": "object",
+              "properties": {
+                "gradeLevelAnchor": {
+                  "type": "string"
+                },
+                "mustCoverOfficialUnitsCount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minUnitsCount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "maxUnitsCount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minOerUnitCoverageRatio": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.8
+                },
+                "forbiddenGradeTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "scopeExclusions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "requiredSourceTriad": {
+              "type": "object",
+              "properties": {
+                "blockIncompatibleProfiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "profileDetectionKeywords": {
+                  "type": "object",
+                  "description": "Declarative map from profile/formalism tag to title/metadata keywords for OER screening without Java hardcoding.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "minLiteraryWorksCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "default": 0
+                },
+                "mandatoryCorpora": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "role"
+                    ],
+                    "properties": {
+                      "role": {
+                        "type": "string"
+                      },
+                      "minItems": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "requiredModalities": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "minVarieties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "mediaSafetyPolicy": {
+              "type": "object",
+              "properties": {
+                "requirePhysicalAssetOrHttp200": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "blockSingleWordLanguageQueries": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "blockedTitleAndCategoryTokens": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "longitudinalProgressionPolicy": {
+              "type": "object",
+              "properties": {
+                "entryLevel": {
+                  "type": "string"
+                },
+                "exitLevel": {
+                  "type": "string"
+                },
+                "requireAnnotatedMentorExemplarsInC1": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "fadeSentenceStartersAfterWeekPct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "default": 0.78
+                },
+                "enforceStrictSlidePhaseOrder": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "forbidForwardUnitConceptSpoilers": {
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            },
+            "mandatoryExamTasks": {
+              "type": "object",
+              "properties": {
+                "totalDurationMinutes": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "scoringModel": {
+                  "type": "string",
+                  "enum": [
+                    "CLASSICAL_WEIGHTED",
+                    "IRT_TRI_COHERENCE"
+                  ],
+                  "default": "CLASSICAL_WEIGHTED"
+                },
+                "calculatorPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_PERMITTED",
+                    "PERMITTED",
+                    "SPLIT_BY_SECTION",
+                    "SCIENTIFIC_NON_PROGRAMMABLE"
+                  ]
+                },
+                "allowSectionNavigation": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "False when official exam sections are independently timed and non-revisitable (e.g. College Board AP, TOEFL, HSK)."
+                },
+                "officialCompositeScale": {
+                  "type": "object",
+                  "properties": {
+                    "min": {
+                      "type": "number"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "qualifying": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "widgetType"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "widgetType": {
+                        "type": "string"
+                      },
+                      "durationMinutes": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "itemCount": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "mcqOptionCount": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 8,
+                        "default": 4
+                      },
+                      "audioPlayLimit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5,
+                        "default": 2
+                      },
+                      "calculatorAllowed": {
+                        "type": "boolean"
+                      },
+                      "requireSelfContainedProblemData": {
+                        "type": "boolean",
+                        "default": true
+                      },
+                      "rubricRef": {
+                        "type": "string"
+                      },
+                      "requiredStimulusModalities": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "mandatoryPromptElements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "turns": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "responseSecondsPerTurn": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "prepSeconds": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "speakSeconds": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "domainConstraint": {
+                        "type": "string"
+                      },
+                      "frameworkConstraint": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

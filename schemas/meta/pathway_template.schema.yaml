@@ -274,3 +274,9 @@ properties:
         items:
           type: "string"
         description: "Supported delivery modalities (FULL_YEAR, INTENSIVE, EXAM_MASTERY, REMEDIATION)."
+      homologationContractRef:
+        type: "string"
+        description: "Reference code to an explicit C0/C1 homologationContract policy taxonomy."
+      homologationContract:
+        type: "object"
+        description: "Embedded declarative Pre-Gen, In-Gen, and Post-Gen Pedagogical & Classroom Homologation Contract (U-CRIT-01..12)."

@@ -365,3 +365,9 @@ properties:
       audioVaultStats:
         type: "object"
         description: "Content-addressable SHA-256 Audio Vault synthesis & reuse telemetry."
+      homologationContractRef:
+        type: "string"
+        description: "Reference code to the resolved C0/C1 homologationContract policy governing this course."
+      homologationContract:
+        type: "object"
+        description: "Resolved Pedagogical & Classroom Homologation Contract snapshot governing generation and Tier 0/3/4 verification."
