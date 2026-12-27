@@ -299,6 +299,36 @@ properties:
         description: "Pedagogical competencies and learning targets covered in this lesson."
         items:
           type: "string"
+      presentationConfig:
+        type: "object"
+        description: "Declarative polymorphic A2UI Presentation Shell configuration (PARTE 62). Governs default spatial shell, contextual recommended shell hint under STAGE_1_SLIDES_FIRST, progression gating, sticky primary-source behavior, and editorial typography."
+        properties:
+          defaultShell:
+            type: "string"
+            enum: ["slide_deck", "vertical_book", "scrollytelling_split", "exam_booklet", "conversational_feed", "workbench_bento"]
+            description: "Default spatial presentation shell when stage policy delegates to spec."
+          recommendedShell:
+            type: "string"
+            enum: ["slide_deck", "vertical_book", "scrollytelling_split", "exam_booklet", "conversational_feed", "workbench_bento"]
+            description: "Contextual recommended shell surfaced with a 'Recommended' badge in the viewer switcher menu."
+          allowedShells:
+            type: "array"
+            items:
+              type: "string"
+              enum: ["slide_deck", "vertical_book", "scrollytelling_split", "exam_booklet", "conversational_feed", "workbench_bento"]
+            description: "Enabled presentation shells selectable by students and teachers for this lesson."
+          progressionPolicy:
+            type: "string"
+            enum: ["FREE_NAVIGATION", "CHECKPOINT_GATED", "SUMMATIVE_LOCKED"]
+            description: "Navigation and mastery-gate progression policy."
+          stickyStimulusPolicy:
+            type: "string"
+            enum: ["NONE", "PIN_PHASE_SOURCE", "PIN_PRIMARY_MEDIA"]
+            description: "Governs how primary sources and media anchor in split/scrollytelling shells."
+          typographyPreset:
+            type: "string"
+            enum: ["SANS_CLEAN", "EDITORIAL_SERIF", "MONO_LAB"]
+            description: "Editorial typography pairing preset."
       slides:
         type: "array"
         description: "Ordered sequence of interactive slides, media elements, and assessment widgets."

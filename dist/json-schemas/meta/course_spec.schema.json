@@ -371,6 +371,79 @@
           "type": "string",
           "description": "Canonical reference to the primary curriculum Taxonomy."
         },
+        "usedInCanonicalCourses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Canonical exam/curriculum CourseSpec reference codes that link to this 1:1 OER SmartBook."
+        },
+        "presentationConfig": {
+          "type": "object",
+          "description": "Declarative polymorphic A2UI Presentation Shell configuration inherited by lessons/chapters in this course or SmartBook.",
+          "properties": {
+            "defaultShell": {
+              "type": "string",
+              "enum": [
+                "slide_deck",
+                "vertical_book",
+                "scrollytelling_split",
+                "exam_booklet",
+                "conversational_feed",
+                "workbench_bento"
+              ]
+            },
+            "recommendedShell": {
+              "type": "string",
+              "enum": [
+                "slide_deck",
+                "vertical_book",
+                "scrollytelling_split",
+                "exam_booklet",
+                "conversational_feed",
+                "workbench_bento"
+              ]
+            },
+            "allowedShells": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "slide_deck",
+                  "vertical_book",
+                  "scrollytelling_split",
+                  "exam_booklet",
+                  "conversational_feed",
+                  "workbench_bento"
+                ]
+              }
+            },
+            "progressionPolicy": {
+              "type": "string",
+              "enum": [
+                "FREE_NAVIGATION",
+                "CHECKPOINT_GATED",
+                "SUMMATIVE_LOCKED"
+              ]
+            },
+            "stickyStimulusPolicy": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "PIN_PHASE_SOURCE",
+                "PIN_PRIMARY_MEDIA"
+              ]
+            },
+            "typographyPreset": {
+              "type": "string",
+              "enum": [
+                "SANS_CLEAN",
+                "EDITORIAL_SERIF",
+                "MONO_LAB"
+              ]
+            }
+          }
+        },
         "rubric_refs": {
           "type": "array",
           "items": {
