@@ -32,6 +32,18 @@ spec:
     maxBloomLevel: "CREATE"
     maxObservableBand: "ACTFL_INTERMEDIATE_MID"
     constructValidityNote: "1-minute extemporaneous monologue allows observing Intermediate-level connected sentences, but cannot elicit Advanced paragraph-length narration across all time frames."
+  consensusAudit:
+    tier: "MULTI_JUDGE_CONSENSUS"
+    consensusStatus: "CONSENSUS_VERIFIED"
+    cohensKappa: 0.94
+    competencyJaccard: 1.0
+    maxWeightDelta: 0.05
+    ceilingAgreed: true
+    judgesUsed:
+      - "qwen4-max"
+      - "deepseek-v4-pro"
+    arbiterInvoked: false
+    discrepancyNotes: []
   context: |
     # Presentation on Customs
 

@@ -240,6 +240,57 @@ properties:
           constructValidityNote:
             type: "string"
             description: "Pedagogical construct validity justification explaining the observable evidence ceiling."
+      consensusAudit:
+        type: "object"
+        description: "3-tier cross-family multi-judge psychometric alignment consensus telemetry (Wave COMP-7, OPS v0.9.26), capturing double-blind inter-rater agreement (Cohen's kappa, Jaccard index, max weight delta, cognitive ceiling agreement) and optional tie-breaker arbitration."
+        properties:
+          tier:
+            type: "string"
+            enum: ["FAST_DETERMINISTIC", "PRO_SINGLE", "MULTI_JUDGE_CONSENSUS"]
+            description: "Alignment precision tier executed for this exercise specification."
+          consensusStatus:
+            type: "string"
+            enum:
+              - "DETERMINISTIC_GRAPH"
+              - "SINGLE_PRO_VERIFIED"
+              - "CONSENSUS_VERIFIED"
+              - "ARBITER_RESOLVED"
+              - "DISAGREEMENT_FLAGGED_FOR_REVIEW"
+            description: "Outcome status of the single-judge or cross-family double-blind consensus audit."
+          cohensKappa:
+            type: "number"
+            minimum: -1
+            maximum: 1
+            description: "Chance-corrected inter-rater reliability (Cohen's kappa) over the closed L0 criterion/competency candidate set."
+          competencyJaccard:
+            type: "number"
+            minimum: 0
+            maximum: 1
+            description: "Jaccard set similarity index across activated specific competencies and evaluation criteria."
+          maxWeightDelta:
+            type: "number"
+            minimum: 0
+            maximum: 1
+            description: "Maximum absolute normalized weight divergence observed between independent judge models."
+          ceilingAgreed:
+            type: "boolean"
+            description: "Whether independent judges agreed on the exercise's cognitiveCeiling (maxBloomLevel and maxObservableBand)."
+          judgesUsed:
+            type: "array"
+            items:
+              type: "string"
+            description: "Ordered list of independent model identifiers participating in the alignment (e.g. [qwen4-max, deepseek-v4-pro])."
+          arbiterInvoked:
+            type: "boolean"
+            description: "Whether the third-family tie-breaker arbiter model (e.g. glm-5.4) was invoked to resolve inter-judge discrepancy."
+          arbiterModel:
+            type: "string"
+            description: "Optional identifier of the tie-breaker arbiter model when arbiterInvoked is true (e.g. glm-5.4)."
+          discrepancyNotes:
+            type: "array"
+            items:
+              type: "string"
+            description: "Human-readable audit notes documenting inter-judge weight, criterion, or cognitive ceiling discrepancies."
       rubricRef:
         type: "string"
         description: "Canonical reference code to the evaluation rubric (BLOCK_RUBRIC C0/C2)."
