@@ -742,6 +742,61 @@
               "content": {
                 "type": "string"
               },
+              "subblocks": {
+                "type": "array",
+                "description": "Unified conceptual sub-blocks allowing continuous book shells to flow seamlessly without artificial Part I/II breaks while slide decks paginate cleanly (CUR-1 / OPS v0.9.24).",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "media": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "anchorBlockRef": {
+                "type": "string",
+                "description": "ID of a preceding PRIMARY_SOURCE or stimulus slide in spec.slides[] pinned alongside this block in ScrollytellingSplitShell (OPS v0.9.24)."
+              },
+              "workbenchTabRole": {
+                "type": "string",
+                "enum": [
+                  "FORMULA_SHEET",
+                  "WORKED_EXAMPLE",
+                  "LEXICON_C1",
+                  "COMMON_TRAPS",
+                  "RUBRIC_CHECKLIST"
+                ],
+                "description": "Declarative persistent reference tab role populated by this block in WorkbenchBentoShell (OPS v0.9.24)."
+              },
+              "audioCueRange": {
+                "type": "object",
+                "description": "Synchronized audio segment timestamps rendered as 1-tap playback cues in ConversationalFeedShell (OPS v0.9.24).",
+                "required": [
+                  "startSec",
+                  "endSec"
+                ],
+                "properties": {
+                  "startSec": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "endSec": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              "inlineSocraticChip": {
+                "type": "string",
+                "description": "Short 1-tap Socratic micro-turn prompt rendered inline in ConversationalFeedShell (OPS v0.9.24)."
+              },
               "embeddedWidget": {
                 "type": "object",
                 "description": "A2UI reactive widget embedded in this slide (e.g. quiz_widget, math_parameter_slider, limit_table_stepper, function_plotter_interactive, justification_scaffolder_widget, step_by_step_cas_scratchpad, mermaid_viewer, grouping_widget).",
