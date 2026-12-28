@@ -98,7 +98,8 @@
           "enum": [
             "CLASSROOM_SESSION_50MIN",
             "MICROLEARNING_15MIN",
-            "BLOCK_SCHEDULE_90MIN"
+            "BLOCK_SCHEDULE_90MIN",
+            "SELF_PACED_SMART_BOOK"
           ],
           "description": "Pacing strategy and timing breakdown."
         },
@@ -488,7 +489,8 @@
           "enum": [
             "CLASSROOM_SESSION_50MIN",
             "MICROLEARNING_15MIN",
-            "BLOCK_SCHEDULE_90MIN"
+            "BLOCK_SCHEDULE_90MIN",
+            "SELF_PACED_SMART_BOOK"
           ]
         },
         "dokLevels": {
@@ -576,6 +578,67 @@
                 "MONO_LAB"
               ],
               "description": "Editorial typography pairing preset."
+            }
+          }
+        },
+        "smartBookConfig": {
+          "type": "object",
+          "description": "Declarative Universal Interactive Books Library configuration governing verbatim integrity, CEFR graded reading, and Tufte annotation layers (OPS v0.9.25).",
+          "properties": {
+            "editionMode": {
+              "type": "string",
+              "enum": [
+                "TEXTBOOK_SYNTHESIS",
+                "VERBATIM_ANNOTATED_READER",
+                "CEFR_GRADED_READER"
+              ],
+              "default": "TEXTBOOK_SYNTHESIS"
+            },
+            "preserveVerbatimSourceText": {
+              "type": "boolean",
+              "default": false
+            },
+            "sceneChunkTargetWords": {
+              "type": "integer",
+              "minimum": 150,
+              "maximum": 4000,
+              "default": 800
+            },
+            "enableDramatizedTts": {
+              "type": "boolean",
+              "default": false
+            },
+            "cefrLevel": {
+              "type": "string",
+              "enum": [
+                "A1",
+                "A2",
+                "B1",
+                "B2",
+                "C1",
+                "C2"
+              ]
+            },
+            "parentWorkRef": {
+              "type": "string"
+            },
+            "authorDeathYear": {
+              "type": "integer"
+            },
+            "publicationYear": {
+              "type": "integer"
+            },
+            "annotationLayers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ARCHAIC_AND_CONTEXTUAL_LEXICON",
+                  "RHETORICAL_AND_STYLISTIC_DEVICES",
+                  "HISTORICAL_AND_PHILOSOPHICAL_CONTEXT",
+                  "L1_CONTRASTIVE_SCAFFOLDING"
+                ]
+              }
             }
           }
         },
@@ -796,6 +859,53 @@
               "inlineSocraticChip": {
                 "type": "string",
                 "description": "Short 1-tap Socratic micro-turn prompt rendered inline in ConversationalFeedShell (OPS v0.9.24)."
+              },
+              "verbatimSha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "Normalized SHA-256 digest of untouched author primary source text enforced fail-closed by VERBATIM_TEXT_INTEGRITY_CHECK (OPS v0.9.25)."
+              },
+              "numberedLineCount": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Count of numbered paragraphs or verse stanzas [1]..[N] in this verbatim or graded reading block (OPS v0.9.25)."
+              },
+              "glosses": {
+                "type": "array",
+                "description": "Additive Tufte-style philological, historical, or CEFR contrastive margin glosses anchored to [k] markers (OPS v0.9.25).",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "anchorRef",
+                    "term",
+                    "note"
+                  ],
+                  "properties": {
+                    "anchorRef": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "ARCHAIC_LEXICON",
+                        "RHETORICAL_DEVICE",
+                        "HISTORICAL_CONTEXT",
+                        "PHILOSOPHICAL_CONCEPT",
+                        "CEFR_CONTRASTIVE_GLOSS"
+                      ]
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "srsEligible": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                }
               },
               "embeddedWidget": {
                 "type": "object",
