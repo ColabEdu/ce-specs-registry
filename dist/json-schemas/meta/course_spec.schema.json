@@ -444,6 +444,67 @@
             }
           }
         },
+        "smartBookConfig": {
+          "type": "object",
+          "description": "Declarative Universal Interactive Books Library configuration (OPS v0.9.25 / PARTE 63 & PARTE 68 Wave CUR-3).",
+          "properties": {
+            "editionMode": {
+              "type": "string",
+              "enum": [
+                "TEXTBOOK_SYNTHESIS",
+                "VERBATIM_ANNOTATED_READER",
+                "CEFR_GRADED_READER"
+              ],
+              "default": "TEXTBOOK_SYNTHESIS"
+            },
+            "preserveVerbatimSourceText": {
+              "type": "boolean",
+              "default": false
+            },
+            "sceneChunkTargetWords": {
+              "type": "integer",
+              "minimum": 150,
+              "maximum": 4000,
+              "default": 800
+            },
+            "enableDramatizedTts": {
+              "type": "boolean",
+              "default": false
+            },
+            "cefrLevel": {
+              "type": "string",
+              "enum": [
+                "A1",
+                "A2",
+                "B1",
+                "B2",
+                "C1",
+                "C2"
+              ]
+            },
+            "parentWorkRef": {
+              "type": "string"
+            },
+            "authorDeathYear": {
+              "type": "integer"
+            },
+            "publicationYear": {
+              "type": "integer"
+            },
+            "annotationLayers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ARCHAIC_AND_CONTEXTUAL_LEXICON",
+                  "RHETORICAL_AND_STYLISTIC_DEVICES",
+                  "HISTORICAL_AND_PHILOSOPHICAL_CONTEXT",
+                  "L1_CONTRASTIVE_SCAFFOLDING"
+                ]
+              }
+            }
+          }
+        },
         "rubric_refs": {
           "type": "array",
           "items": {
@@ -525,7 +586,8 @@
           "enum": [
             "CLASSROOM_SESSION_50MIN",
             "MICROLEARNING_15MIN",
-            "BLOCK_SCHEDULE_90MIN"
+            "BLOCK_SCHEDULE_90MIN",
+            "SELF_PACED_SMART_BOOK"
           ],
           "description": "Session granularity and instructional pacing strategy."
         },
