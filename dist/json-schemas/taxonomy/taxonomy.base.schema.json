@@ -505,12 +505,61 @@
             }
           }
         },
+        "aggregationPolicy": {
+          "type": "object",
+          "description": "Declarative longitudinal competency and criterion rollup policy governing multi-task aggregation across terms and cohorts (OPS v0.9.26).",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "CRITERION_HIERARCHICAL",
+                "RECENCY_WEIGHTED_LONGITUDINAL",
+                "DOMAIN_BAND_DISTRIBUTION"
+              ],
+              "description": "Rollup strategy: CRITERION_HIERARCHICAL (Tasks -> Evaluation Criteria -> Specific Competencies -> Exit Profile), RECENCY_WEIGHTED_LONGITUDINAL (exponential moving average for proficiency standards such as CEFR/ACTFL), or DOMAIN_BAND_DISTRIBUTION (proficiency band distribution across classrooms/schools such as OECD PISA)."
+            },
+            "formativeWeight": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0.25,
+              "description": "Relative weight multiplier applied to formative tasks and in-lesson micro-checks during longitudinal aggregation."
+            },
+            "summativeWeight": {
+              "type": "number",
+              "minimum": 0,
+              "default": 1,
+              "description": "Relative weight multiplier applied to summative assessments and exams during longitudinal aggregation."
+            },
+            "recencyAlpha": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Exponential moving average smoothing factor (0.0 to 1.0) used when strategy is RECENCY_WEIGHTED_LONGITUDINAL."
+            },
+            "minTasksForLongitudinalClaim": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 3,
+              "description": "Minimum number of distinct evaluated tasks required before unlocking a longitudinal proficiency or mastery claim."
+            },
+            "reportUnassessedCoverage": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, explicitly reports curriculumCoveragePct and 0%-coverage unassessed evaluation criteria and specific competencies."
+            },
+            "respectCognitiveCeiling": {
+              "type": "boolean",
+              "default": true,
+              "description": "When true, caps observable mastery/band claims according to each assessment instrument's cognitiveCeiling."
+            }
+          }
+        },
         "specificCompetencies": {
           "type": "array",
           "uniqueItems": true,
           "x-addressable": true,
           "x-addressable-key": "id",
-          "description": "Canonical English-keyed subject-specific competencies (OPS v0.9.12+).",
+          "description": "Canonical English-keyed subject-specific competencies linked to L0 operational descriptors (OPS v0.9.12+).",
           "items": {
             "type": "object",
             "required": [
@@ -519,26 +568,36 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[A-Za-z0-9_.:-]+$"
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "description": "Canonical unique identifier for the specific competency within this taxonomy (e.g. CE1, SC1)."
               },
               "code": {
                 "type": "string",
-                "pattern": "^[A-Za-z0-9_.:-]+$"
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "description": "Statutory or display code for the specific competency (e.g. CE1)."
               },
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "Human-readable title or summary of the specific competency in the target curriculum language."
               },
               "name": {
-                "type": "string"
+                "type": "string",
+                "description": "Optional display name alias of the specific competency."
               },
               "description": {
-                "type": "string"
+                "type": "string",
+                "description": "Full statutory statement of the specific competency in the target curriculum language."
               },
               "operationalDescriptors": {
                 "type": "array",
                 "items": {
                   "type": "string"
-                }
+                },
+                "description": "L0-grounded operational descriptor codes from the parent root key competences taxonomy linked by law to this specific competency (e.g. [CCL1, STEM1, STEM2])."
+              },
+              "source_ref": {
+                "type": "string",
+                "description": "Optional L0 manifest ID in ce-specs/sources/sources_manifest.json backing this specific competency."
               }
             }
           }
@@ -548,7 +607,7 @@
           "uniqueItems": true,
           "x-addressable": true,
           "x-addressable-key": "id",
-          "description": "Canonical English-keyed evaluation criteria linked to specific competencies and scoped operational descriptors (OPS v0.9.12+).",
+          "description": "Canonical English-keyed evaluation criteria linked to specific competencies and criterion-scoped operational descriptors (OPS v0.9.12+).",
           "items": {
             "type": "object",
             "required": [
@@ -557,24 +616,45 @@
             "properties": {
               "id": {
                 "type": "string",
-                "pattern": "^[A-Za-z0-9_.:-]+$"
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "description": "Canonical unique identifier for the evaluation criterion (e.g. EC1.1, 1.1)."
               },
               "code": {
                 "type": "string",
-                "pattern": "^[A-Za-z0-9_.:-]+$"
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "description": "Statutory code for the evaluation criterion (e.g. 1.1, EC1.1)."
+              },
+              "title": {
+                "type": "string",
+                "description": "Optional short label or title for the evaluation criterion."
+              },
+              "name": {
+                "type": "string",
+                "description": "Optional display name alias for the evaluation criterion."
               },
               "competencyRef": {
-                "type": "string"
+                "type": "string",
+                "description": "Reference to the parent specific competency ID in specificCompetencies (e.g. CE1)."
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Optional statutory or institutional relative weight of this criterion within its parent specific competency."
               },
               "description": {
-                "type": "string"
+                "type": "string",
+                "description": "Official evaluation criterion statement in the target curriculum language."
               },
               "operationalDescriptors": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 },
-                "description": "Criterion-scoped operational descriptors preventing blind fan-out (Competency Bleed)."
+                "description": "Criterion-scoped L0 operational descriptor codes preventing blind fan-out (Competency Bleed) during 3-hop projection (EC -> CE -> Key Competences)."
+              },
+              "source_ref": {
+                "type": "string",
+                "description": "Optional L0 manifest ID in ce-specs/sources/sources_manifest.json backing this evaluation criterion."
               }
             }
           }

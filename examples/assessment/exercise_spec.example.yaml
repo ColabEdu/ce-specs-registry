@@ -8,6 +8,30 @@ metadata:
   title: "AAPPL Mock - LOTE Presentational Speaking (Spanish III)"
   targetCourseRef: us.tx.c0.teks.lote.spanish_3.v1
 spec:
+  taxonomyRef: "taxonomy.std.us.tx.teks.lote.spanish_3.v1"
+  rubricRef: "rubric.us.actfl.aappl.presentational_speaking.v1"
+  recipeRef: "recipe.us.actfl.aappl.presentational_speaking.v1"
+  competencyRef: "WL.CM3"
+  activeCriteriaIds:
+    - "presentational_discourse"
+    - "cultural_comparison"
+  evaluatedCompetencies:
+    - competencyRef: "WL.CM3"
+      criteria:
+        - "WL.CM3.I"
+      weight: 0.7
+      bloomLevel: "CREATE"
+      rationale: "Sustained oral presentation producing original discourse about cultural traditions."
+    - competencyRef: "WL.CL2"
+      criteria:
+        - "WL.CL2.I"
+      weight: 0.3
+      bloomLevel: "ANALYZE"
+      rationale: "Connects cultural practices and products to underlying community perspectives."
+  cognitiveCeiling:
+    maxBloomLevel: "CREATE"
+    maxObservableBand: "ACTFL_INTERMEDIATE_MID"
+    constructValidityNote: "1-minute extemporaneous monologue allows observing Intermediate-level connected sentences, but cannot elicit Advanced paragraph-length narration across all time frames."
   context: |
     # Presentation on Customs
 
@@ -18,14 +42,26 @@ spec:
   sourceSolutionLocator:
     page: 14
     section: "Presentational Speaking Rubric & Sample Criteria"
-  exercises:
+  items:
     - id: q1
-      type: audio_response
+      part: "A"
+      type: oral_submission
       prompt: "Record a 1-minute presentation describing the celebration, why it is important, and what activities are performed."
       expectedOutputFormat: audio
       maxScore: 4.0
+      rubricCriteriaRef: "presentational_discourse"
       targetCompetencies:
-        - lote-presentational
+        - competencyRef: "WL.CM3"
+          criteria:
+            - "WL.CM3.I"
+          weight: 0.7
+          bloomLevel: "CREATE"
+          rationale: "Oral production of connected sentences describing an authentic event."
+        - "WL.CL2.I"
+      cognitiveCeiling:
+        maxBloomLevel: "CREATE"
+        maxObservableBand: "ACTFL_INTERMEDIATE_MID"
+        constructValidityNote: "Prompt elicits descriptive present/past narration bounded to 60 seconds."
       answerKey:
         format: "QUALITATIVE_CRITERIA"
         scoringRule: "Award 4.0 for sustained presentation with rich cultural detail, clear pronunciation, and varied vocabulary."
