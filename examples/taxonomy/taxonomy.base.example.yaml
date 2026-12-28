@@ -48,15 +48,28 @@ spec:
     levels:
       - code: "DOMINIO"
         label: "Dominio"
+  aggregationPolicy:
+    strategy: "CRITERION_HIERARCHICAL"
+    formativeWeight: 0.25
+    summativeWeight: 1.0
+    recencyAlpha: 0.35
+    minTasksForLongitudinalClaim: 3
+    reportUnassessedCoverage: true
+    respectCognitiveCeiling: true
   specificCompetencies:
     - id: "CE1"
+      code: "CE1"
       title: "Descripción y análisis lingüístico"
       operationalDescriptors: ["CCL1", "CCL5"]
+      source_ref: "src.es.national.boe.rd243_2022_bachillerato"
   evaluationCriteria:
     - id: "1.1"
+      code: "1.1"
       competencyRef: "CE1"
+      weight: 1.0
       operationalDescriptors: ["CCL1"]
       description: "Reconocer y valorar las lenguas de España y las variedades dialectales."
+      source_ref: "src.es.national.boe.rd243_2022_bachillerato"
   units:
     - code: "unit_1"
       name: "Las lenguas y sus hablantes"

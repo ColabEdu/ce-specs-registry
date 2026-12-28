@@ -1,10 +1,10 @@
 # ColabEdu Open Pedagogy Specification (OPS) Registry
 
-[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.25-blue.svg)](catalog.json)
+[![Specification Version](https://img.shields.io/badge/OPS%20Version-v0.9.26-blue.svg)](catalog.json)
 [![Lifecycle Status](https://img.shields.io/badge/Status-ACTIVE-emerald.svg)](catalog.json)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](LICENSE)
 
-> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.25)** in ColabEdu.
+> Canonical Meta-Schema definitions and type contracts for the **Open Pedagogy Specification (OPS v0.9.26)** in ColabEdu.
 
 ---
 
@@ -18,12 +18,12 @@ Concrete pedagogical instances, curriculum course catalogs, and question banks r
 
 | Layer | `kind` Identifier | Schema | Description |
 | :--- | :--- | :--- | :--- |
-| **TAXONOMY** | `Taxonomy`, `StandardSpec` | `schemas/taxonomy/taxonomy.base.schema.yaml` | Educational standards & frameworks (LOMLOE, EBAU, IB, CDE, AP), 3-layer `homologationContract` policies (`U-CRIT-01..12`), and polymorphic `BLUEPRINT` lesson archetypes (`lessonArchetype`, `sessionPurpose`, `disciplinaryFamily`, `minWordsTarget`, `slides[]`). |
+| **TAXONOMY** | `Taxonomy`, `StandardSpec` | `schemas/taxonomy/taxonomy.base.schema.yaml` | Educational standards & frameworks (LOMLOE, EBAU, OECD PISA 2025, IB, CDE, AP), declarative longitudinal `aggregationPolicy` (`CRITERION_HIERARCHICAL \| RECENCY_WEIGHTED_LONGITUDINAL \| DOMAIN_BAND_DISTRIBUTION`), L0-scoped `specificCompetencies` / `evaluationCriteria` (`competencyRef`, `operationalDescriptors`), 3-layer `homologationContract` policies (`U-CRIT-01..12`), and polymorphic `BLUEPRINT` lesson archetypes. |
 | **C0 (LMS)** | `InteractiveLesson`, `ResourceLearning` | `schemas/lms/*.schema.yaml` | LMS interactive lessons (`presentationConfig`, `smartBookConfig`, `subblocks`, `anchorBlockRef`, `workbenchTabRole`, `audioCueRange`, `inlineSocraticChip`, `verbatimSha256`, `numberedLineCount`, `glosses`, `companionConfig`, `socraticDebates`), readings, and OER units. |
 | **C1 (Type)** | `ExerciseType` | `schemas/assessment/exercise_type.schema.yaml` | Assessment micro-architecture contracts with `uiStatus` (`PLANNED \| TESTING \| ACTIVE`), `payloadExample`, and `deprecatedAliases`/`replacedBy`. |
 | **C2 (Rubric)** | `Rubric`, `BLOCK_RUBRIC` | `schemas/assessment/rubric.schema.yaml` | Analytical/holistic rubrics, mastery scale levels, and `casVerificationEnabled`. |
 | **C2 (Recipe)** | `Recipe`, `C1Recipe` | `schemas/assessment/recipe.schema.yaml` | Pedagogical assembly recipes wiring rubrics and instructions. |
-| **C2 (Item)** | `ExerciseSpec`, `GenericArchetypeCatalog` | `schemas/assessment/exercise_spec.schema.yaml`, `schemas/assessment/archetype_catalog.schema.yaml` | Student exercises, IRT/TRI calibration, and benchmark archetype catalogs. |
+| **C2 (Item)** | `ExerciseSpec`, `GenericArchetypeCatalog` | `schemas/assessment/exercise_spec.schema.yaml`, `schemas/assessment/archetype_catalog.schema.yaml` | Student exercises (`evaluatedCompetencies`, `activeCriteriaIds`, sub-question `items[].targetCompetencies` & `rubricCriteriaRef`, `cognitiveCeiling`, and 3-tier cross-family `consensusAudit` psychometric Cohen's `κ` seal), IRT/TRI calibration, and benchmark archetype catalogs. |
 | **META** | `CourseSpec`, `PathwayTemplate`, `NormativeMatrix`, `SubjectArchetype`, `OerRepositoryProfile` | `schemas/meta/*.schema.yaml` | Curricular courses (`1 course = 1 CourseSpec`; `CourseBundle` retired; `homologationContract` & `curriculumCadence`), pathways (`homologationContractRef` & `weekRange`), normative rollout matrices, subject archetypes, and OER repository profiles. |
 
 ---
@@ -31,7 +31,7 @@ Concrete pedagogical instances, curriculum course catalogs, and question banks r
 ## 🚀 Lifecycle State Machine
 
 1. **`DRAFT`**: Experimental schema, open for additive changes and iterations.
-2. **`ACTIVE`**: Canonical production contract (`v0.9.25`). Zero breaking changes allowed. Includes Universal Interactive Library contracts (`smartBookConfig` with `editionMode`: `TEXTBOOK_SYNTHESIS | VERBATIM_ANNOTATED_READER | CEFR_GRADED_READER`, `cefrLevel`, `authorDeathYear`, `publicationYear`, `verbatimSha256`, `numberedLineCount`, and Tufte `glosses[]`), Wave 5 slide-level relational shell metadata (`subblocks`, `anchorBlockRef`, `workbenchTabRole`, `audioCueRange`, `inlineSocraticChip`), polymorphic A2UI `presentationConfig` shells (`slide_deck`, `vertical_book`, `scrollytelling_split`, `exam_booklet`, `conversational_feed`, `workbench_bento`), 3-layer `homologationContract` (`Framework` -> `Archetype` -> `Course` for pre-/in-/post-generation homologation), polymorphic curriculum & Language Hub `LessonBlueprint` archetypes (`lessonArchetype`, `sessionPurpose`, `disciplinaryFamily`, `minWordsTarget`, `maxConsecutiveBlueprint`, `injectPayloadExample`), `CourseSpec.assemblyMode`/`modalityProfiles`, and `OerRepositoryProfile` `PODCAST_RSS` protocol.
+2. **`ACTIVE`**: Canonical production contract (`v0.9.26`). Zero breaking changes allowed. Includes Unified Competency Alignment (`RubricMatcher v2`), 3-Tier Cross-Family Multi-Judge Consensus (`ExerciseSpec.spec.consensusAudit` with `FAST_DETERMINISTIC | PRO_SINGLE | MULTI_JUDGE_CONSENSUS`, `cohensKappa`, `competencyJaccard`, `maxWeightDelta`, `ceilingAgreed`, `judgesUsed`, `arbiterInvoked`, `discrepancyNotes`), & Declarative Longitudinal Aggregation contracts (`Taxonomy.spec.aggregationPolicy` with `CRITERION_HIERARCHICAL | RECENCY_WEIGHTED_LONGITUDINAL | DOMAIN_BAND_DISTRIBUTION`, `ExerciseSpec.spec.evaluatedCompetencies`, `activeCriteriaIds`, item-level `items[].targetCompetencies`, and `cognitiveCeiling`), Universal Interactive Library contracts (`smartBookConfig` with `editionMode`: `TEXTBOOK_SYNTHESIS | VERBATIM_ANNOTATED_READER | CEFR_GRADED_READER`, `cefrLevel`, `authorDeathYear`, `publicationYear`, `verbatimSha256`, `numberedLineCount`, and Tufte `glosses[]`), Wave 5 slide-level relational shell metadata (`subblocks`, `anchorBlockRef`, `workbenchTabRole`, `audioCueRange`, `inlineSocraticChip`), polymorphic A2UI `presentationConfig` shells (`slide_deck`, `vertical_book`, `scrollytelling_split`, `exam_booklet`, `conversational_feed`, `workbench_bento`), 3-layer `homologationContract` (`Framework` -> `Archetype` -> `Course` for pre-/in-/post-generation homologation), polymorphic curriculum & Language Hub `LessonBlueprint` archetypes (`lessonArchetype`, `sessionPurpose`, `disciplinaryFamily`, `minWordsTarget`, `maxConsecutiveBlueprint`, `injectPayloadExample`), `CourseSpec.assemblyMode`/`modalityProfiles`, and `OerRepositoryProfile` `PODCAST_RSS` protocol.
 3. **`DEPRECATED`**: Scheduled for sunsetting, maintained for backward compatibility.
 
 ---

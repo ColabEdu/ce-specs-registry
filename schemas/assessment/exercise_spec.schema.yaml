@@ -184,6 +184,113 @@ properties:
             type: "string"
             enum: ["CLASSICAL_WEIGHTED", "IRT_TRI_COHERENCE"]
             default: "CLASSICAL_WEIGHTED"
+      taxonomyRef:
+        type: "string"
+        description: "Canonical reference code to the curriculum taxonomy (Taxonomy C0, e.g. taxonomy.std.standard_lomloe_es.mathematics.v1)."
+      competencyRef:
+        type: "string"
+        description: "Primary specific competency or taxonomy node identifier targeted by this exercise (e.g. CE1, WL.CM1)."
+      activeCriteriaIds:
+        type: "array"
+        items:
+          type: "string"
+        description: "Subset of analytical rubric or taxonomy criterion IDs actively evaluated in this concrete exercise."
+      evaluatedCompetencies:
+        type: "array"
+        description: "Whole-exercise competency and evaluation criterion alignments emitted at compile time (RubricMatcher v2, OPS v0.9.26). Accepts canonical string codes or weighted alignment objects."
+        items:
+          oneOf:
+            - type: "string"
+              minLength: 1
+              description: "Canonical competency or evaluation criterion code (e.g. CE1, EC1.1, 1.A)."
+            - type: "object"
+              required: ["competencyRef"]
+              properties:
+                competencyRef:
+                  type: "string"
+                  minLength: 1
+                  description: "Canonical specific competency or taxonomy node identifier (e.g. CE1, STEM1, 1.A)."
+                criteria:
+                  type: "array"
+                  items:
+                    type: "string"
+                  description: "Scoped evaluation criteria codes activated under this competency (e.g. [EC1.1, EC1.2])."
+                weight:
+                  type: "number"
+                  minimum: 0
+                  description: "Relative weight contribution of this competency within the exercise (e.g. 0.6)."
+                bloomLevel:
+                  type: "string"
+                  enum: ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"]
+                  description: "Target cognitive process level on the revised Bloom taxonomy mobilized by this competency."
+                rationale:
+                  type: "string"
+                  description: "Concise pedagogical rationale explaining why these criteria are activated and unrelated ones are excluded."
+      cognitiveCeiling:
+        type: "object"
+        description: "Declarative cognitive ceiling and construct validity metadata preventing mastery inflation on lower-order recall tasks (OPS v0.9.26)."
+        properties:
+          maxBloomLevel:
+            type: "string"
+            enum: ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"]
+            description: "Highest revised Bloom cognitive process level genuinely observable in this instrument or sub-item."
+          maxObservableBand:
+            type: "string"
+            description: "Upper proficiency or mastery band observable from this instrument (e.g. PISA_MAX_LEVEL_2, LOMLOE_NOTABLE, CEFR_B1)."
+          constructValidityNote:
+            type: "string"
+            description: "Pedagogical construct validity justification explaining the observable evidence ceiling."
+      consensusAudit:
+        type: "object"
+        description: "3-tier cross-family multi-judge psychometric alignment consensus telemetry (Wave COMP-7, OPS v0.9.26), capturing double-blind inter-rater agreement (Cohen's kappa, Jaccard index, max weight delta, cognitive ceiling agreement) and optional tie-breaker arbitration."
+        properties:
+          tier:
+            type: "string"
+            enum: ["FAST_DETERMINISTIC", "PRO_SINGLE", "MULTI_JUDGE_CONSENSUS"]
+            description: "Alignment precision tier executed for this exercise specification."
+          consensusStatus:
+            type: "string"
+            enum:
+              - "DETERMINISTIC_GRAPH"
+              - "SINGLE_PRO_VERIFIED"
+              - "CONSENSUS_VERIFIED"
+              - "ARBITER_RESOLVED"
+              - "DISAGREEMENT_FLAGGED_FOR_REVIEW"
+            description: "Outcome status of the single-judge or cross-family double-blind consensus audit."
+          cohensKappa:
+            type: "number"
+            minimum: -1
+            maximum: 1
+            description: "Chance-corrected inter-rater reliability (Cohen's kappa) over the closed L0 criterion/competency candidate set."
+          competencyJaccard:
+            type: "number"
+            minimum: 0
+            maximum: 1
+            description: "Jaccard set similarity index across activated specific competencies and evaluation criteria."
+          maxWeightDelta:
+            type: "number"
+            minimum: 0
+            maximum: 1
+            description: "Maximum absolute normalized weight divergence observed between independent judge models."
+          ceilingAgreed:
+            type: "boolean"
+            description: "Whether independent judges agreed on the exercise's cognitiveCeiling (maxBloomLevel and maxObservableBand)."
+          judgesUsed:
+            type: "array"
+            items:
+              type: "string"
+            description: "Ordered list of independent model identifiers participating in the alignment (e.g. [qwen4-max, deepseek-v4-pro])."
+          arbiterInvoked:
+            type: "boolean"
+            description: "Whether the third-family tie-breaker arbiter model (e.g. glm-5.4) was invoked to resolve inter-judge discrepancy."
+          arbiterModel:
+            type: "string"
+            description: "Optional identifier of the tie-breaker arbiter model when arbiterInvoked is true (e.g. glm-5.4)."
+          discrepancyNotes:
+            type: "array"
+            items:
+              type: "string"
+            description: "Human-readable audit notes documenting inter-judge weight, criterion, or cognitive ceiling discrepancies."
       rubricRef:
         type: "string"
         description: "Canonical reference code to the evaluation rubric (BLOCK_RUBRIC C0/C2)."
@@ -226,6 +333,7 @@ properties:
               type: "string"
             rubricCriteriaRef:
               type: "string"
+              description: "Reference to the analytical rubric criterion ID scored by this sub-item."
             embeddedWidget:
               type: "object"
               description: "A2UI embedded widget configuration for interactive exam section rendering."
@@ -238,8 +346,44 @@ properties:
               type: "string"
             targetCompetencies:
               type: "array"
+              description: "Sub-question / item-level competency or evaluation criterion alignments (supports canonical string codes or weighted alignment objects)."
               items:
-                type: "string"
+                oneOf:
+                  - type: "string"
+                    minLength: 1
+                  - type: "object"
+                    anyOf:
+                      - required: ["competencyRef"]
+                      - required: ["criterionRef"]
+                      - required: ["code"]
+                    properties:
+                      competencyRef:
+                        type: "string"
+                        description: "Canonical specific competency or criterion code targeted by this sub-item (e.g. CE1, EC1.1)."
+                      criterionRef:
+                        type: "string"
+                        description: "Specific evaluation criterion code targeted by this sub-item (e.g. EC1.1)."
+                      code:
+                        type: "string"
+                        description: "Canonical competency or criterion code alias."
+                      criteria:
+                        type: "array"
+                        items:
+                          type: "string"
+                        description: "Evaluation criteria codes activated by this sub-item."
+                      weight:
+                        type: "number"
+                        minimum: 0
+                        description: "Relative contribution weight within this sub-item."
+                      bloomLevel:
+                        type: "string"
+                        enum: ["REMEMBER", "UNDERSTAND", "APPLY", "ANALYZE", "EVALUATE", "CREATE"]
+                        description: "Revised Bloom cognitive level required by this sub-item."
+                      rationale:
+                        type: "string"
+                        description: "Pedagogical justification for this sub-item alignment."
+            cognitiveCeiling:
+              $ref: "#/properties/spec/properties/cognitiveCeiling"
             sourceSolutionLocator:
               $ref: "#/properties/spec/properties/sourceSolutionLocator"
             answerKey:
