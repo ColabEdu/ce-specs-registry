@@ -200,6 +200,29 @@
           "type": "string",
           "description": "Interaction format code linking to an ExerciseType (e.g. free_text, split_pane)."
         },
+        "deliveryMode": {
+          "type": "string",
+          "enum": [
+            "TEXT",
+            "AUDIO_ASYNC",
+            "TURN_STEPPER",
+            "LIVE_VOICE"
+          ],
+          "description": "Optional orthogonal delivery transport overriding ExerciseType.spec.defaultDeliveryMode."
+        },
+        "visualSync": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SNAPSHOT_ON_PAUSE",
+            "VIDEO_1FPS"
+          ],
+          "description": "Optional orthogonal visual sharing mode overriding ExerciseType.spec.defaultVisualSync (SNAPSHOT_ON_PAUSE/VIDEO_1FPS route to multimodal live provider)."
+        },
+        "gemRef": {
+          "type": "string",
+          "description": "Optional Live Gem persona reference code conducting the interaction (e.g. gem.live.lesson_socratic_companion.v1)."
+        },
         "evaluationMode": {
           "type": "string",
           "description": "Grading execution mode (e.g. DETERMINISTIC, RUBRIC_AI, HYBRID)."

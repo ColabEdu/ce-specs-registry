@@ -158,6 +158,27 @@
           ],
           "description": "Primary evaluation mechanism used when scoring student submissions from this widget."
         },
+        "defaultDeliveryMode": {
+          "type": "string",
+          "enum": [
+            "TEXT",
+            "AUDIO_ASYNC",
+            "TURN_STEPPER",
+            "LIVE_VOICE"
+          ],
+          "default": "TEXT",
+          "description": "Implicit delivery transport used when an ExerciseSpec omits spec.deliveryMode (zero-regression compatibility)."
+        },
+        "defaultVisualSync": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "SNAPSHOT_ON_PAUSE",
+            "VIDEO_1FPS"
+          ],
+          "default": "NONE",
+          "description": "Implicit visual sharing mode used when an ExerciseSpec omits spec.visualSync."
+        },
         "supportedDomains": {
           "type": "array",
           "items": {
