@@ -241,3 +241,40 @@ properties:
       licensePolicy:
         type: "string"
         description: "Canonical open license family (e.g. CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, PUBLIC_DOMAIN); must pass COMMERCIAL_DERIVATIVE_SAFE_GATE (no -ND and no -NC)."
+      corpusKind:
+        type: "string"
+        enum:
+          - "SCHOOL_OER"
+          - "TEXTBOOK"
+          - "EXAM_ARCHIVE"
+          - "SIMULATION"
+          - "OPENALEX_PAPER"
+          - "AUDIO_CORPUS"
+          - "PRESS_CORPUS"
+          - "LITERATURE_CORPUS"
+          - "DATA_CORPUS"
+        description: "Concrete nature of the indexed resources (distinguishes school OER textbooks from university OpenAlex paper proxies)."
+      levelBands:
+        type: "array"
+        items:
+          type: "string"
+          enum:
+            - "PRIMARY"
+            - "MIDDLE"
+            - "HIGH_SCHOOL"
+            - "BACHILLERATO_AP_IB"
+            - "UNIVERSITY"
+            - "ALL"
+        description: "Target educational level bands served by this repository."
+      subjectDomains:
+        type: "array"
+        items:
+          type: "string"
+          enum:
+            - "STEM"
+            - "LITERATURE"
+            - "HISTORY_SOCIAL"
+            - "LANGUAGES"
+            - "ARTS"
+            - "GENERAL"
+        description: "Primary subject domains covered by this repository."
