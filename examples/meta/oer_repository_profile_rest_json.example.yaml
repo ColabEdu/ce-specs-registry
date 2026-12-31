@@ -1,0 +1,41 @@
+apiVersion: ops/v0.9.12
+kind: OerRepositoryProfile
+metadata:
+  id: repo.de_mundo.v1
+  catalogId: de_mundo
+  name: MUNDO Offene Bildungsmediathek der Länder
+  jurisdiction: DE
+  regionalBlock: EUROPE
+  authority: FWU / Kultusministerkonferenz
+  authorityTier: TIER_1
+  pillarRole: PILAR_1
+spec:
+  protocol: REST_JSON
+  status: ACTIVE
+  corpusRole: CORE_TEXTBOOK
+  corpusKind: SCHOOL_OER
+  levelBands:
+    - HIGH_SCHOOL
+    - BACHILLERATO_AP_IB
+  subjectDomains:
+    - STEM
+    - GENERAL
+  licensePolicy: CC-BY-SA-4.0
+  baseUrl: https://mundo.schule
+  defaultLanguage: de
+  supportedFormats:
+    - html
+    - pdf
+  searchEndpoint: https://oersi.org/resources/api/search/oer_data/_search
+  queryTemplate: "?q={query}&size=12"
+  responseMapping:
+    itemsPath: $.hits.hits
+    titlePath: $._source.name
+    urlPath: $._source.id
+    snippetPath: $._source.description|$._source.keywords
+    licensePath: $._source.license.id
+    formatFallback: html
+  subjectSynonyms:
+    PHYSICS:
+      - Physik
+      - Mechanik
