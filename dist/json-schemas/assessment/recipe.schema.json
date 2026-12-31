@@ -133,6 +133,42 @@
               "type": "string"
             }
           }
+        },
+        "calibrationPassport": {
+          "type": "object",
+          "description": "Cryptographic and psychometric calibration passport stamped by Tier 3.5 Grading V2 Calibration & Auto-Healing (OPS v0.9.27).",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "CALIBRATED",
+                "AUTO_HEALED",
+                "QUARANTINED"
+              ]
+            },
+            "calibratedAt": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "specSha256": {
+              "type": "string"
+            },
+            "quadrant": {
+              "type": "string"
+            },
+            "healRoundsUsed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "judgesUsed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
@@ -245,6 +281,38 @@
                 "TERMINOLOGICAL"
               ],
               "description": "Only projections with these authority levels receive LLM formative highlights."
+            }
+          }
+        },
+        "scoringGuardrails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Declarative anti-bluff, evidence-grounding, and modality-isolation scoring guardrails (Tier 3.5 GR-2)."
+        },
+        "anchorCalibrationExamples": {
+          "type": "array",
+          "description": "Calibrated multi-profile anchor snippets guiding Grading V2 band boundaries without altering C0 rubrics.",
+          "items": {
+            "type": "object",
+            "required": [
+              "profile",
+              "scoreBandPct"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string"
+              },
+              "scoreBandPct": {
+                "type": "string"
+              },
+              "sampleExcerpt": {
+                "type": "string"
+              },
+              "gradingRationale": {
+                "type": "string"
+              }
             }
           }
         }

@@ -407,7 +407,69 @@
         },
         "pacingStrategy": {
           "type": "object",
-          "description": "Declarative lesson and unit pacing configuration."
+          "description": "Declarative lesson and unit pacing configuration, including optional coreLessonQuotaPerUnit separating CORE annual bell-period lessons from PRACTICE_EXTENSION drills (OPS v0.9.27).",
+          "properties": {
+            "targetWeeks": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "weeklyClassDays": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "lessonsPerPathway": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "coreLessonQuotaPerUnit": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of primary sessions per unit tagged as sessionTier: CORE (~100-140 annual teaching hours); remaining sessions default to PRACTICE_EXTENSION (OPS v0.9.27)."
+            },
+            "weeklyTheoryLessons": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "weeklyLabOrWorkshop": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "weeklyHomeworkExercises": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "topicSequence": {
+          "type": "array",
+          "description": "Ordered unit delivery sequence of lessons, workshops, and practice blocks with CORE vs PRACTICE_EXTENSION session tiering (OPS v0.9.27).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "durationMinutes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sessionTier": {
+                "type": "string",
+                "enum": [
+                  "CORE",
+                  "PRACTICE_EXTENSION"
+                ],
+                "default": "CORE",
+                "description": "Instructional pacing tier distinguishing mandatory annual classroom lessons (CORE) from extra practice/reinforcement sessions (PRACTICE_EXTENSION)."
+              }
+            }
+          }
         },
         "exercisePolicy": {
           "type": "object",
