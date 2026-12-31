@@ -310,6 +310,14 @@
             "formatPath": {
               "type": "string"
             },
+            "snippetPath": {
+              "type": "string",
+              "description": "Optional dot-path (or pipe-separated fallback dot-paths, e.g. 'description|about.0.name|metadata.description') to extract a rich text abstract/snippet from JSON search items."
+            },
+            "licensePath": {
+              "type": "string",
+              "description": "Optional dot-path (or pipe-separated fallback dot-paths, e.g. 'license.id|metadata.license') to extract an item-level license identifier."
+            },
             "urlTemplate": {
               "type": "string"
             },
