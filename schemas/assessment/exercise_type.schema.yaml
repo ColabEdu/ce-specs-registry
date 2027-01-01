@@ -88,8 +88,8 @@ properties:
         description: "Canonical spec.type that replaces this legacy ExerciseType."
       evaluationMode:
         type: "string"
-        enum: ["DETERMINISTIC", "RUBRIC_AI", "MULTIMODAL_AUDIO_AI", "DIARIZED_LIVE_AUDIO_AI", "DISPLAY_ONLY"]
-        description: "Primary evaluation mechanism used when scoring student submissions from this widget."
+        enum: ["DETERMINISTIC", "SYMBOLIC_OR_EXPERIMENTAL", "RUBRIC_AI", "MULTIMODAL_AUDIO_AI", "DIARIZED_LIVE_AUDIO_AI", "CODE_SANDBOX_AI", "DISPLAY_ONLY"]
+        description: "Primary evaluation mechanism used when scoring student submissions from this widget (OPS v0.9.27 Tier 3.5 declarative calibration gate)."
       defaultDeliveryMode:
         type: "string"
         enum: ["TEXT", "AUDIO_ASYNC", "TURN_STEPPER", "LIVE_VOICE"]
@@ -105,6 +105,25 @@ properties:
         items:
           type: "string"
         description: "Disciplinary domains where this ExerciseType is eligible for selection."
+      supportedSubjects:
+        type: "array"
+        items:
+          type: "string"
+        description: "Optional canonical subject tokens (e.g. PHYSICS, CHEMISTRY, BIOLOGY) restricting eligibility within a shared disciplinary family (OPS v0.9.27)."
+      excludedSubjects:
+        type: "array"
+        items:
+          type: "string"
+        description: "Optional canonical subject tokens where this ExerciseType is explicitly excluded (e.g. PHYSICS_1 for optics/circuits outside CED scope, OPS v0.9.27)."
+      subdomainAffinityTokens:
+        type: "array"
+        items:
+          type: "string"
+        description: "Optional multilingual topic/unit affinity keywords; when non-empty, restricts selection of specialized apparatus widgets to sessions matching at least one token (OPS v0.9.27)."
+      preferWhenAffinityMatches:
+        type: "boolean"
+        default: false
+        description: "When true and subdomainAffinityTokens matches the target session or unit topic, prioritizes this apparatus widget among eligible slot candidates (OPS v0.9.27)."
       ui_components:
         type: "array"
         description: "List of frontend UI widgets to dynamically render for student input (Flutter/React)."

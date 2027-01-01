@@ -117,6 +117,37 @@ properties:
             type: "string"
           sourceOerId:
             type: "string"
+      calibrationPassport:
+        type: "object"
+        description: "Cryptographic and psychometric calibration passport stamped by Tier 3.5 Grading V2 Calibration & Auto-Healing (OPS v0.9.27)."
+        properties:
+          status:
+            type: "string"
+            enum: ["CALIBRATED", "AUTO_HEALED", "QUARANTINED"]
+          calibratedAt:
+            type: "string"
+          runId:
+            type: "string"
+          specSha256:
+            type: "string"
+          quadrant:
+            type: "string"
+            enum:
+              - "Q1_ALIGNED_CALIBRATED"
+              - "Q2_RUBRIC_OR_ANSWER_KEY_DEFECT"
+              - "Q3_PROMPT_OR_MODEL_SOLUTION_DEFECT"
+              - "Q4_POLICY_GRADER_CALIBRATION_DRIFT"
+          healRoundsUsed:
+            type: "integer"
+            minimum: 0
+          judgesUsed:
+            type: "array"
+            items:
+              type: "string"
+          preHealScores:
+            type: "object"
+          postHealScores:
+            type: "object"
   spec:
     type: "object"
     properties:
@@ -500,6 +531,28 @@ properties:
           explanation:
             type: "string"
             description: "Detailed explanatory feedback for the correct answer."
+          expectedExpression:
+            type: "string"
+            description: "Canonical numerical or Symja algebraic target expression for neurosymbolic STEM validation."
+          widgetType:
+            type: "string"
+            description: "Primary interactive A2UI widget key bound to this answer key."
+          symbolicTolerance:
+            type: "number"
+            description: "Relative numerical/physical constant rounding tolerance (e.g. 0.02 for 2% absorbing g=9.8 vs 9.81 m/s^2)."
+          acceptableAlternatives:
+            type: "array"
+            items:
+              type: "string"
+            description: "Symja-verified or Dual-Judge-certified equivalent algebraic/lexical formulations accepted for full credit."
+      scoringNotes:
+        type: "array"
+        items:
+          type: "string"
+        description: "Declarative evaluator guardrails (anti-bluff evidence rules, physical tolerance notes, modality exploit defenses)."
+      evaluationOverrides:
+        type: "object"
+        description: "Declarative Grading V2 evaluation overrides merged in memory with C0 Rubric and C1 Recipe (AGENTS.md Rule #9)."
       confidenceScore:
         type: "number"
         description: "Confidence or coverage score of the paired solution (0.0 to 1.0)."
