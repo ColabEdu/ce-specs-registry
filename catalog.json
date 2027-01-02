@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "ColabEdu Open Pedagogy Specification Registry",
-  "version": "0.9.27",
+  "version": "0.9.28",
   "lifecycleStatus": "ACTIVE",
   "authority": "COLABEDU_CURRICULUM_OFFICE",
-  "updatedAt": "2026-12-31T00:00:00Z",
+  "updatedAt": "2027-01-01T00:00:00Z",
   "clientCompatibility": {
     "specManager": ">=0.9.11",
     "ceWeb": ">=2.4.0",
@@ -122,6 +122,13 @@
       "status": "ACTIVE",
       "layer": "META",
       "schemaPath": "schemas/meta/video_plan_spec.schema.yaml"
+    },
+    "InstitutionalShelf": {
+      "kind": "InstitutionalShelf",
+      "version": "0.9.28",
+      "status": "ACTIVE",
+      "layer": "META",
+      "schemaPath": "schemas/meta/institutional_shelf.schema.yaml"
     }
   },
   "retiredTypes": {

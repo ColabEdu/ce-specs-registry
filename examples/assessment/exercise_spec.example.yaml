@@ -7,6 +7,12 @@ metadata:
   id: us.tx.c2.aappl.lote.presentational.spanish3.v1
   title: "AAPPL Mock - LOTE Presentational Speaking (Spanish III)"
   targetCourseRef: us.tx.c0.teks.lote.spanish_3.v1
+  visibility: PUBLIC_COMMUNITY
+  publicAccessMode: VERIFIED_TEACHERS_ONLY
+  license: CC-BY-SA-4.0
+  sourceTier: OFFICIAL_CERTIFIED_GOLD
+  authorHandle: colabedu-official
+  provenance: CATALOG_FORK
 spec:
   taxonomyRef: "taxonomy.std.us.tx.teks.lote.spanish_3.v1"
   rubricRef: "rubric.us.actfl.aappl.presentational_speaking.v1"
