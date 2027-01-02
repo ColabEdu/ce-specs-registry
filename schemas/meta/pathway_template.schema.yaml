@@ -60,37 +60,67 @@ properties:
             default: false
           pinReason:
             type: "string"
+      visibility:
+        type: "string"
+        enum: ["PRIVATE", "UNLISTED_LINK", "SCHOOL_OR_DISTRICT", "PUBLIC_COMMUNITY"]
+        default: "PRIVATE"
+      publicAccessMode:
+        type: "string"
+        enum: ["OPEN_SEO", "VERIFIED_TEACHERS_ONLY"]
+        default: "OPEN_SEO"
+      license:
+        type: "string"
+      sourceTier:
+        type: "string"
+        enum: ["OFFICIAL_CERTIFIED_GOLD", "COMMUNITY_VERIFIED", "WORKSPACE_PRIVATE"]
+      authorHandle:
+        type: "string"
+        pattern: "^[a-z0-9][a-z0-9_-]{2,31}$"
+      shareToken:
+        type: "string"
       provenance:
-        type: "object"
-        description: "Generation and L0 normative lineage metadata."
-        required:
-          - "round"
-        properties:
-          modelId:
-            type: "string"
-          promptVersion:
-            type: "string"
-          agentRunId:
-            type: "string"
-          round:
-            type: "string"
-            minLength: 1
-          runId:
-            type: "string"
-          sweepId:
-            type: "string"
-          backendSha:
-            type: "string"
-          registryVersion:
-            type: "string"
-          blueprintHash:
-            type: "string"
-          generatedAt:
-            type: "string"
-          specFingerprint:
-            type: "string"
-          sourceOerId:
-            type: "string"
+        oneOf:
+          - type: "string"
+            enum: ["OER_DERIVED", "CATALOG_FORK", "TEACHER_ORIGINAL"]
+          - type: "object"
+            description: "Generation and L0 normative lineage metadata."
+            required:
+              - "round"
+            properties:
+              originClass:
+                type: "string"
+                enum: ["OER_DERIVED", "CATALOG_FORK", "TEACHER_ORIGINAL"]
+              authorHandle:
+                type: "string"
+                pattern: "^[a-z0-9][a-z0-9_-]{2,31}$"
+              sourceTier:
+                type: "string"
+                enum: ["OFFICIAL_CERTIFIED_GOLD", "COMMUNITY_VERIFIED", "WORKSPACE_PRIVATE"]
+              modelId:
+                type: "string"
+              promptVersion:
+                type: "string"
+              agentRunId:
+                type: "string"
+              round:
+                type: "string"
+                minLength: 1
+              runId:
+                type: "string"
+              sweepId:
+                type: "string"
+              backendSha:
+                type: "string"
+              registryVersion:
+                type: "string"
+              blueprintHash:
+                type: "string"
+              generatedAt:
+                type: "string"
+              specFingerprint:
+                type: "string"
+              sourceOerId:
+                type: "string"
   spec:
     type: "object"
     properties:

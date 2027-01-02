@@ -1,0 +1,304 @@
+{
+  "$id": "https://colabedu.org/schemas/meta/institutional_shelf.v0.9.28.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InstitutionalShelf",
+  "description": "Open Pedagogy Specification (OPS v0.9.28) contract for declarative institutional, regional ministry, teacher association, and OER initiative catalog shelves (/org/<partner>).",
+  "type": "object",
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "type": "string",
+      "enum": [
+        "colabedu.ai/v1beta1",
+        "core.oas.colabedu.io/v1beta1",
+        "colabedu/v1"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "const": "InstitutionalShelf"
+    },
+    "metadata": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "reference_code"
+          ]
+        },
+        {
+          "required": [
+            "referenceCode"
+          ]
+        }
+      ],
+      "required": [
+        "slug",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Canonical unique identifier (e.g. shelf.intef_rea.v1)."
+        },
+        "reference_code": {
+          "type": "string",
+          "description": "Standardized reference code."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "CamelCase alias for reference_code."
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+          "description": "URL path segment rendered at colabedu.org/org/<slug>."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the institutional shelf."
+        },
+        "description": {
+          "type": "string",
+          "description": "Public summary of the institution or educator network."
+        },
+        "jurisdiction": {
+          "type": "string",
+          "default": "GLOBAL",
+          "description": "Neutral jurisdiction or ISO country code (e.g. GLOBAL, ES, US)."
+        },
+        "language": {
+          "type": "string",
+          "default": "en",
+          "description": "Primary BCP-47 language tag for shelf editorial content."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "PRIVATE",
+            "UNLISTED_LINK",
+            "SCHOOL_OR_DISTRICT",
+            "PUBLIC_COMMUNITY"
+          ],
+          "default": "PUBLIC_COMMUNITY"
+        },
+        "publicAccessMode": {
+          "type": "string",
+          "enum": [
+            "OPEN_SEO",
+            "VERIFIED_TEACHERS_ONLY"
+          ],
+          "default": "OPEN_SEO"
+        },
+        "license": {
+          "type": "string",
+          "default": "CC-BY-SA-4.0"
+        },
+        "sourceTier": {
+          "type": "string",
+          "enum": [
+            "OFFICIAL_CERTIFIED_GOLD",
+            "COMMUNITY_VERIFIED",
+            "WORKSPACE_PRIVATE"
+          ],
+          "default": "OFFICIAL_CERTIFIED_GOLD"
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Official public website URL of the partner institution."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "Optional logo image URL."
+        },
+        "badgeLabel": {
+          "type": "string",
+          "description": "Short trust seal label rendered on shelf cards."
+        },
+        "verificationAuthority": {
+          "type": "string",
+          "description": "Organization or standard body authorizing this shelf."
+        },
+        "lifecycle": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "EXPERIMENTAL",
+                "ACTIVE"
+              ],
+              "default": "ACTIVE"
+            },
+            "pinned": {
+              "type": "boolean",
+              "default": false
+            },
+            "pinReason": {
+              "type": "string"
+            }
+          }
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "OER_DERIVED",
+                "CATALOG_FORK",
+                "TEACHER_ORIGINAL"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "originClass": {
+                  "type": "string",
+                  "enum": [
+                    "OER_DERIVED",
+                    "CATALOG_FORK",
+                    "TEACHER_ORIGINAL"
+                  ]
+                },
+                "round": {
+                  "type": "string"
+                },
+                "sourceUrl": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "partnerType",
+        "featuredFilters"
+      ],
+      "properties": {
+        "partnerType": {
+          "type": "string",
+          "enum": [
+            "PUBLIC_INSTITUTION",
+            "REGIONAL_MINISTRY",
+            "TEACHER_ASSOCIATION",
+            "SCHOOL_DISTRICT",
+            "OER_INITIATIVE"
+          ]
+        },
+        "featuredFilters": {
+          "type": "object",
+          "description": "Declarative filter criteria resolving live specs from PostgreSQL spec_definitions.",
+          "properties": {
+            "country": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "standard": {
+              "type": "string"
+            },
+            "subjects": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "authorHandles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "pinnedSpecRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Canonical spec reference codes pinned at the top of the shelf."
+        },
+        "curatedCollections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "specRefs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "specRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "certificationPolicy": {
+          "type": "object",
+          "properties": {
+            "issuesReaCertificate": {
+              "type": "boolean",
+              "default": true
+            },
+            "certificateIssuerName": {
+              "type": "string"
+            },
+            "sealLabel": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

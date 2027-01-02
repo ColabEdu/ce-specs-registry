@@ -12,6 +12,12 @@ metadata:
   tags:
     - biology
     - bachillerato
+  visibility: "PUBLIC_COMMUNITY"
+  publicAccessMode: "OPEN_SEO"
+  license: "CC-BY-SA-4.0"
+  sourceTier: "COMMUNITY_VERIFIED"
+  authorHandle: "profe-elena"
+  provenance: "OER_DERIVED"
   lmsSource:
     platform: canvas
     packageId: "canvas_bio_mitosis_pkg"

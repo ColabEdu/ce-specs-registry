@@ -1,0 +1,50 @@
+apiVersion: colabedu.ai/v1beta1
+kind: InstitutionalShelf
+metadata:
+  id: "shelf.open_oer_initiative.v1"
+  slug: "open-oer-demo"
+  title: "Open OER Commons Shelf"
+  description: "Declarative partner shelf showcasing CC-BY-SA certified interactive lessons and verified educator packs."
+  jurisdiction: "GLOBAL"
+  language: "en"
+  visibility: "PUBLIC_COMMUNITY"
+  publicAccessMode: "OPEN_SEO"
+  license: "CC-BY-SA-4.0"
+  sourceTier: "OFFICIAL_CERTIFIED_GOLD"
+  websiteUrl: "https://colabedu.org"
+  badgeLabel: "Official L0 Certified"
+  verificationAuthority: "ColabEdu Curriculum Office"
+  lifecycle:
+    status: "ACTIVE"
+    pinned: false
+  provenance: "OER_DERIVED"
+spec:
+  partnerType: "OER_INITIATIVE"
+  featuredFilters:
+    country: "GLOBAL"
+    standard: "standard.global.general"
+    subjects:
+      - "languages"
+      - "sciences"
+    languages:
+      - "en"
+      - "es"
+    tags:
+      - "oer"
+      - "cc-by-sa"
+    authorHandles:
+      - "profe-elena"
+    sourceIds:
+      - "src.global.oer.demo"
+  pinnedSpecRefs:
+    - "course.ib.spanish_b.sl"
+  curatedCollections:
+    - id: "starter-pack"
+      title: "Classroom Starter Pack"
+      description: "Ready-to-clone interactive lessons verified under all three automated publishing gates."
+      specRefs:
+        - "course.ib.spanish_b.sl"
+  certificationPolicy:
+    issuesReaCertificate: true
+    certificateIssuerName: "ColabEdu Open Pedagogy Registry"
+    sealLabel: "Verified REA Authorship"

@@ -8,11 +8,17 @@ metadata:
   version: "0.9.6"
   authority: "GLOBAL"
   language: "es"
+  visibility: "PUBLIC_COMMUNITY"
+  publicAccessMode: "OPEN_SEO"
+  license: "CC-BY-SA-4.0"
+  sourceTier: "OFFICIAL_CERTIFIED_GOLD"
+  authorHandle: "colabedu-official"
   lifecycle:
     status: "EXPERIMENTAL"
     pinned: true
     pinReason: "pools/dev.txt"
   provenance:
+    originClass: "CATALOG_FORK"
     originType: "COLABEDU_NATIVE"
     modelId: "qwen3.8-omni-flash"
     promptVersion: "curator-gem-v2.5"

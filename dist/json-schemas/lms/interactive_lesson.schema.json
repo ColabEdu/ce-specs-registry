@@ -376,96 +376,170 @@
             }
           }
         },
-        "provenance": {
-          "type": "object",
-          "description": "Provenance metadata tracking the authorship origin, license, and community or institutional source.",
-          "required": [
-            "round"
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "PRIVATE",
+            "UNLISTED_LINK",
+            "SCHOOL_OR_DISTRICT",
+            "PUBLIC_COMMUNITY"
           ],
-          "properties": {
-            "originType": {
+          "default": "PRIVATE",
+          "description": "Catalog visibility scope controlling discovery and access (OPS v0.9.28)."
+        },
+        "publicAccessMode": {
+          "type": "string",
+          "enum": [
+            "OPEN_SEO",
+            "VERIFIED_TEACHERS_ONLY"
+          ],
+          "default": "OPEN_SEO",
+          "description": "Public access tier when visibility is PUBLIC_COMMUNITY (OPS v0.9.28)."
+        },
+        "license": {
+          "type": "string",
+          "description": "Content license identifier (e.g. CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-SA-4.0, CC0-1.0, ALL_RIGHTS_RESERVED)."
+        },
+        "sourceTier": {
+          "type": "string",
+          "enum": [
+            "OFFICIAL_CERTIFIED_GOLD",
+            "COMMUNITY_VERIFIED",
+            "WORKSPACE_PRIVATE"
+          ],
+          "description": "Trust seal tier rendered in dual-lane catalog discovery (OPS v0.9.28)."
+        },
+        "authorHandle": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{2,31}$",
+          "description": "Public creator handle without leading @."
+        },
+        "shareToken": {
+          "type": "string",
+          "description": "Opaque direct-share token for UNLISTED_LINK access."
+        },
+        "provenance": {
+          "description": "Provenance origin classification string or detailed lineage metadata object (OPS v0.9.28).",
+          "oneOf": [
+            {
               "type": "string",
               "enum": [
-                "COLABEDU_NATIVE",
-                "INSTITUTIONAL_OFFICIAL",
-                "OER_TRANSFORMED",
-                "COMMUNITY_CONTRIBUTED"
-              ],
-              "description": "Origin classification of the specification."
+                "OER_DERIVED",
+                "CATALOG_FORK",
+                "TEACHER_ORIGINAL"
+              ]
             },
-            "author": {
+            {
               "type": "object",
+              "required": [
+                "round"
+              ],
               "properties": {
-                "userId": {
+                "originClass": {
+                  "type": "string",
+                  "enum": [
+                    "OER_DERIVED",
+                    "CATALOG_FORK",
+                    "TEACHER_ORIGINAL"
+                  ]
+                },
+                "authorHandle": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{2,31}$"
+                },
+                "sourceTier": {
+                  "type": "string",
+                  "enum": [
+                    "OFFICIAL_CERTIFIED_GOLD",
+                    "COMMUNITY_VERIFIED",
+                    "WORKSPACE_PRIVATE"
+                  ]
+                },
+                "originType": {
+                  "type": "string",
+                  "enum": [
+                    "COLABEDU_NATIVE",
+                    "INSTITUTIONAL_OFFICIAL",
+                    "OER_TRANSFORMED",
+                    "COMMUNITY_CONTRIBUTED"
+                  ],
+                  "description": "Origin classification of the specification."
+                },
+                "author": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "organization": {
+                      "type": "string"
+                    },
+                    "school": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "license": {
+                  "type": "string",
+                  "description": "Open license identifier (e.g. CC-BY-4.0, CC-BY-SA-4.0)."
+                },
+                "sourceUrl": {
+                  "type": "string",
+                  "description": "Direct URL to the original open repository or publisher source."
+                },
+                "pedagogicalIntent": {
+                  "type": "string",
+                  "enum": [
+                    "CORE",
+                    "REINFORCEMENT",
+                    "EXTENSION",
+                    "EXAM_PRACTICE"
+                  ],
+                  "description": "Pedagogical role of this lesson (core syllabus, remedial reinforcement, or extension)."
+                },
+                "modelId": {
                   "type": "string"
                 },
-                "displayName": {
+                "promptVersion": {
                   "type": "string"
                 },
-                "organization": {
+                "agentRunId": {
                   "type": "string"
                 },
-                "school": {
+                "round": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "runId": {
+                  "type": "string"
+                },
+                "sweepId": {
+                  "type": "string"
+                },
+                "backendSha": {
+                  "type": "string"
+                },
+                "registryVersion": {
+                  "type": "string"
+                },
+                "blueprintHash": {
+                  "type": "string"
+                },
+                "generatedAt": {
+                  "type": "string"
+                },
+                "specFingerprint": {
+                  "type": "string"
+                },
+                "sourceOerId": {
                   "type": "string"
                 }
               }
-            },
-            "license": {
-              "type": "string",
-              "description": "Open license identifier (e.g. CC-BY-4.0, CC-BY-SA-4.0)."
-            },
-            "sourceUrl": {
-              "type": "string",
-              "description": "Direct URL to the original open repository or publisher source."
-            },
-            "pedagogicalIntent": {
-              "type": "string",
-              "enum": [
-                "CORE",
-                "REINFORCEMENT",
-                "EXTENSION",
-                "EXAM_PRACTICE"
-              ],
-              "description": "Pedagogical role of this lesson (core syllabus, remedial reinforcement, or extension)."
-            },
-            "modelId": {
-              "type": "string"
-            },
-            "promptVersion": {
-              "type": "string"
-            },
-            "agentRunId": {
-              "type": "string"
-            },
-            "round": {
-              "type": "string",
-              "minLength": 1
-            },
-            "runId": {
-              "type": "string"
-            },
-            "sweepId": {
-              "type": "string"
-            },
-            "backendSha": {
-              "type": "string"
-            },
-            "registryVersion": {
-              "type": "string"
-            },
-            "blueprintHash": {
-              "type": "string"
-            },
-            "generatedAt": {
-              "type": "string"
-            },
-            "specFingerprint": {
-              "type": "string"
-            },
-            "sourceOerId": {
-              "type": "string"
             }
-          }
+          ]
         }
       }
     },
